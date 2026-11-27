@@ -243,7 +243,7 @@
         description: 'Describes where children with disabilities receive their education and how much time they spend in regular classes or other educational settings.'
       },
       'b-personnel': {
-        part: 'IDEA Part B · Collection I lead', title: 'Personnel',
+        part: 'IDEA Part B · Collection I led', title: 'Personnel',
         description: 'Counts the teachers, related-services personnel, paraprofessionals, and other staff employed or contracted to serve children with disabilities.'
       },
       'b-exiting': {
@@ -251,7 +251,7 @@
         description: 'Tracks how students ages 14 through 21 leave special education, including graduation, certificates, reaching the maximum age, dropping out, and other exit categories.'
       },
       'b-discipline': {
-        part: 'IDEA Part B · Collection I lead', title: 'Discipline',
+        part: 'IDEA Part B · Collection I led', title: 'Discipline',
         description: 'Reports suspensions, expulsions, removals, and interim alternative educational settings involving children with disabilities. The data help show who is removed from instruction and for how long.'
       },
       'b-assessment': {
