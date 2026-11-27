@@ -104,3 +104,57 @@
   .a11y-fab { font-size: 0; gap: 0; width: 44px; height: 44px; padding: 0; border-radius: 50%; justify-content: center; right: 14px; bottom: 14px; }
   .a11y-fab .doodle { width: 22px; height: 22px; }
 }
+
+/* The opening spread pairs the keynote photograph with a quieter serif title. */
+@media screen {
+  .hero { padding-top: clamp(2.5rem, 6vw, 5rem); }
+  .hero::before, .hero-grid::after, .hero-photo::before,
+  .featured-heading::after, .case-photo::after, .case-fastfacts::after {
+    content: none;
+  }
+  .hero-sig { display: none; }
+  .hero h1, .featured-heading h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    letter-spacing: -.045em;
+    line-height: 1.04;
+  }
+  .hero h1 { font-size: clamp(3.35rem, 6.4vw, 5.75rem); max-width: 11ch; }
+  .hero h1 em { font-weight: 400; font-style: italic; }
+  .hero .lede { max-width: 47ch; line-height: 1.6; }
+  .hero-visual { width: min(100%, 350px); min-height: 0; justify-self: center; }
+  .hero-photo { position: relative; inset: auto; width: 100%; transform: none; }
+  .hero-photo img {
+    clip-path: none; box-sizing: border-box; border: 5px solid #eee9dd;
+    filter: none; box-shadow: none;
+  }
+  .hero-shuttle { width: 110px; height: 95px; left: -34px; bottom: 64px; }
+  .hero-shuttle-art { width: 145px; }
+  .hero-visual-caption { position: static; width: auto; padding-top: 10px; border: 0; font-size: .875rem; }
+  .hero-visual-caption span + span { font-size: .75rem; }
+  .stats {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem; margin-top: clamp(2rem, 5vw, 4rem); padding: 1.35rem 0;
+    border-block: 1px solid var(--border);
+  }
+  .stats .stat {
+    padding: 0; background: transparent; border: 0 !important;
+    border-radius: 0; box-shadow: none;
+  }
+  .stat::after, .stats .stat-doodle { display: none; }
+  .stats .stat b { font-family: Georgia, serif; font-weight: 400; }
+  .case-photo { clip-path: none; border: 0; }
+  .case-photo img { filter: none; }
+  .case-primary:hover .case-photo img { transform: none; filter: none; }
+  .case-primary .case-visual-title {
+    position: static; width: auto; max-width: none; padding: 0; margin: 0 0 .8rem;
+    color: var(--ink); background: none; border: 0; box-shadow: none; transform: none;
+  }
+  .case-fastfacts { align-items: start; }
+  .case-fastfacts .case-copy { padding: 1.5rem 0; }
+}
+@media screen and (max-width: 680px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-visual { width: min(88%, 310px); }
+  .hero-shuttle { left: -20px; }
+}
