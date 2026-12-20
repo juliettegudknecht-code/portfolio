@@ -217,6 +217,40 @@
     header .brand {margin-right:auto}
   }
 </style>
+<script>if(location.hash.startsWith('#cite-')) document.documentElement.classList.remove('show-intro')</script>
+<style media="screen">
+  header {background:#e6eff6;border-bottom:1px solid #adc2d4}
+  header .brand svg {width:91px;height:50px}
+  header .header-inner {padding-block:12px}
+  header nav.site {gap:clamp(15px,2.4vw,38px);font-weight:580}
+  header nav.site a:last-child {border:1px solid #6882a1;border-radius:3px;padding-inline:17px}
+  #navToggle {display:none}
+  .hero h1 {font-weight:435;letter-spacing:-.052em}
+  .hero .role-line {font:550 1.16rem/1.45 var(--body);color:#704254}
+  .tenure {display:flex;justify-content:space-between;align-items:baseline;gap:6px 18px;flex-wrap:wrap;margin-bottom:1.35rem;color:#344c69}
+  .tenure b {font:510 clamp(1.8rem,3vw,2.45rem)/1 var(--display);letter-spacing:-.04em;color:#803552;margin-right:.15em}
+  .tenure span {font-size:.9rem}
+  #citationView {width:min(92vw,530px);padding:clamp(20px,4vw,36px);border:1px solid #b9c8d4;border-radius:12px;background:#fffcf6;color:#192945;box-sizing:border-box}
+  #citationView::backdrop {background:#23385666}
+  #citationView h2 {font:480 1.45rem/1.25 var(--display);margin:1rem 0 .7rem}
+  #citationView input {width:100%;box-sizing:border-box;padding:10px;font:1rem var(--body);background:white;border:1px solid #8a9aae;color:#264674}
+  #citationView button,#navToggle {border:1px solid #728ca8;background:transparent;color:#163150;padding:9px 14px;border-radius:4px;cursor:pointer;font:600 .95rem var(--body)}
+  #citationView form {display:flex;align-items:center;justify-content:space-between}
+  #citationView label {display:block;margin-top:1.3rem;font-size:.9rem}
+  #citationView #copyLink {margin-top:.7rem;background:#24497e;color:white}
+  @media(max-width:1000px) {
+    header .header-inner {gap:9px;padding-block:7px}
+    header .brand {margin-right:auto}
+    header .brand svg {width:73px;height:42px}
+    #navToggle {display:block;order:2}
+    header #navigation {display:none;order:3;width:100%}
+    header #navigation.expanded {display:block}
+    header #navigation nav.site {display:grid;grid-template-columns:1fr 1fr;gap:0 20px;font-size:1rem;text-align:left}
+    header #navigation nav.site a {padding:0;border:0;border-top:1px solid #becddb;min-height:45px}
+    header #navigation nav.site a::after {content:none}
+    #a11yPanel {top:65px}
+  }
+</style>
 </head>
 <body>
 <div id="hf-atmos" aria-hidden="true"><div class="hf-neb"></div><div class="hf-scrim"></div></div>
@@ -447,12 +481,18 @@
 <header>
   <div class="wrap header-inner">
     <a class="brand" href="#top" aria-label="Juliette Gudknecht, back to top">
-      <svg viewBox="0 0 48 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="24" cy="20" r="12"/><ellipse cx="24" cy="20" rx="24" ry="5" transform="rotate(-28 24 20)"/><circle cx="39" cy="8" r="3" fill="#305ba1" stroke="none"/></svg><span>JG</span>
-    </a>
-    <div class="header-right">
+      <svg viewBox="0 0 110 60" aria-hidden="true" fill="none">
+        <ellipse cx="51" cy="32" rx="50" ry="13" transform="rotate(-18 51 32)" stroke="#809bbd" stroke-width="1.4"/>
+        <path d="M24 19Q46 5 45 15C43 30 36 55 24 51C12 47 30 36 48 31M74 19C86 2 59 9 52 29S67 44 74 25C67 50 51 64 46 54Q42 46 87 32" stroke="#203e64" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"/>
+        <path fill="#bf692e" d="M92 2Q93 12 102 13Q93 14 92 24Q91 14 82 13Q91 12 92 2"/>
+        <circle cx="12" cy="37" r="3.6" fill="#a94660"/>
+      </svg></a>
+    <button type="button" id="navToggle" aria-controls="navigation" aria-expanded="false">Menu</button>
+    <div class="header-right" id="navigation">
       <nav class="site" aria-label="Site">
         <a href="#featured-work">Work</a>
         <a href="#about">About</a>
+        <a href="#work">Experience</a>
         <a href="#publications">Research</a>
         <a href="#speaking">Speaking</a>
         <a href="#contact">Contact</a>
@@ -671,6 +711,7 @@
       </svg></h2>
       <div class="sec-body">
 
+      <div class="tenure"><div><b>About 7 years</b> of experience</div><span>14 roles since 2019</span></div>
       <nav class="career-flight" aria-label="Career timeline by start year">
 <svg aria-hidden="true"><path stroke="#59769e" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 6" fill="none"/><circle r="4" fill="#a64c32" class="traveler"><animateMotion dur="4s" begin="indefinite" fill="freeze"/></circle></svg>
 <button type="button" data-stop="9" aria-controls="tld-9"><small>2019–20</small>NASA Kepler</button>
@@ -1514,6 +1555,56 @@
 <script src="assets/js/main.js?v=20261127" defer></script>
 <script src="assets/js/accessibility.js" defer></script>
 <script src="assets/js/animations.js?v=20260731c" defer></script>
+<dialog id="citationView" aria-labelledby="citeTitle">
+  <form method="dialog"><strong>Citation</strong><button autofocus>Close</button></form>
+  <h2 id="citeTitle"></h2><p id="citeAuthors"></p>
+  <a id="citeSource" target="_blank" rel="noopener">Open original source</a>
+  <label>Shareable link<input type="text" readonly id="citeURL"></label>
+  <button id="copyLink" type="button">Copy link</button>
+  <span role="status" id="copyStatus"></span>
+</dialog>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const toggle=get('navToggle'), nav=get('navigation');
+  function menu(open) {
+    nav.classList.toggle('expanded',open);
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.textContent=open?'Close':'Menu';
+  }
+  toggle.onclick=()=>menu(!nav.classList.contains('expanded'));
+  document.addEventListener('click',e=>{if(!toggle.contains(e.target)) menu(false)});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && nav.classList.contains('expanded')) {menu(false); toggle.focus()}
+  });
+  const dialog=get('citationView'), link=get('citeURL');
+  function showCitation() {
+    const item=get(location.hash.slice(1));
+    if(!item?.matches('.library .pub')) {if(dialog.open) dialog.close();return}
+    const title=item.querySelector('.pub-title');
+    get('citeTitle').textContent=title.textContent;
+    get('citeAuthors').textContent=item.querySelector('.authors').textContent;
+    get('citeSource').hidden=!title.href;
+    get('citeSource').href=title.href || '';
+    link.value=location.origin+location.pathname+'#'+item.id;
+    get('copyStatus').textContent='';
+    if(!dialog.open) dialog.showModal();
+  }
+  link.onclick=()=>link.select();
+  get('copyLink').onclick=async()=>{
+    try {await navigator.clipboard.writeText(link.value);get('copyStatus').textContent='Copied'}
+    catch {link.select();get('copyStatus').textContent='Select Copy to share'}
+  };
+  dialog.addEventListener('close',()=>{
+    if(location.hash.startsWith('#cite-')) history.replaceState(null,'',location.pathname+location.search);
+  });
+  window.addEventListener('hashchange',showCitation);
+  window.addEventListener('load',showCitation);
+  document.querySelectorAll('.library .links a').forEach(a=>{
+    if(a.hash===location.hash) a.addEventListener('click',()=>{if(a.hash===location.hash)showCitation()});
+  });
+})();
+</script>
 </body>
 </html>
 
