@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="show-intro">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,6 +23,56 @@
 <link rel="stylesheet" href="assets/css/base.css?v=20260801a">
 <link rel="stylesheet" href="assets/css/components.css?v=20260801a">
 <link rel="stylesheet" href="assets/css/responsive.css?v=20261127c">
+<style media="screen">
+  #hf-atmos { display: none; }
+  #stars { opacity: .55; }
+  header .brand { font: 1.45rem/1.2 Georgia, serif; letter-spacing: -.035em; }
+  nav.site a { display: inline-flex; align-items: center; min-height: 42px; }
+  nav.site a:hover, nav.site a:focus-visible { text-decoration: underline; text-underline-offset: .35em; }
+  .hero { padding-top: clamp(2rem, 5vw, 4.5rem); }
+  .hero h1 { max-width: none; font-size: clamp(2rem, 5.8vw, 5rem); letter-spacing: -.04em; }
+
+  .hero .lede { font-size: 1.125rem; max-width: 49ch; }
+  .hero .byline { max-width: 52ch; font-size: .9rem; line-height: 1.55; }
+  .hero .actions { flex-wrap: wrap; gap: .25rem 1.25rem; }
+  .hero .actions .btn { min-height: 44px; }
+  .hero .actions .primary::after { content: "↓"; margin-left: .4em; }
+  .hero-photo img { border: none; aspect-ratio: 9/10; object-fit: cover; object-position: 50% 20%; }
+  .hero-visual-caption { font: italic 1rem/1.4 Georgia, serif; }
+  .stats .stat:nth-child(n) b { color: var(--ink); font-size: 2rem; }
+  .stats .stat span { font-size: .9rem; line-height: 1.45; }
+  .wrap h2 { font: 400 clamp(2rem, 4vw, 3.75rem)/1.12 Georgia, serif; letter-spacing: -.035em; }
+  .talk .vplay img, #projects .photo-link img { border: none; }
+  @media (max-width: 900px) {
+    .hero h1 { font-size: clamp(2rem, 10.8vw, 4rem); }
+    .hero .lede { font-size: 1.02rem; }
+    .hero-visual { width: min(100%, 420px); margin: 0; }
+    .hero-grid { gap: 1.5rem; }
+    .hero-photo img { aspect-ratio: 4/3; }
+    nav.site { flex-wrap: wrap; }
+  }
+  header, .hero { background: #f5f1e8; --ink: #1e222e; --muted: #51505a; --border: #bcb7ad; color: var(--ink); }
+  header .brand, header nav.site a, .hero h1, .hero .lede, .hero .actions .btn { color: #1e222e; }
+  header .brand { font-style: italic; font-size: 1.25rem; }
+  header .brand svg { width: 38px; height: 32px; color: #24497e; }
+  .role-line { font: 600 .82rem/1.5 var(--body); color: #24497e; margin-bottom: 1.1rem; letter-spacing: .08em; text-transform: uppercase; }
+  .hero h1 { margin-top: 0; }
+  .stats .stat b { font-variant-numeric: tabular-nums; }
+  .wrap h2.sec-label { font-size: clamp(2rem, 3vw, 2.65rem); }
+  header :focus-visible, .hero :focus-visible { outline: 3px solid #24497e; outline-offset: 3px; }
+  @media (max-width: 480px) { header nav.site { gap: 0 10px; font-size: .76rem; } }
+  header nav.site a:hover, .hero .actions .btn.primary, .hero .actions .btn:hover, .hero .actions .btn.primary:hover { color: #24497e; }
+  .hero .byline, .hero-visual-caption, .stats .stat span { color: #51505a; }
+  .hero h1 { font-size: clamp(3rem, 7.4vw, 6.8rem); line-height: .91; }
+  .hero-visual { width: 100%; }
+
+  .stats { border-bottom: none; }
+  @media (max-width: 900px) {
+    .hero h1 { font-size: clamp(2rem, 14vw, 5rem); }
+    .hero-visual { width: min(100%, 420px); }
+    .hero-photo img { aspect-ratio: 4/3; }
+  }
+</style>
 </head>
 <body>
 <div id="hf-atmos" aria-hidden="true"><div class="hf-neb"></div><div class="hf-scrim"></div></div>
@@ -188,75 +238,10 @@
   </defs>
 </svg>
 
-<div id="intro" role="presentation">
-  <svg class="intro-bg" viewBox="0 0 100 52" aria-hidden="true" focusable="false"><path d="M10 44 C 34 36 44 17 60 21 C 78 25.5 82 8 92 6" fill="none" stroke="url(#introGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-  <div class="intro-stage">
-    <svg class="intro-art" viewBox="0 0 340 190" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="introGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#ec5fa8"></stop>
-          <stop offset="0.35" stop-color="#b07fd8"></stop>
-          <stop offset="0.7" stop-color="#6fa8dc"></stop>
-          <stop offset="1" stop-color="#7d8df0"></stop>
-        </linearGradient>
-        <clipPath id="igclip"><rect class="ig-cliprect" x="38" y="10" width="0" height="116"></rect></clipPath>
-      </defs>
-      <g class="ig-axes" fill="none" stroke="#8a8c92" stroke-width="2.5" stroke-linecap="round">
-        <path pathLength="1" d="M33 22 C30.5 58 32 94 29.8 128 C29.2 143 30.6 158 30 167.2 C29.8 169.2 30.6 169 32.2 168.4 C70 166.6 108 169 148 167.4 C192 165.8 238 168.6 276 167 C288 166.4 298 167.2 305 166.5"></path>
-      </g>
-      <g fill="none" stroke="#8a8c92" stroke-width="2" stroke-linecap="round">
-        <path class="ig-tick ig-tick1" pathLength="1" d="M25.5 63 L34 62.2"></path>
-        <path class="ig-tick ig-tick2" pathLength="1" d="M25 100.4 L33.6 99.8"></path>
-        <path class="ig-tick ig-tick3" pathLength="1" d="M25.8 136.2 L34.2 135.8"></path>
-      </g>
-      <g class="ig-bar ig-bar1">
-        <path d="M54 166.5 C53.5 153 53.9 141 54.8 128 C62 124.4 94.7 124.5 103.1 127.9 C103.9 142 104.5 154 104 166 C94.2 167.4 61.5 167.2 54 166.5 Z" fill="rgba(179,69,118,0.16)"></path>
-        <path d="M51 168 L50.4 132 C50.2 128 52.7 125.7 56.2 125.9 L98.4 125.1 C101.9 124.9 104.6 127.4 104.2 130.9 L105.6 168" fill="none" stroke="#b34576" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
-      </g>
-      <g class="ig-bar ig-bar2">
-        <path d="M124 166.5 C123.5 153 123.9 141 124.8 95 C132 91.4 164.7 91.5 173.1 94.9 C173.9 142 174.5 154 174 166 C164.2 167.4 131.5 167.2 124 166.5 Z" fill="rgba(122,95,192,0.16)"></path>
-        <path d="M121 168 L120.4 99 C120.2 95 122.7 92.7 126.2 92.9 L168.4 92.1 C171.9 91.9 174.6 94.4 174.2 97.9 L175.6 168" fill="none" stroke="#7a5fc0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
-      </g>
-      <g class="ig-bar ig-bar3">
-        <path d="M194 166.5 C193.5 153 193.9 141 194.8 57 C202 53.4 234.7 53.5 243.1 56.9 C243.9 142 244.5 154 244 166 C234.2 167.4 201.5 167.2 194 166.5 Z" fill="rgba(63,122,176,0.16)"></path>
-        <path d="M191 168 L190.4 61 C190.2 57 192.7 54.7 196.2 54.9 L238.4 54.1 C241.9 53.9 244.6 56.4 244.2 59.9 L245.6 168" fill="none" stroke="#3f7ab0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
-      </g>
-      <text class="ig-num ig-num1" x="79" y="147" text-anchor="middle" fill="#b34576">10</text>
-      <text class="ig-num ig-num2" x="149" y="113" text-anchor="middle" fill="#7a5fc0">50</text>
-      <text class="ig-num ig-num3" x="219" y="76" text-anchor="middle" fill="#3f7ab0">1,200</text>
-      <text class="ig-lab ig-lab1" x="79" y="181" text-anchor="middle">publications</text>
-      <text class="ig-lab ig-lab2" x="149" y="181" text-anchor="middle">citations</text>
-      <text class="ig-lab ig-lab3" x="219" y="181" text-anchor="middle">keynote audience</text>
-      <path class="ig-trail" clip-path="url(#igclip)" d="M45 109 C 72 99 98 90 124 81.5 C 142 75.5 154 65 171 55.5 C 187 46.5 205 39.5 223 31.5 C 235 26.5 245 23.5 253 21.8" fill="none" stroke="#9070bd" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round"></path>
-      <g class="ig-dots" aria-hidden="true">
-        <circle class="ig-dot ig-d1" cx="56" cy="109" r="2.4" fill="#b34576"></circle>
-        <circle class="ig-dot ig-d2" cx="77" cy="94" r="2.8" fill="#7a5fc0"></circle>
-        <circle class="ig-dot ig-d3" cx="99" cy="93" r="2.4" fill="#3f7ab0"></circle>
-        <circle class="ig-dot ig-d4" cx="122" cy="77" r="3.0" fill="#b34576"></circle>
-        <circle class="ig-dot ig-d5" cx="146" cy="75" r="2.5" fill="#7a5fc0"></circle>
-        <circle class="ig-dot ig-d6" cx="168" cy="52" r="2.9" fill="#3f7ab0"></circle>
-        <circle class="ig-dot ig-d7" cx="193" cy="49" r="2.4" fill="#b34576"></circle>
-        <circle class="ig-dot ig-d8" cx="214" cy="31" r="2.8" fill="#7a5fc0"></circle>
-        <circle class="ig-dot ig-d9" cx="238" cy="28" r="2.5" fill="#3f7ab0"></circle>
-        <circle class="ig-dot ig-dlast" cx="131" cy="49" r="3.4" fill="#b34576"></circle>
-      </g>
-      <g transform="translate(258 6) scale(0.75)"><g class="ig-markwrap"><g transform="translate(19 13) rotate(45) scale(1.5)"><g class="ig-rocket"><path d="M-1.4 5 C -1 8 1 8 1.4 5 Z" fill="#ec5fa8"></path><path d="M-3 1.6 L-5 5.6 L-2.8 4.7 Z M3 1.6 L5 5.6 L2.8 4.7 Z" fill="none" stroke="#e07aa9" stroke-width="1.6" stroke-linejoin="round"></path><path d="M0 -8 C 2.2 -6 3.2 -2 3 2.6 C 2.9 4 2 5 0 5 C -2 5 -2.9 4 -3 2.6 C -3.2 -2 -2.2 -6 0 -8 Z" fill="#1a2142" stroke="#24252b" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="0" cy="-2" r="1.6" fill="none" stroke="#ab8df0" stroke-width="1.5"></circle></g></g></g></g>
-      <g class="ig-plane"><path d="M0 0 L20 -8 L10 7 L7 1 Z M20 -8 L7 1" fill="#fff" stroke="#54565e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path></g>
-      <g class="ig-pencil"><g transform="scale(0.82)"><path d="M0 0 L20 -8 L10 7 L7 1 Z M20 -8 L7 1" fill="#fff" stroke="#54565e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path></g></g>
-    </svg>
-    <div class="intro-name">Juliette Gudknecht</div>
-    <div class="intro-line">Data that counts <em>everyone</em>.</div>
-  </div>
-  <button class="intro-skip" id="introSkip" type="button">Skip intro</button>
-</div>
-
 <header>
   <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="Juliette Gudknecht, back to top">
-      <svg viewBox="0 0 48 40" aria-hidden="true" focusable="false">
-        <path d="M7 33 C 11 30.5 13 29.5 15.5 28 C 18.5 26 21 24 23.5 22" fill="none" stroke="url(#dmg)" stroke-width="2.6" stroke-linecap="round"></path><circle cx="7" cy="33" r="2.7" fill="#ec5fa8"></circle><circle cx="15.5" cy="28" r="2.5" fill="#9b6bd8"></circle><g transform="translate(30 16) rotate(45)"><path d="M-1.4 5 C -1 8 1 8 1.4 5 Z" fill="#ec5fa8"></path><path d="M-3 1.6 L-5 5.6 L-2.8 4.7 Z M3 1.6 L5 5.6 L2.8 4.7 Z" fill="none" stroke="#e07aa9" stroke-width="1.6" stroke-linejoin="round"></path><path d="M0 -8 C 2.2 -6 3.2 -2 3 2.6 C 2.9 4 2 5 0 5 C -2 5 -2.9 4 -3 2.6 C -3.2 -2 -2.2 -6 0 -8 Z" fill="#1a2142" stroke="#24252b" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="0" cy="-2" r="1.6" fill="none" stroke="#ab8df0" stroke-width="1.5"></circle></g>
-      </svg>
-      Juliette Gudknecht
+    <a class="brand" href="#top" aria-label="Data that counts everyone. Back to top">
+      <svg viewBox="0 0 48 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="24" cy="20" r="12"/><ellipse cx="24" cy="20" rx="24" ry="5" transform="rotate(-28 24 20)"/><circle cx="39" cy="8" r="3" fill="#305ba1" stroke="none"/></svg> Data that counts everyone.
     </a>
     <div class="header-right">
       <nav class="site" aria-label="Site">
@@ -276,9 +261,9 @@
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-copy">
-          <div class="print-name">Juliette Gudknecht</div>
+          <div class="role-line">Federal Data Scientist</div>
           <svg class="hero-sig" viewBox="0 0 48 40" aria-hidden="true" focusable="false"><path d="M7 33 C 11 30.5 13 29.5 15.5 28 C 18.5 26 21 24 23.5 22" fill="none" stroke="url(#dmg)" stroke-width="2.6" stroke-linecap="round"></path><circle cx="7" cy="33" r="2.7" fill="#ec5fa8"></circle><circle cx="15.5" cy="28" r="2.5" fill="#9b6bd8"></circle><g transform="translate(30 16) rotate(45)"><path d="M-1.4 5 C -1 8 1 8 1.4 5 Z" fill="#ec5fa8"></path><path d="M-3 1.6 L-5 5.6 L-2.8 4.7 Z M3 1.6 L5 5.6 L2.8 4.7 Z" fill="none" stroke="#e07aa9" stroke-width="1.6" stroke-linejoin="round"></path><path d="M0 -8 C 2.2 -6 3.2 -2 3 2.6 C 2.9 4 2 5 0 5 C -2 5 -2.9 4 -3 2.6 C -3.2 -2 -2.2 -6 0 -8 Z" fill="#1a2142" stroke="#24252b" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="0" cy="-2" r="1.6" fill="none" stroke="#ab8df0" stroke-width="1.5"></circle></g></svg>
-          <h1>Data that counts <em>everyone</em>.</h1>
+          <h1>Juliette <br>Gudknecht</h1>
       <p class="lede">I’m a data scientist at HUD. I help automate how the Office of Community Planning and Development calculates grant amounts. Before HUD, I was the IDEA Section 618 data steward at the U.S. Department of Education.</p>
       <p class="byline">U.S. Department of Housing and Urban Development · MS Applied Statistics, Columbia University</p>
       <div class="actions">
@@ -291,14 +276,9 @@
           <figure class="hero-photo">
             <img src="assets/images/juliette-gudknecht-delivering-the-osep-leadershi.jpg" alt="Juliette Gudknecht delivering the OSEP Leadership Conference keynote" width="500" height="625">
           </figure>
-          <figure class="hero-shuttle" aria-hidden="true">
-            <div class="hero-shuttle-art">
-              <img src="assets/images/nasa-space-shuttle.png" alt="" width="1920" height="1080">
-            </div>
-          </figure>
+          
           <div class="hero-visual-caption">
             <span>Keynote, OSEP Leadership Conference</span>
-            <span>Shuttle model: <a href="https://science.nasa.gov/3d-resources/space-shuttle-d/" target="_blank" rel="noopener">NASA/Johnson Space Center</a></span>
           </div>
         </div>
       </div>
@@ -315,7 +295,7 @@
     <div class="wrap">
       <div class="featured-heading">
         <div>
-          <h2>A few things I&apos;ve worked on.</h2>
+          <h2>Selected work</h2>
         </div>
         <p>These are a few projects from my time at the Department of Education.</p>
       </div>
@@ -394,7 +374,7 @@
 
   <section id="work" class="reveal">
     <div class="wrap sec-grid">
-      <h2 class="sec-label">Career journey<svg class="rail-spot rs-journey" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <h2 class="sec-label">Experience<svg class="rail-spot rs-journey" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <path d="M10.6 16.4 C8.6 12.6 9 7.2 12.2 3.6 C15.4 7.3 15.6 12.7 13.5 16.4 Z" fill="none" stroke="#3f7ab0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path>
         <circle cx="12.1" cy="8.6" r="1.6" fill="none" stroke="#3f7ab0" stroke-width="1.6"></circle>
         <path d="M10.5 15.9 C9 16.3 8.1 17.5 7.9 19 C9.3 18.7 10.4 18.2 11.2 17.4 M13.6 15.9 C15.1 16.3 16 17.5 16.2 19 C14.8 18.7 13.7 18.2 12.9 17.4" fill="none" stroke="#3f7ab0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
