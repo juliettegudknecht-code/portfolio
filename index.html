@@ -88,7 +88,7 @@
     --border:#bcc8d3; --card:#fffdf9; --card2:#edf2f7; --pink-soft:#fae1db; --pink-faint:#f8eee9;
     background:#fbf8f2; color:var(--ink);
   }
-  main :is(#featured-work,#work,#education,#publications,#speaking) { background:#eaf1f8; }
+  main section { --border:#d4cdbf; }
   main .case-copy .case-result, main .case-dashboard-title, main .case-highlights li {color:var(--ink)}
   main .case-link, main .case-fastfacts h3, main .case-primary:hover .case-visual-title {color:#863853}
   main section.reveal {opacity:1; transform:none; padding-bottom:clamp(3rem,5vw,5rem);}
@@ -141,9 +141,9 @@
   .idea-star {animation:none; color:#305d96}
   .idea-star.is-lead {color:#9e3d5c}
   .idea-star-label {background:white;color:#192945}
-  main .tl-arrow, main .contact-box .btn.primary {background:#e0ebf6;color:#183659;border-color:#829cb7}
+  main .tl-arrow, main .contact-box .btn.primary {background:#fffaf2;color:#183659;border-color:#829cb7}
   .music-btn,.to-top,.a11y-fab,.a11y-panel,.intro-skip,dialog.privacy {background:#fffdf9;color:#192945;box-shadow:0 3px 14px #24395720}
-  dialog.privacy::backdrop, dialog.shotbox::backdrop,dialog.vidbox::backdrop {background:#d5e2efe0}
+  dialog.privacy::backdrop, dialog.shotbox::backdrop,dialog.vidbox::backdrop {background:#e6dfd2df}
   html[data-a11y~="contrast"],html[data-a11y~="contrast"] main section {--ink:#080d14;--muted:#19212d;--faint:#212936;--pink-deep:#671936;--border:#474d59}
   .stats .allocation b::before {content:"≈$"}
   @media (min-width: 801px) { .hero .stats {grid-template-columns:1.35fr .85fr 1fr 1.15fr 1.3fr} }
@@ -219,7 +219,7 @@
 </style>
 <script>if(location.hash.startsWith('#cite-')) document.documentElement.classList.remove('show-intro')</script>
 <style media="screen">
-  header {background:#e6eff6;border-bottom:1px solid #adc2d4}
+  header {background:#f5f1e8;border-bottom:1px solid #cec6b8}
   header .brand svg {width:91px;height:50px}
   header .header-inner {padding-block:12px}
   header nav.site {gap:clamp(15px,2.4vw,38px);font-weight:580}
