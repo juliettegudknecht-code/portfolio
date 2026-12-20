@@ -100,8 +100,23 @@
     content:""; display:inline-block; width:36px; height:30px; margin-left:.22em;
     background:center/contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2030%22%3E%3Cpath%20transform%3D%22translate(11%2017)%20scale(1)%22%20fill%3D%22%23d79b37%22%20d%3D%22M0-12Q1-1%2010%200Q1%201%200%2012Q-1%201-10%200Q-1-1%200-12Z%22%2F%3E%3Cpath%20transform%3D%22translate(26%207)%20scale(0.5)%22%20fill%3D%22%234773a3%22%20d%3D%22M0-12Q1-1%2010%200Q1%201%200%2012Q-1%201-10%200Q-1-1%200-12Z%22%2F%3E%3Cpath%20transform%3D%22translate(29%2023)%20scale(0.3)%22%20fill%3D%22%23cf795f%22%20d%3D%22M0-12Q1-1%2010%200Q1%201%200%2012Q-1%201-10%200Q-1-1%200-12Z%22%2F%3E%3C%2Fsvg%3E");
   }
+  .launchpad { display:flex; align-items:end; justify-content:space-between; margin-top:2rem; }
+  .launchpad .neighborhood {margin:0 0 -1px; width:min(46%,270px);}
+  .launch { width:min(52%,300px); min-height:44px; padding:0; background:none; border:none; cursor:pointer; }
+  .launch svg { display:block; width:100%; overflow:visible; }
+  .launch:hover .ship {filter:drop-shadow(0 2px 3px #b9804c77)}
+  .launch.flying .ship {animation:orbit-hop 2.4s ease-in-out;}
+  @keyframes orbit-hop {
+    35% { transform:translate(-86px,-30px) }
+    60% { transform:translate(-157px,-16px) scale(1) }
+    74% { opacity:0; transform:translate(-157px,-16px) }
+    75% { opacity:0; transform:translate(35px,14px) }
+    100% {opacity:1; transform:none}
+  }
+  @media (prefers-reduced-motion:reduce) { .launch.flying .ship {animation:none;filter:drop-shadow(0 0 5px #ee9c21)} }
+  html[data-a11y~="motion"] .launch.flying .ship {animation:none;filter:drop-shadow(0 0 5px #ee9c21)}
 </style>
-<style media="print">.sky-map,.neighborhood,.cassiopeia {display:none}</style>
+<style media="print">.launchpad,.sky-map,.neighborhood,.cassiopeia {display:none}</style>
 </head>
 <body>
 <div id="hf-atmos" aria-hidden="true"><div class="hf-neb"></div><div class="hf-scrim"></div></div>
@@ -392,6 +407,27 @@
           </div>
         </div>
       </div>
+      <div class="launchpad">
+      <button type="button" class="launch" aria-label="Launch the little rocket" title="Launch the rocket" onclick="this.classList.remove('flying'); void this.offsetWidth; this.classList.add('flying')">
+        <svg viewBox="0 0 300 80" aria-hidden="true" fill="none">
+          <g transform="translate(36 37) rotate(-23)">
+            <circle r="21" fill="#efb095" stroke="#573c48" stroke-width="1.6"/>
+            <path d="M-17-12Q0-4 17-12M-17 12Q0 5 17 12" stroke="#d88472" stroke-width="3"/>
+            <path d="M-21-5C-64 5 64 5 21-5" stroke="#345884" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <path d="M70 36Q135 1 226 52" stroke="#567799" stroke-width="1.7" stroke-dasharray="3 6"/>
+          <path fill="#d6992e" d="M86 48l3 8 7 2-7 2-3 8-2-8-8-2 8-2zM190 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+          <g class="ship">
+            <g transform="translate(226 52) rotate(-59)" stroke="#283954" stroke-width="1.8" stroke-linejoin="round">
+              <path d="M-5 16Q0 44 5 16" fill="#ffbe50"/>
+              <path d="M-8 0Q-20 6-16 21L0 12 16 21Q20 6 8 0" fill="#ea8065"/>
+              <path d="M-8 16Q-15-9 0-27Q15-9 8 16Z" fill="#fffcf6"/>
+              <path d="M-8-13Q-5-22 0-27Q5-22 8-13Z" fill="#ea8065"/>
+              <circle cy="-2" r="5" fill="#93c9e8"/>
+            </g>
+          </g>
+        </svg>
+      </button>
       <svg class="neighborhood" viewBox="12 42 422 118" aria-hidden="true">
           <path transform="translate(43 72) scale(1.1)" fill="#d79b37" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z"/><path transform="translate(62 58) scale(0.6)" fill="#4773a3" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z"/><path transform="translate(223 55) scale(0.7)" fill="#cf795f" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z"/><path transform="translate(378 65) scale(1.2)" fill="#d79b37" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z"/><path transform="translate(403 82) scale(0.6)" fill="#4773a3" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z"/><circle cx="132" cy="81" r="28" fill="#f5cf7b"/>
           <path d="M27 157h395" stroke="#574334" stroke-width="3"/>
@@ -400,7 +436,7 @@
         <g><polygon points="170,108 212,82 254,108" fill="var(--house-roof)"/><rect x="178" y="108" width="68" height="50" fill="var(--house-b)"/><rect x="190" y="118" width="13" height="13" rx="2" fill="var(--house-win)"/><rect x="222" y="118" width="13" height="13" rx="2" fill="var(--house-win)"/><rect x="204" y="134" width="16" height="24" rx="2" fill="var(--house-door)"/></g>
         <g><polygon points="258,100 304,70 350,100" fill="var(--house-roof)"/><rect x="266" y="100" width="76" height="58" fill="var(--house-c)"/><rect x="278" y="112" width="14" height="14" rx="2" fill="var(--house-win)"/><rect x="312" y="112" width="14" height="14" rx="2" fill="var(--house-win)"/><rect x="294" y="132" width="18" height="26" rx="2" fill="var(--house-door)"/></g>
         <g><rect x="352" y="98" width="74" height="8" rx="3" fill="var(--house-roof)"/><rect x="358" y="106" width="62" height="52" fill="var(--house-e)"/><rect x="368" y="116" width="12" height="12" rx="2" fill="var(--house-win)"/><rect x="398" y="116" width="12" height="12" rx="2" fill="var(--house-win)"/><rect x="382" y="136" width="14" height="22" rx="2" fill="var(--house-door)"/></g>
-        </svg>
+        </svg></div>
       <div class="stats reveal" role="list" aria-label="At a glance">
         <div class="stat" role="listitem"><svg class="doodle stat-doodle c-berry" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-papers"></use></svg><b>50</b><span>citations</span></div>
         <div class="stat" role="listitem"><svg class="doodle stat-doodle c-violet" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-pencil"></use></svg><b>10</b><span>publications</span></div>
