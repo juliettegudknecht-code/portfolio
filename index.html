@@ -229,7 +229,10 @@
   .hero .role-line {font:550 1.16rem/1.45 var(--body);color:#704254}
   .tenure {display:flex;justify-content:space-between;align-items:baseline;gap:6px 18px;flex-wrap:wrap;margin-bottom:1.35rem;color:#344c69}
   .tenure b {font:510 clamp(1.8rem,3vw,2.45rem)/1 var(--display);letter-spacing:-.04em;color:#803552;margin-right:.15em}
-  .tenure span {font-size:.9rem}
+  .tenure span {font-size:.95rem;text-align:right;font-weight:600}
+  .tenure .role-counts small {display:block;font:400 .9rem/1.6 var(--body)}
+  .tenure {align-items:center}
+  @media(max-width:950px){.tenure .role-counts{text-align:left}}
   #citationView {width:min(92vw,530px);padding:clamp(20px,4vw,36px);border:1px solid #b9c8d4;border-radius:12px;background:#fffcf6;color:#192945;box-sizing:border-box}
   #citationView::backdrop {background:#23385666}
   #citationView h2 {font:480 1.45rem/1.25 var(--display);margin:1rem 0 .7rem}
@@ -711,7 +714,7 @@
       </svg></h2>
       <div class="sec-body">
 
-      <div class="tenure"><div><b>About 7 years</b> of experience</div><span>14 roles since 2019</span></div>
+      <div class="tenure"><div><b>About 7 years</b> of experience</div><span class="role-counts">14 roles since 2019 <small>8 internships · 2 full-time federal roles</small></span></div>
       <nav class="career-flight" aria-label="Career timeline by start year">
 <svg aria-hidden="true"><path stroke="#59769e" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 6" fill="none"/><circle r="4" fill="#a64c32" class="traveler"><animateMotion dur="4s" begin="indefinite" fill="freeze"/></circle></svg>
 <button type="button" data-stop="9" aria-controls="tld-9"><small>2019–20</small>NASA Kepler</button>
