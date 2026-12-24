@@ -7,7 +7,7 @@ html.show-intro #intro.intro-out { animation: introLeave 0.45s cubic-bezier(0.6,
 @keyframes introLeave { to { transform: translateY(-101%); } }
 .intro-stage { text-align: center; padding: 24px; position: relative; }
 .intro-bg { position: absolute; top: 50%; left: 50%; width: min(620px, 90vw); transform: translate(-50%, -58%); opacity: 0.07; pointer-events: none; }
-.intro-art { width: min(520px, 90vw); height: auto; display: block; margin: 0 auto; transform: rotate(-0.7deg); }
+.intro-art { width: min(520px, 90vw); height: auto; display: block; margin: 0 auto; transform: rotate(-0.7deg); overflow: visible; }
 .intro-name { margin-top: 18px; font-family: var(--hand); font-size: 36px; font-weight: 700; letter-spacing: -0.02em; opacity: 0; transform: translateY(10px); animation: introIn 0.5s ease 3.7s forwards; }
 .intro-line { margin-top: 7px; font-size: 17px; color: var(--muted); opacity: 0; transform: translateY(10px); animation: introIn 0.5s ease 3.9s forwards; }
 .intro-line em { font-style: normal; color: var(--pink-deep); }
@@ -23,7 +23,7 @@ html.show-intro .ig-tick3 { animation: igDraw 0.18s ease 0.58s forwards; }
 .ig-markwrap { transform-box: fill-box; transform-origin: center; }
 @keyframes igDotPop { from { transform: scale(0); } to { transform: scale(1); } }
 .ig-rocket { transform-box: fill-box; transform-origin: center; transform: scale(0); }
-html.show-intro .ig-rocket { animation: igDotPop 0.42s cubic-bezier(0.2, 1.6, 0.4, 1) 3.15s forwards; }
+html.show-intro .ig-rocket { animation: igDotPop 0.42s cubic-bezier(0.2, 1.6, 0.4, 1) 3.2s forwards; }
 html.show-intro .ig-markwrap { animation: igPulse 0.5s ease 3.55s; }
 @keyframes igPulse { 50% { transform: scale(1.09); } }
 .ig-dot { transform-box: fill-box; transform-origin: center; transform: scale(0); }
@@ -50,6 +50,7 @@ html.show-intro .ig-num1 { animation: igPop 0.32s cubic-bezier(0.2, 1.6, 0.4, 1)
 html.show-intro .ig-num2 { animation: igPop 0.38s cubic-bezier(0.2, 1.6, 0.4, 1) 1.74s forwards; }
 html.show-intro .ig-num3 { animation: igPop 0.3s cubic-bezier(0.2, 1.6, 0.4, 1) 1.86s forwards; }
 .ig-lab { font-family: var(--body); font-size: 9.5px; fill: var(--faint); opacity: 0; }
+@media (max-width: 600px) { .ig-lab { font-size: 11.5px; } .intro-name { margin-top: 24px; } }
 html.show-intro .ig-lab1 { animation: igLabIn 0.45s ease 1.75s forwards; }
 html.show-intro .ig-lab2 { animation: igLabIn 0.45s ease 1.95s forwards; }
 html.show-intro .ig-lab3 { animation: igLabIn 0.45s ease 2.12s forwards; }
@@ -59,7 +60,7 @@ html.show-intro .ig-lab3 { animation: igLabIn 0.45s ease 2.12s forwards; }
 .ig-cliprect { width: 0px; }
 @supports (offset-path: path("M0 0 L1 1")) {
   html.show-intro .ig-pencil { visibility: visible; opacity: 0; offset-path: path("M33 22 C30.5 58 32 94 29.8 128 C29.2 143 30.6 158 30 167.2 C29.8 169.2 30.6 169 32.2 168.4 C70 166.6 108 169 148 167.4 C192 165.8 238 168.6 276 167 C288 166.4 298 167.2 305 166.5"); offset-rotate: auto; animation: igRide 0.95s linear 0.12s both, igPlaneIn 0.35s ease 0.12s both, igFade 0.25s ease 1.12s forwards; }
-  html.show-intro .ig-plane { visibility: visible; opacity: 0; offset-path: path("M45 109 C 72 99 98 90 124 81.5 C 142 75.5 154 65 171 55.5 C 187 46.5 205 39.5 223 31.5 C 235 26.5 245 23.5 253 21.8"); offset-rotate: auto; animation: igRide 1.05s ease-in-out 2.15s both, igShow 0.05s linear 2.15s forwards, igFade 0.3s ease 3.3s forwards; }
+  html.show-intro .ig-plane { visibility: visible; opacity: 0; offset-path: path("M45 109 C 72 99 98 90 124 81.5 C 142 75.5 154 65 171 55.5 C 187 46.5 205 39.5 223 31.5 C 235 26.5 245 23.5 253 21.8"); offset-rotate: auto; animation: igRide 1.05s ease-in-out 2.15s both, igShow 0.05s linear 2.15s forwards, igFade 0.16s ease 3.14s forwards; }
   html.show-intro .ig-cliprect { animation: igClip 1.05s ease-in-out 2.15s forwards; }
 }
 @keyframes igRide { from { offset-distance: 0%; } to { offset-distance: 100%; } }
