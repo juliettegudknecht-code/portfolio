@@ -172,6 +172,10 @@
   .case-grid .case-copy p,.case-grid .case-highlights li,.library .pub .authors {font-size:1rem;line-height:1.6;text-wrap:pretty}
   .case-grid .case-study.case-primary {align-items:center}
   .case-grid .case-primary .case-copy {padding-top:0}
+  .case-grid .case-study.housing {align-items:start}
+  .case-grid .housing .case-copy {padding:0;align-self:start}
+  .case-grid .housing .case-highlights {margin-top:0}
+  .case-grid .housing .case-highlights li:first-child {margin-top:0}
   .library .pub .pub-title,.project h3,.tl-pane h3 {font-weight:510;line-height:1.24}
   @media(min-width:901px){
     .hero-grid {align-items:start}
@@ -575,9 +579,9 @@
 </div>
       <div class="stats reveal" role="list" aria-label="At a glance">
         <div class="stat allocation" role="listitem" aria-label="About 5 billion dollars in annual HUD grants calculated by my team"><b aria-hidden="true">5B</b><span>in annual HUD grants calculated by my team</span></div>
-        <div class="stat" role="listitem"><b>6</b><span>federal grant programs</span></div>
+        <div class="stat" role="listitem"><b>6</b><span>federal formula program calculations</span></div>
         <div class="stat dollars" role="listitem" aria-label="More than 20 million dollars a year in grants I oversaw at Education"><svg class="doodle stat-doodle c-berry" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-papers"></use></svg><b aria-hidden="true">20M+</b><span>a year in grants I&nbsp;oversaw at Education</span></div>
-        <div class="stat" role="listitem"><svg class="doodle stat-doodle c-violet" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-pencil"></use></svg><b>77</b><span>national data products with automated checks</span></div>
+        <div class="stat" role="listitem"><svg class="doodle stat-doodle c-violet" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-pencil"></use></svg><b>77</b><span>national data products with automated Excel output</span></div>
         <div class="stat" role="listitem"><svg class="doodle stat-doodle c-amber" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-heart"></use></svg><b>8M+</b><span>students counted in the data I stewarded</span></div>
         <div class="stat" role="listitem"><svg class="doodle stat-doodle c-blue" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-mega"></use></svg><b>1,200</b><span>people at my largest keynote</span></div>
       </div>
@@ -595,24 +599,10 @@
 
       <div class="case-grid">
         <article class="case-study case-primary housing">
-          <svg viewBox="0 0 440 250" aria-hidden="true" class="town">
-            <rect width="440" height="250" fill="#fcf6e9"/>
-            <path d="M0 174Q80 92 225 160T440 144V250H0" fill="#d6dfce"/><svg class="neighborhood" x="22" y="102" width="396" height="112" viewBox="12 42 422 118" aria-hidden="true">
-          <path transform="translate(43 72) scale(1.1)" fill="#d79b37" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z"/><path transform="translate(62 58) scale(0.6)" fill="#4773a3" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z"/><path transform="translate(223 55) scale(0.7)" fill="#cf795f" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z"/><path transform="translate(378 65) scale(1.2)" fill="#d79b37" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z"/><path transform="translate(403 82) scale(0.6)" fill="#4773a3" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z"/><circle cx="132" cy="81" r="28" fill="#f5cf7b"/>
-        </svg>
-            <g stroke="#324665" stroke-width="2" fill="none">
-              <path d="M54 91Q180 6 349 62" stroke-dasharray="3 6"/>
-              <g transform="translate(236 39) rotate(17)">
-                <path fill="#87a9d2" d="M-64-13h43v26h-43zM21-13h43v26H21z"/>
-                <path d="M-50-13v26m14-26v26m72-26v26m14-26v26M-64 0H64"/>
-                <rect x="-14" y="-17" width="28" height="34" rx="4" fill="#efbd77"/>
-                <path d="M-16 19q16 26 32 0z" fill="#fff"/><path d="M0 26v13"/>
-              </g>
-            </g>
-            <path fill="#c98236" d="M103 24l3 10 10 3-10 3-3 10-3-10-10-3 10-3zM372 26l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
-          </svg>
           <div class="case-copy"><h3>Months of lead time on $5 billion in HUD grants</h3>
             <p>Our team applies formulas set by Congress to calculate about $5 billion in annual grants across six programs. Our preliminary estimates gave HUD leaders months to review potential funding changes before allocation deadlines.</p>
+          </div>
+          <div class="case-copy">
             <ul class="case-highlights">
               <li>Developed and implemented Python code that produced preliminary estimates for all six programs.</li>
               <li>Develop a Python model that estimates annual allocations in minutes for grantees across all 50 states, D.C., and U.S. territories.</li>
@@ -627,11 +617,11 @@
             <img src="assets/images/juliette-gudknecht-outside-the-u-s-department-of.jpg" alt="Juliette Gudknecht outside the U.S. Department of Education" width="720" height="720">
           </div>
           <div class="case-copy">
-            <h3 class="case-visual-title">Automated checks for 77 national data products</h3>
+            <h3 class="case-visual-title">Automated Excel output for 77 national data products</h3>
             <p>As the IDEA Section 618 data steward, I managed 12 national data collections covering more than 8 million children and students with disabilities. I led two of them, Discipline and Personnel.</p>
             <p>Each year, I checked the files states sent us and prepared the tables we published on school discipline and special education staffing.</p>
             <ul class="case-highlights">
-              <li>Automated data checks and reporting in Python for about 400 Excel tabs across 77 national data products.</li>
+              <li>Automated the Excel output and data checks in Python for about 400 tabs across 77 national data products.</li>
               <li>Built reusable data checks and Section 508 reporting templates that staff across OSEP now use.</li>
               <li>Calculated the IDEA GPRA performance measures the Department used in its Congressional Justification.</li>
               <li>Oversaw 15 grants totaling more than $20 million a year, including as lead project officer for the Weiss Center.</li>
@@ -854,7 +844,7 @@
           <p class="desc">As the IDEA Section 618 data steward, I managed 12 national data collections covering more than 8 million children and students with disabilities. Those data helped inform roughly $15 billion a year in IDEA formula funding.</p>
           <ul>
             <li>Led national Discipline reporting for 2023–24 and 2024–25 and Personnel reporting for 2024–25. Set reporting requirements, validated state submissions, reviewed which values to suppress, and documented the tables. Published the 2023–24 Discipline data on ED’s Open Data Platform.</li>
-            <li>Automated data checks and reporting for about 400 Excel tabs across 77 national data products using Python. Built Section 508 reporting templates that colleagues across OSEP adopted.</li>
+            <li>Automated the Excel output and data checks for about 400 tabs across 77 national data products using Python. Built Section 508 reporting templates that colleagues across OSEP adopted.</li>
             <li>Integrated more than 700 source files into one IDEA dashboard covering 16,742 districts. Presented the prototype to the Assistant Secretary for Special Education and Rehabilitative Services.</li>
             <li>Oversaw 15 grants totaling more than $20 million a year. Served as co-project officer for the Center for IDEA Fiscal Reporting and lead project officer for the Weiss Center, where I reviewed the center’s accessibility work.</li>
             <li>Built OSEP’s first national dataset of monitoring findings by extracting 327 findings from 79 reports across 28 states and reporting entities.</li>
