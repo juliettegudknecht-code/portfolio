@@ -770,9 +770,10 @@ dialog.shotbox::backdrop, dialog.privacy::backdrop { background: rgba(4, 6, 14, 
 .case-primary .case-visual { min-height: 480px; }
 .case-photo { clip-path: polygon(0 0, 100% 2%, 97% 96%, 4% 100%); }
 .case-photo::after { content: ''; position: absolute; z-index: 5; inset: 14px; pointer-events: none; background: linear-gradient(#ef9ac4, #ef9ac4) left top / 28px 1px no-repeat, linear-gradient(#ef9ac4, #ef9ac4) left top / 1px 28px no-repeat, linear-gradient(#77aede, #77aede) right bottom / 28px 1px no-repeat, linear-gradient(#77aede, #77aede) right bottom / 1px 28px no-repeat; opacity: 0.76; }
-.case-photo img { width: 100%; height: 100%; display: block; object-fit: cover; filter: saturate(0.82) contrast(1.04); transition: transform 0.28s cubic-bezier(0.25, 1, 0.5, 1), filter 0.28s ease; }
+.case-photo img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; filter: saturate(0.82) contrast(1.04); transition: transform 0.28s cubic-bezier(0.25, 1, 0.5, 1), filter 0.28s ease; }
 .case-primary:hover .case-photo img { transform: scale(1.045); }
 .case-primary:hover .case-photo img { filter: saturate(1) contrast(1.02); }
+@media (min-width: 721px) and (max-width: 960px) { .case-study.case-primary .case-photo { min-height: 0; aspect-ratio: 4 / 3; } .case-photo img { object-position: center 70%; } }
 .case-visual-title { position: absolute; z-index: 8; left: 22px; bottom: 24px; width: max-content; max-width: calc(100% - 44px); margin: 0; padding: 10px 15px 11px; border: 1px solid rgba(239, 154, 196, 0.72); border-bottom-width: 4px; background: rgba(8, 11, 25, 0.88); color: #fff; box-shadow: 7px 7px 0 rgba(69, 54, 111, 0.42); font-family: var(--hand); font-size: clamp(19px, 2.4vw, 29px); line-height: 1.08; text-align: left; transform: rotate(-0.7deg); transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.25, 1, 0.5, 1); pointer-events: none; }
 .case-primary:hover .case-visual-title { color: #ef9ac4; border-color: #ef9ac4; transform: rotate(0deg) translateX(3px); }
 .case-fastfacts { display: flex; align-items: center; min-height: 320px; overflow: hidden; border-top: 1px solid rgba(70, 83, 129, 0.8); border-bottom: 1px solid rgba(70, 83, 129, 0.8); }
