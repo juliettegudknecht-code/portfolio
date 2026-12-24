@@ -3,7 +3,7 @@
 Portfolio of Juliette Gudknecht, federal data scientist. Live at [juliettegud.com](https://juliettegud.com/).
 
 - Part of the HUD team that calculates about $5 billion a year in grants using formulas set by Congress.
-- Managed 12 national data collections and oversaw more than $20 million a year in grants at the U.S. Department of Education.
+- Co-managed 12 national data collections and oversaw more than $20 million a year in grants at the U.S. Department of Education.
 - Automated the Excel output and data checks for 77 national data products.
 
 Hand-built with plain HTML, CSS, and JavaScript. No frameworks, no build step, no trackers. Everything the site needs is in this repository.
