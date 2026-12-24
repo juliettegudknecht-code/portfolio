@@ -42,8 +42,8 @@
   --ink: #24252b;
   --muted: #54565e;
   --faint: #696b71;
-  --pink: #a84470;
-  --pink-deep: #8c2f56;
+  --pink: #8a2846;
+  --pink-deep: #74203a;
   --pink-soft: #e7e4e0;
   --pink-faint: #f6f4f1;
   --hand: "Bricolage Grotesque", "Atkinson Hyperlegible", -apple-system, sans-serif;
@@ -61,7 +61,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
-::selection { background: #f8dcec; }
+::selection { background: #dbe4ef; }
 a { color: var(--pink-deep); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; border-radius: 6px; }

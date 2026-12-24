@@ -125,7 +125,7 @@
   .hero-visual { width: min(100%, 350px); min-height: 0; justify-self: center; }
   .hero-photo { position: relative; inset: auto; width: 100%; transform: none; }
   .hero-photo img {
-    clip-path: none; box-sizing: border-box; border: 5px solid #eee9dd;
+    clip-path: none; box-sizing: border-box; border: 5px solid #eceef1;
     filter: none; box-shadow: none;
   }
   .hero-shuttle { width: 110px; height: 95px; left: -34px; bottom: 64px; }
@@ -206,7 +206,7 @@
     width: min(100%, 200px); color: var(--muted);
   }
   #projects .photo-link img, .talk .vplay img {
-    display: block; width: 100%; border: 4px solid #eee9dd;
+    display: block; width: 100%; border: 4px solid #eceef1;
     box-sizing: border-box; border-radius: 0;
   }
   #projects .photo-link .photo-ico { display: none; }
