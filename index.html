@@ -155,6 +155,11 @@
     .stats .allocation b {white-space:nowrap}
   }
 </style>
+<style>
+  .skill-path {grid-template-rows:repeat(5,minmax(150px,auto))}
+  .stop-lead {grid-row:5;transform:rotate(-.5deg)}
+  @media (max-width:720px) {.stop-lead {transform:none}}
+</style>
 <style media="print">.launchpad,.sky-map,.neighborhood,.cassiopeia {display:none}</style>
 <link rel="stylesheet" href="assets/css/sky.css">
 <script defer src="assets/js/sky.js"></script>
@@ -504,8 +509,6 @@
       <nav class="site" aria-label="Site">
         <a href="#featured-work">Highlights</a>
         <a href="#work">Experience</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Skills</a>
         <a href="#publications">Research</a>
         <a href="#speaking">Speaking</a>
         <a href="#about">About</a>
@@ -967,7 +970,7 @@
     </div>
   </section>
 
-  <section id="education" class="reveal">
+  <section id="education" class="reveal" data-nav="work">
     <div class="wrap sec-grid">
       <h2 class="sec-label">Education<svg class="doodle rail-spot rs-education c-berry" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-books"></use></svg></h2>
       <div class="sec-body">
@@ -1004,7 +1007,7 @@
     </div>
   </section>
 
-  <section id="skills" class="skills reveal">
+  <section id="skills" class="skills reveal" data-nav="work">
     <div class="wrap sec-grid">
       <h2 class="sec-label">Skills<svg class="doodle rail-spot rs-skills c-blue" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-bulb"></use></svg></h2>
       <div class="sec-body">
@@ -1054,12 +1057,18 @@
               <img class="skill-toolmark logo-javascript" src="assets/images/javascript-logo.svg" alt="" width="33" height="33">
             </div>
           </article>
+          <article class="skill-stop stop-lead">
+            <span class="skill-dot" aria-hidden="true"></span>
+            <svg class="doodle skill-mark c-berry" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-flag"></use></svg>
+            <h3>Lead the work.</h3>
+            <p>I’ve led two national data collections, managed a national grant competition, and founded a nonprofit. I set the requirements, bring the right offices together, and keep the work on schedule.</p>
+          </article>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="projects" class="reveal">
+  <section id="projects" class="reveal" data-nav="work">
     <div class="wrap sec-grid">
       <h2 class="sec-label">Projects<svg class="doodle rail-spot rs-projects c-violet" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-planet"></use></svg></h2>
       <div class="sec-body">
@@ -1314,7 +1323,7 @@
     </div>
   </section>
 
-  <section id="honors" class="reveal">
+  <section id="honors" class="reveal" data-nav="publications">
     <div class="wrap sec-grid">
       <h2 class="sec-label">Awards &amp; press<svg class="doodle rail-spot rs-honors c-amber" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-flag"></use></svg></h2>
       <div class="sec-body">
@@ -1561,7 +1570,7 @@
 
 
 
-<script src="assets/js/main.js?v=20261127" defer></script>
+<script src="assets/js/main.js?v=20261224" defer></script>
 <script src="assets/js/accessibility.js" defer></script>
 <script src="assets/js/animations.js?v=20260731c" defer></script>
 <dialog id="citationView" aria-labelledby="citeTitle">

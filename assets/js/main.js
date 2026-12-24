@@ -220,11 +220,14 @@
 
   var spyLinks = Array.prototype.slice.call(document.querySelectorAll('nav.site a[href^="#"]'));
   if (spyLinks.length && 'IntersectionObserver' in window) {
-    var spyTargets = spyLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+    // Sections without their own link light up the link named in data-nav.
+    var spyTargets = spyLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean)
+      .concat(Array.prototype.slice.call(document.querySelectorAll('main section[data-nav]')));
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) {
-          spyLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id); });
+          var navId = en.target.getAttribute('data-nav') || en.target.id;
+          spyLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + navId); });
         }
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
