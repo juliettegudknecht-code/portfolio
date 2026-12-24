@@ -1,6 +1,10 @@
-# juliettegudknecht.github.io/portfolio
+# juliettegud.com
 
-Personal portfolio of Juliette Gudknecht, federal data scientist and data steward. Live at [juliettegudknecht-code.github.io/portfolio](https://juliettegudknecht-code.github.io/portfolio/).
+Portfolio of Juliette Gudknecht, federal data scientist. Live at [juliettegud.com](https://juliettegud.com/).
+
+- Part of the HUD team that calculates about $5 billion a year in grants using formulas set by Congress.
+- Managed 12 national data collections and oversaw more than $20 million a year in grants at the U.S. Department of Education.
+- Automated data checks and reporting across 77 national data products.
 
 Hand-built with plain HTML, CSS, and JavaScript. No frameworks, no build step, no trackers. Everything the site needs is in this repository.
 
@@ -20,7 +24,7 @@ assets/
     animations.js                   scroll reveal and starfield
   images/                           photos and the nebula background
   fonts/                            Atkinson Hyperlegible and Bricolage Grotesque (woff2)
-  Juliette-Gudknecht-Resume.pdf     one-page resume served by the Export button
+  Juliette-Gudknecht-Resume.pdf     earlier one-page resume (the site links the copy in the repository root)
 ```
 
 ## Running locally
