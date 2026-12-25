@@ -324,7 +324,7 @@ var ddDialog = document.getElementById('ddDialog');
   }
 })();
 
-/* Boston by Stella Lefty. Playback starts only after a visitor clicks. */
+/* Boston by Stella Lefty, then Never Say Never by Justin Bieber, on repeat. Playback starts only after a visitor clicks. */
 (function () {
   var btn = document.getElementById('musicBtn');
   if (!btn) return;
@@ -334,7 +334,7 @@ var ddDialog = document.getElementById('ddDialog');
     on = playing;
     btn.classList.toggle('playing', on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.setAttribute('aria-label', on ? 'Pause Boston by Stella Lefty' : 'Play Boston by Stella Lefty');
+    btn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
   }
 
   // The card stays invisible unless the browser refuses to start the song.
@@ -369,7 +369,7 @@ var ddDialog = document.getElementById('ddDialog');
       height: '200',
       width: '240',
       videoId: 'v2ttAph6PhM',
-      playerVars: { autoplay: want ? 1 : 0, controls: 1, playsinline: 1, rel: 0, loop: 1, playlist: 'v2ttAph6PhM' },
+      playerVars: { autoplay: want ? 1 : 0, controls: 1, playsinline: 1, rel: 0, loop: 1, playlist: '_Z5-P9v3F8w' },
       events: {
         onReady: function () { ready = true; if (want) { play(); watch(); } },
         onStateChange: function (e) {

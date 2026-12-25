@@ -546,9 +546,24 @@
     if (a.hash === location.hash) setTimeout(route);
   });
 
-  if (phone()) { hint.textContent = 'Swipe the map. Tap a stop to open it.'; $('[data-zoom=all]').textContent = 'Zoom out'; }
+  const mapHint = hint.textContent;
+  function wording() {
+    hint.textContent = phone() ? 'Swipe the map. Tap a stop to open it.' : mapHint;
+    $('[data-zoom=all]').textContent = phone() ? 'Zoom out' : 'Whole map';
+  }
+  wording();
+  phoneQuery.addEventListener('change', wording);
   fitFrame();
-  new ResizeObserver(() => { fitFrame(); if (zoom === 1 && !frame) look(draw().x, 0, 1); }).observe(scroller);
+  measure();
+  let frameWidth = scroller.clientWidth;
+  // Turning a phone or resizing the window keeps the train in view.
+  new ResizeObserver(() => {
+    fitFrame();
+    if (scroller.clientWidth === frameWidth) return;
+    frameWidth = scroller.clientWidth;
+    measure();
+    if (!moving) { const p = draw(); look(p.x, zoom === 1 ? 0 : p.y, zoom); }
+  }).observe(scroller);
   show();
   look(draw().x, 0, 1);
   route();

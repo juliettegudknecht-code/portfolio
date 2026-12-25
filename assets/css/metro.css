@@ -162,6 +162,7 @@
   html body .station-body .talk-note-card { font-size:1.03rem; line-height:1.6; } html body .station-body .talk-note-card b { font:700 1.25rem/1.25 var(--hv); }
   .station-body .talk-pair .talk-copy { grid-column:1/-1; grid-row:1; } .station-body .talk-pair { grid-template-columns:1fr 1fr; align-items:start; }
   .station-body .talk-pair .shot { padding:0; } .station-body .talk-pair .shot-cap { display:none; } html body .station-body .talk-pair .shot img { object-position:50% 25%; }
+  .station-body :is(p,li,.talk-desc) a, .sec-body > p a, .story p a { text-decoration:underline; text-underline-offset:3px; }
   .station-nav { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1px; background:#7b5870; }
   .station-nav button { min-height:54px; }
   .station-nav .dlg-close { background:var(--k); color:#24102c; }
@@ -400,4 +401,17 @@ html[data-a11y~="motion"] .doors { visibility:hidden !important; }
   @keyframes reel-call { from { opacity:0; } }
   @keyframes reel-in { to { transform:scale(5.2); } }
   @keyframes reel-out { to { opacity:0; visibility:hidden; } }
+}
+
+/* Pop-ups, progress bar, menu and footer in the metro colours */
+@media screen {
+  html body dialog:is(.shotbox,.vidbox,.privacy)::backdrop { background:#24102ce6; }
+  html body dialog:is(.shotbox,.vidbox,.privacy), html body dialog.shotbox img { border-radius:0; }
+  html body dialog:is(.shotbox,.vidbox,.privacy) .close { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:0; background:#f06fae; color:#1c0d1b; font-size:1.5rem; line-height:1; }
+  html body header .scrollbar :is(span,i,b) { background:#f06fae !important; }
+  html { scrollbar-color:#93478a #1c0d1b; }
+}
+@media screen and (max-width:900px) {
+  html body header nav.site a:last-child { padding-inline:.7rem !important; }
+  html body footer .foot-thanks { text-align:left; }
 }

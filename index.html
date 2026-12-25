@@ -160,7 +160,7 @@
 <style media="print">.launchpad,.sky-map,.neighborhood,.cassiopeia {display:none}</style>
 <link rel="stylesheet" href="assets/css/sky.css?v=20261224">
 <script defer src="assets/js/sky.js?v=20261225"></script>
-<script defer src="assets/js/metro.js?v=20261225x"></script>
+<script defer src="assets/js/metro.js?v=20261225zb"></script>
 <style media="screen">
   .hero h1 {font-weight:490;letter-spacing:-.043em;line-height:1.01}
   .hero .lede {font-size:clamp(1.03rem,1.4vw,1.16rem);line-height:1.57;max-width:50ch;text-wrap:pretty}
@@ -285,7 +285,7 @@
     #intro .intro-skip { bottom: 6px; }
   }
 </style>
-<link rel="stylesheet" href="assets/css/metro.css?v=20261225x">
+<link rel="stylesheet" href="assets/css/metro.css?v=20261225zb">
 <script>
 /* Opening reel: every load and refresh, but not with reduced motion or a direct link to a stop or citation. CSS ends it; this skips it early. */
 (function (d) {
@@ -1370,7 +1370,7 @@
       </article>
     </div>
     <dialog class="station" id="stationDialog" aria-label="Station">
-      <div class="station-stage" tabindex="-1"></div>
+      <div class="station-stage" tabindex="0" role="region" aria-label="About this stop"></div>
       <div class="station-nav">
         <button type="button" class="dlg-prev">Previous stop</button>
         <button type="button" class="dlg-next">Next stop</button>
@@ -1436,7 +1436,7 @@
 </footer>
 
 <button class="to-top" id="toTop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M13 8L20 2L27 8" fill="none" stroke="#93478a" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 23Q5 13 15 13H25Q35 13 35 23V42H5Z" fill="#fff" stroke="#1c0d1b" stroke-width="2.500"/><path d="M9.500 23Q9.500 17 15 17H25Q30.500 17 30.500 23V29H9.500Z" fill="#1c0d1b"/><path d="M6 32H34V37H6Z" fill="#f06fae"/><path d="M11 43L8 47M29 43L32 47" stroke="#1c0d1b" stroke-width="2.500" stroke-linecap="round"/></svg></button>
-<button class="music-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Play Boston by Stella Lefty" title="Boston by Stella Lefty">
+<button class="music-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Play music" title="Music: Boston by Stella Lefty, then Never Say Never by Justin Bieber">
   <svg class="m-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l10-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="16" cy="16" r="3"></circle></svg>
   <span class="meq" aria-hidden="true"><i></i><i></i><i></i></span>
 </button>
@@ -1485,7 +1485,7 @@
 <dialog class="privacy" id="privacyDialog" aria-label="Privacy policy">
   <button class="close" id="privacyClose" aria-label="Close">&times;</button>
   <h2>Privacy policy</h2>
-  <div class="updated">Last updated June 2026</div>
+  <div class="updated">Last updated December 2026</div>
   <p>This is a personal portfolio site. It does <strong>not collect personal information</strong>, run analytics or advertising trackers, or set tracking cookies.</p>
   <p><strong>On-device settings.</strong> If you change the accessibility options (reduce motion, larger text, and so on), those choices are stored only in your own browser using local storage so the site remembers them on your next visit. They never leave your device and are never sent anywhere. You can clear them anytime with the &ldquo;Reset&rdquo; button in the accessibility panel.</p>
   <p><strong>Contact &amp; links.</strong> If you email me, I receive whatever you choose to send (your name, email address, and message) and use it only to reply. This site also links to outside services like LinkedIn, Google Scholar, and YouTube, and the talk videos and music are YouTube embeds. Videos load from YouTube only when you press play. On a computer the music does too. On phones the music player loads when the opening ticket appears, but it stays silent until you tap. Once you follow a link or one of these players loads, that service runs under its own privacy policy, not mine.</p>
@@ -1505,7 +1505,7 @@
 
 
 
-<script src="assets/js/main.js?v=20261225y" defer></script>
+<script src="assets/js/main.js?v=20261225zb" defer></script>
 <script src="assets/js/accessibility.js" defer></script>
 <script src="assets/js/animations.js?v=20260731c" defer></script>
 <dialog id="citationView" aria-labelledby="citeTitle">
