@@ -646,11 +646,17 @@
       visible = entries[entries.length - 1].isIntersecting;
       if (!visible || arrived || !entries.some(e => e.intersectionRatio >= .5) || document.documentElement.classList.contains('show-intro')) return;
       arrived = true;
-      if (still() || dialog.open || location.hash.startsWith('#stop-') || moved) return;
+      if (dialog.open || location.hash.startsWith('#stop-') || moved) return;
+      // The doors open at HUD once, if the map is still on screen when the train pulls in.
+      const arrive = () => setTimeout(() => {
+        const box = scroller.getBoundingClientRect(), seen = Math.min(innerHeight, box.bottom) - Math.max(0, box.top);
+        if (!moved && follow && !drag && !document.querySelector('dialog[open], .a11y-panel.open') && seen > box.height * .5) openDoors();
+      }, 350);
+      if (still()) return arrive();
       const target = lines.p.stops[index].at;
       at = -260;
       scroller.scrollLeft = 0;
-      travel(target, {express:true});
+      travel(target, {express:true, then:arrive});
     }, {threshold:[0, .5, .75]}).observe(scroller);
   } else visible = true;
 })();
