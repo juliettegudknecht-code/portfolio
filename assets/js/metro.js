@@ -229,12 +229,13 @@
     };
     stopRide();
     switch ((name || '').toLowerCase()) {
-      case 'help': return print('open("hud")   ride to a station and open the doors\ngo("unesco")  ride there, doors closed\nride("pink")  board a line at its first stop: plum, lilac or pink\nnext()  prev()  zoom(2)  map()  stations()');
+      case 'help': return print('open("hud")   ride to a station and open the doors\ngo("unesco")  ride there, doors closed\nride("pink")  board a line at its first stop: plum, lilac or pink\nnext()  prev()  zoom(2)  map()  stations()\npaint()  personalize your train');
       case 'stations': return print(ORDER.map(l => CODE[l] + '  ' + lines[l].stops.map(s => s.button.dataset.station).join(', ')).join('\n'));
       case 'open': return to(arg, {close:near(), then:openDoors});
       case 'go': return to(arg);
       case 'next': return step(1);
       case 'prev': return step(-1);
+      case 'paint': return to('design', {close:near(), then:openDoors});
       case 'surprise': {
         const others = buttons.filter(b => b !== lines[line].stops[index].button);
         return to(others[Math.floor(Math.random() * others.length)].dataset.station, {close:near(), then:openDoors});
@@ -251,7 +252,7 @@
   }
   // A pick types its own code, one character at a time; the visitor presses Enter.
   const enter = $('.console-enter');
-  let typing = 0;
+  let typing = 0, picked = false;
   function ready(on) { enter.disabled = !on; enter.classList.toggle('is-ready', on); }
   function type(code, focus) {
     clearTimeout(typing);
@@ -267,7 +268,7 @@
     if (focus && phone()) { $('.console-enter').scrollIntoView({block:'center', behavior:'smooth'}); typing = setTimeout(key, 550); }
     else typing = setTimeout(key, 120);
   }
-  all('.console-picks button').forEach(b => b.addEventListener('click', () => type(b.dataset.code, true)));
+  all('.console-picks button').forEach(b => b.addEventListener('click', () => { picked = true; type(b.dataset.code, true); }));
   prompt.addEventListener('input', () => { clearTimeout(typing); ready(prompt.value.trim() !== ''); });
   $('.console').addEventListener('submit', e => {
     e.preventDefault();
@@ -635,12 +636,51 @@
   });
   if (location.hash === '#metro' && cramped()) addEventListener('load', () => toMap(false));
 
-  // Web and design: paint the train.
-  all('[data-paint]').forEach(b => b.addEventListener('click', () => {
-    b.closest('.paint').style.setProperty('--paint', b.dataset.paint);
-    train.style.setProperty('--train-paint', b.dataset.paint);
-    all('[data-paint]').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+  // Personalize your train. The choices are kept in this browser only.
+  const STOCK = {coat:'white', color:'', pattern:'stripe'}, KEEP = 'metro-train';
+  const SHAPES = {
+    hearts: x => `M ${x} 9.6 C ${x - 7} 5.4 ${x - 3.6} .2 ${x} 3.2 C ${x + 3.6} .2 ${x + 7} 5.4 ${x} 9.6 Z`,
+    stars: x => 'M' + Array.from({length:10}, (_, i) => { const r = i % 2 ? 2 : 4.7, a = Math.PI * i / 5; return (x + r * Math.sin(a)).toFixed(2) + ' ' + (5.4 - r * Math.cos(a)).toFixed(2); }).join('L') + 'Z',
+    dots: x => `M${x - 3.6} 5.4a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0-7.2 0Z`
+  };
+  const model = $('.paint svg'), options = all('[data-set]');
+  const choices = key => options.filter(b => b.dataset.set === key).map(b => b.dataset.to);
+  let mine = {...STOCK};
+  try {
+    const kept = JSON.parse(localStorage.getItem(KEEP)) || {};
+    for (const key in STOCK) if (choices(key).includes(kept[key])) mine[key] = kept[key];
+  } catch (e) { /* storage is off */ }
+  [train, model].forEach(t => t.querySelectorAll('.stripe').forEach(stripe => {
+    const charm = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    charm.setAttribute('class', 'charm');
+    stripe.after(charm);
   }));
+  function dress() {
+    for (const t of [train, model]) {
+      t.dataset.coat = mine.coat;
+      t.dataset.pattern = mine.pattern;
+      if (mine.color) t.style.setProperty('--train-paint', mine.color); else t.style.removeProperty('--train-paint');
+      const shape = SHAPES[mine.pattern];
+      t.querySelectorAll('.charm').forEach(c => c.setAttribute('d', shape ? [-12, 0, 12].map(shape).join('') : ''));
+    }
+    options.forEach(b => b.setAttribute('aria-pressed', String(mine[b.dataset.set] === b.dataset.to)));
+    try { localStorage.setItem(KEEP, JSON.stringify(mine)); } catch (e) { /* storage is off */ }
+  }
+  options.forEach(b => b.addEventListener('click', () => { mine[b.dataset.set] = b.dataset.to; dress(); }));
+  $('.paint-reset').addEventListener('click', () => { mine = {...STOCK}; dress(); });
+  $('.paint-lucky').addEventListener('click', () => {
+    const before = JSON.stringify(mine);
+    do for (const key in STOCK) { const c = choices(key); mine[key] = c[Math.floor(Math.random() * c.length)]; } while (JSON.stringify(mine) === before);
+    dress();
+  });
+  // Close the doors and ride the length of the line in the new colors.
+  $('.paint-ride').addEventListener('click', () => {
+    dialog.close();
+    const scene = phone() ? $('.strip') : $('.metro-frame');
+    scene.scrollIntoView({block:'start', behavior:still() ? 'instant' : 'smooth'});
+    setTimeout(() => { if (!dialog.open) go(line, index > lines[line].stops.length / 2 ? 0 : lines[line].stops.length - 1); }, still() ? 0 : 800);
+  });
+  dress();
 
   const mapHint = hint.textContent;
   function wording() {
@@ -680,7 +720,7 @@
     const hello = new IntersectionObserver(entries => {
       if (!entries.some(e => e.isIntersecting)) return;
       hello.disconnect();
-      if (!phone() && !prompt.value && document.activeElement !== prompt) type('ride("pink")', false);
+      if (!picked && !phone() && !prompt.value && document.activeElement !== prompt) type('ride("pink")', false);
     }, {threshold:.6});
     hello.observe($('.console'));
     // Enter works from anywhere while a typed command is waiting on screen.

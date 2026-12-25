@@ -467,7 +467,7 @@ html[data-a11y~="motion"] .doors { visibility:hidden !important; }
   .metro-station, .metro-train { -webkit-tap-highlight-color:transparent; } html:not(.uses-keys) body .metro-station:is(:focus,:focus-visible) { outline:0 !important; box-shadow:none !important; }
   /* Web and design */
   .paint { background:#1c0d1b; color:#fff; padding:1.4rem clamp(1rem,3vw,1.8rem); } .paint svg { display:block; width:min(100%,560px); height:auto; margin:0 auto; }
-  .paint .body { fill:#eeebf2; stroke:#1d1019; stroke-width:1; } .paint .glass { fill:#1d1019; } .paint .stripe { fill:var(--paint); transition:fill .35s; } .paint .rail { stroke:#7b5870; stroke-width:1.6; }
+  .paint .body { fill:#eeebf2; stroke:#1d1019; stroke-width:1; } .paint .glass { fill:#1d1019; } .paint .stripe { fill:var(--train-paint,#93478a); } .paint .rail { stroke:#7b5870; stroke-width:1.6; }
   .paint-row { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:1.2rem; } .paint-row button { display:flex; align-items:center; gap:.5rem; min-height:46px; padding:0 .9rem; border:1px solid #8d7c96; background:none; color:#fff; font:700 1rem var(--hv); cursor:pointer; }
   .paint-row button[aria-pressed=true] { background:#fff; color:#1c0d1b; } .paint-row i { width:18px; height:18px; border-radius:50%; } html body .station-body .paint-note { margin:.9rem 0 0; max-width:none; color:#e6d9ea !important; text-align:center; font-size:.95rem; }
   html body .station-body .swatches { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:10px; margin:0; padding:0; border:0; list-style:none; } html body .station-body .swatches::before, html body .station-body .swatches li::before { display:none; } html body .station-body .swatches li { display:block; margin:0; padding:0; }
@@ -514,3 +514,18 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 @media (prefers-reduced-motion:reduce) { .metro-dot.is-punched { animation:none; } }
 @media screen { html body .station-sign .sign-now { width:fit-content; margin:0 0 .7rem; padding:.2rem .65rem .25rem; background:#0d060c; border:2px solid #b3a9bd; color:#ffb1d6; font:900 1.2rem/1.15 Doto,var(--mono); text-transform:uppercase; } }
 @media screen { html[data-a11y~="contrast"] body .station-sign .sign-now { color:#fff; } }
+@media screen {
+  /* Personalize your train */
+  :is(.metro-train,.paint svg) :is(.body,.glass,.stripe,.charm) { transition:fill .35s; } .charm { fill:var(--train-paint,var(--line,#93478a)); }
+  :is(.metro-train,.paint svg):not([data-pattern=stripe]) .stripe { visibility:hidden; }
+  [data-coat=blush] .body { fill:#ffc9e1; } [data-coat=lavender] .body { fill:#d5c3f5; } [data-coat=night] .body { fill:#3b2355; stroke:#cdb6ee; } [data-coat=night] .glass { fill:#ffe9a3; }
+  html body .station-body .paint { margin:0 0 2rem; padding-top:2rem; } html body .station-body .paint svg { width:min(100%,680px); }
+  html body .station-body .paint .paint-label { margin:1.3rem 0 .5rem; max-width:none; color:#ffb1d6; font-weight:700; text-align:center; } .paint .paint-row { margin-top:0; } .paint-row i { box-shadow:0 0 0 1px #fff8; }
+  .paint-go { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:1.8rem; } .paint-go button { min-height:54px; padding:0 1.2rem; border:1px solid #8d7c96; background:none; color:#fff; font:700 1rem var(--hv); cursor:pointer; } .paint-go .paint-ride { border-color:#f06fae; background:#f06fae; color:#1c0d1b; font-size:1.15rem; } .paint-go button:hover { text-decoration:underline; text-underline-offset:4px; }
+  .paint :is(button):focus-visible { outline:3px solid #fff; outline-offset:3px; }
+  html body .metro-station[data-station=design]:not([aria-current]) b { color:#ff9fcd; }
+  .console-picks .pick-paint { border-color:#f06fae; background:#f06fae; color:#1c0d1b; font-weight:700; } .console-picks .pick-paint:hover { background:#ff9fcd; }
+}
+@media screen and (max-width:760px) { .paint-go .paint-ride { flex:1 0 100%; } }
+@media screen { html body .metro-station[data-station=education][aria-current] b { padding-inline:.12rem; } }
+@media screen { html[data-a11y] body .station-body .paint :is(.paint-label,.paint-note) { color:#fff !important; } html[data-a11y~="contrast"] body .paint-row button:not([aria-pressed=true]), html[data-a11y~="contrast"] body .paint-go button:not(.paint-ride) { border-color:#fff; color:#fff; } }

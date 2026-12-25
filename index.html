@@ -21,10 +21,10 @@
 
 
 
-<link rel="stylesheet" href="assets/css/base.css?v=20261226w">
-<link rel="stylesheet" href="assets/css/components.css?v=20261226w">
-<link rel="stylesheet" href="assets/css/responsive.css?v=20261226w">
-<link rel="stylesheet" href="assets/css/fonts.css?v=20261226w">
+<link rel="stylesheet" href="assets/css/base.css?v=20261227a">
+<link rel="stylesheet" href="assets/css/components.css?v=20261227a">
+<link rel="stylesheet" href="assets/css/responsive.css?v=20261227a">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261227a">
 <style media="screen">
   #hf-atmos { display: none; }
   #stars { opacity: .55; }
@@ -158,9 +158,9 @@
   @media (max-width:720px) {.stop-lead {transform:none}}
 </style>
 <style media="print">.launchpad,.sky-map,.neighborhood,.cassiopeia {display:none}</style>
-<link rel="stylesheet" href="assets/css/sky.css?v=20261226w">
-<script defer src="assets/js/sky.js?v=20261226w"></script>
-<script defer src="assets/js/metro.js?v=20261226w"></script>
+<link rel="stylesheet" href="assets/css/sky.css?v=20261227a">
+<script defer src="assets/js/sky.js?v=20261227a"></script>
+<script defer src="assets/js/metro.js?v=20261227a"></script>
 <style media="screen">
   .hero h1 {font-weight:490;letter-spacing:-.043em;line-height:1.01}
   .hero .lede {font-size:clamp(1.03rem,1.4vw,1.16rem);line-height:1.57;max-width:50ch;text-wrap:pretty}
@@ -285,7 +285,7 @@
     #intro .intro-skip { bottom: 6px; }
   }
 </style>
-<link rel="stylesheet" href="assets/css/metro.css?v=20261226w">
+<link rel="stylesheet" href="assets/css/metro.css?v=20261227a">
 <script>
 /* Opening reel: every load and refresh, but not with reduced motion or a direct link to a stop or citation. CSS ends it; this skips it early. */
 (function (d) {
@@ -650,7 +650,7 @@
             <button type="button" class="metro-station above" data-station="columbia" data-lines="l" data-year="2021–24" style="--x:50.33%;--y:29.93%" tabindex="-1" aria-haspopup="dialog"><b>Columbia research</b><small>2021–24</small></button>
             <button type="button" class="metro-station above" data-station="education" data-lines="l" data-year="2018–23" style="--x:9.67%;--y:29.93%" tabindex="-1" aria-haspopup="dialog"><b>Educational history</b><small>2018–23</small></button>
             <button type="button" class="metro-station above" data-station="skills" data-lines="l" data-year="Tools and methods" style="--x:57.33%;--y:29.93%" tabindex="-1" aria-haspopup="dialog"><b>Skills</b><small>Tools and methods</small></button>
-            <button type="button" class="metro-station above" data-station="design" data-lines="l" data-year="Things I make" style="--x:64.67%;--y:29.93%" tabindex="-1" aria-haspopup="dialog"><b>Web and design</b><small>Things I make</small></button>
+            <button type="button" class="metro-station above" data-station="design" data-lines="l" data-year="Pick your colors" style="--x:64.67%;--y:29.93%" tabindex="-1" aria-haspopup="dialog"><b>PERSONALIZE YOUR TRAIN</b><small>Pick your colors</small></button>
             <button type="button" class="metro-station above" data-station="library" data-lines="l" data-year="Search all 16 works" style="--x:73.13%;--y:29.93%" tabindex="-1" aria-haspopup="dialog"><b>Research library</b><small>Search all 16 works</small></button>
             <button type="button" class="metro-station below" data-station="authentic" data-lines="k" data-year="2020–24" style="--x:16.00%;--y:76.80%" tabindex="-1" aria-haspopup="dialog"><b>Authentic Social</b><small>2020–24</small></button>
             <button type="button" class="metro-station below" data-station="nonprofit" data-lines="k" data-year="2021–now" style="--x:24.66%;--y:76.80%" tabindex="-1" aria-haspopup="dialog"><b>Autism advocacy</b><small>2021–now</small></button>
@@ -690,6 +690,7 @@
               <button type="button" data-code='ride("lilac")'>Board the research line</button>
               <button type="button" data-code='ride("pink")'>Board the advocacy line</button>
               <button type="button" data-code="surprise()">Surprise me</button>
+              <button type="button" class="pick-paint" data-code="paint()">Personalize your train</button>
             </div>
             <div class="console-log" role="log" aria-label="Console output"></div>
             <label><span aria-hidden="true">&gt;&gt;&gt;</span><input type="text" aria-label="Type a command to drive the train" spellcheck="false" autocapitalize="none" enterkeyhint="go"><button type="submit" class="console-enter" disabled>Enter &#8629;</button></label>
@@ -1117,18 +1118,18 @@
       </article>
       <article id="stop-design">
         <header class="station-sign">
-          <h2><span class="roundel line-l" aria-hidden="true">LC</span><span>Web and design</span></h2>
+          <h2><span class="roundel line-l" aria-hidden="true">LC</span><span>PERSONALIZE YOUR TRAIN</span></h2>
+<p class="sign-role">Paint it, pattern it, and send it down the line.</p>
 
         </header>
-        <div class="plain-text plain-sum"><b>In plain words</b><p>I love making websites and graphics. Here you can see the colors, letters and pictures from this site, and paint a train.</p></div>
+        <div class="plain-text plain-sum"><b>In plain words</b><p>Make the train your own. Pick its colors and pattern, then watch it ride on the map. I love making websites and graphics, and I made this one.</p></div>
         <div class="station-body is-plain">
-          <p class="announce">I love building websites and designing graphics. This site is where the two meet.</p>
-          <section class="tl-pane"><h3>This website</h3>
-          <p>An interactive transit map of my career in HTML, CSS, and JavaScript. It works on phones, by keyboard, and with seven accessibility settings.</p></section>
-          <section class="tl-pane"><h3>Paint a train</h3>
-          <div class="paint" style="--paint:#f06fae"><svg viewBox="-66 -17 132 34" aria-hidden="true"><path class="rail" d="M-66 14.5H66"/><g transform="translate(-42)"><path class="body" d="M-22 9Q-22-12-6-12H20V12H-19Q-22 12-22 9Z"/><path class="stripe" d="M-21 4H20V8.5H-21Z"/><path class="glass" d="M-18-1Q-17-8-9-8H-7V-1ZM-3-8H5V-1H-3ZM9-8H16V-1H9Z"/></g><g><path class="body" d="M-20-12H20V12H-20Z"/><path class="stripe" d="M-20 4H20V8.5H-20Z"/><path class="glass" d="M-16-8H-8V-1H-16ZM-4-8H4V-1H-4ZM8-8H16V-1H8Z"/></g><g transform="translate(42)"><path class="body" d="M22 9Q22-12 6-12H-20V12H19Q22 12 22 9Z"/><path class="stripe" d="M21 4H-20V8.5H21Z"/><path class="glass" d="M18-1Q17-8 9-8H7V-1ZM3-8H-5V-1H3ZM-9-8H-16V-1H-9Z"/></g></svg>
-          <div class="paint-row" role="group" aria-label="Paint color"><button type="button" data-paint="#f06fae" aria-pressed="true"><i style="background:#f06fae"></i>Pink</button><button type="button" data-paint="#b99be8" aria-pressed="false"><i style="background:#b99be8"></i>Lilac</button><button type="button" data-paint="#93478a" aria-pressed="false"><i style="background:#93478a"></i>Plum</button><button type="button" data-paint="#6fd3b4" aria-pressed="false"><i style="background:#6fd3b4"></i>Mint</button><button type="button" data-paint="#ff9a5a" aria-pressed="false"><i style="background:#ff9a5a"></i>Sunset</button></div>
-          <p class="paint-note">Your color also goes on the train on the map.</p></div></section>
+          <div class="paint"><svg viewBox="-66 -17 132 34" aria-hidden="true"><path class="rail" d="M-66 14.5H66"/><g transform="translate(-42)"><path class="body" d="M-22 9Q-22-12-6-12H20V12H-19Q-22 12-22 9Z"/><path class="stripe" d="M-21 4H20V8.5H-21Z"/><path class="glass" d="M-18-1Q-17-8-9-8H-7V-1ZM-3-8H5V-1H-3ZM9-8H16V-1H9Z"/></g><g><path class="body" d="M-20-12H20V12H-20Z"/><path class="stripe" d="M-20 4H20V8.5H-20Z"/><path class="glass" d="M-16-8H-8V-1H-16ZM-4-8H4V-1H-4ZM8-8H16V-1H8Z"/></g><g transform="translate(42)"><path class="body" d="M22 9Q22-12 6-12H-20V12H19Q22 12 22 9Z"/><path class="stripe" d="M21 4H-20V8.5H21Z"/><path class="glass" d="M18-1Q17-8 9-8H7V-1ZM3-8H-5V-1H3ZM-9-8H-16V-1H-9Z"/></g></svg>
+          <p class="paint-label" id="paint-coat">Train</p><div class="paint-row" role="group" aria-labelledby="paint-coat"><button type="button" data-set="coat" data-to="white" aria-pressed="false"><i style="background:#eeebf2"></i>White</button><button type="button" data-set="coat" data-to="blush" aria-pressed="false"><i style="background:#ffc9e1"></i>Blush</button><button type="button" data-set="coat" data-to="lavender" aria-pressed="false"><i style="background:#d5c3f5"></i>Lavender</button><button type="button" data-set="coat" data-to="night" aria-pressed="false"><i style="background:#3b2355"></i>Night train</button></div><p class="paint-label" id="paint-color">Trim</p><div class="paint-row" role="group" aria-labelledby="paint-color"><button type="button" data-set="color" data-to="#f06fae" aria-pressed="false"><i style="background:#f06fae"></i>Pink</button><button type="button" data-set="color" data-to="#b99be8" aria-pressed="false"><i style="background:#b99be8"></i>Lilac</button><button type="button" data-set="color" data-to="#93478a" aria-pressed="false"><i style="background:#93478a"></i>Plum</button><button type="button" data-set="color" data-to="#6fd3b4" aria-pressed="false"><i style="background:#6fd3b4"></i>Mint</button><button type="button" data-set="color" data-to="#ff9a5a" aria-pressed="false"><i style="background:#ff9a5a"></i>Sunset</button><button type="button" data-set="color" data-to="#4aa3f0" aria-pressed="false"><i style="background:#4aa3f0"></i>Sky</button></div><p class="paint-label" id="paint-pattern">Pattern</p><div class="paint-row" role="group" aria-labelledby="paint-pattern"><button type="button" data-set="pattern" data-to="stripe" aria-pressed="false">Stripe</button><button type="button" data-set="pattern" data-to="hearts" aria-pressed="false">Hearts</button><button type="button" data-set="pattern" data-to="stars" aria-pressed="false">Stars</button><button type="button" data-set="pattern" data-to="dots" aria-pressed="false">Dots</button></div>
+          <div class="paint-go"><button type="button" class="paint-ride">Send it down the line</button><button type="button" class="paint-lucky">Surprise me</button><button type="button" class="paint-reset">Start over</button></div>
+          <p class="paint-note" role="status">Your train is saved for your next visit.</p></div>
+          <section class="tl-pane"><h3>Built and designed by me</h3>
+          <p>I love building websites and designing graphics, and this site is where the two meet. It is an interactive transit map of my career in HTML, CSS, and JavaScript. It works on phones, by keyboard, and with seven accessibility settings.</p></section>
           <section class="tl-pane"><h3>Colors and lettering</h3>
           <div class="swatches" role="list"><div role="listitem"><i style="background:#93478a"></i><b>Plum</b><span>#93478a</span></div><div role="listitem"><i style="background:#b99be8"></i><b>Lilac</b><span>#b99be8</span></div><div role="listitem"><i style="background:#f06fae"></i><b>Pink</b><span>#f06fae</span></div><div role="listitem"><i style="background:#1c0d1b"></i><b>Night</b><span>#1c0d1b</span></div></div>
           <div class="specimens"><p class="sp-wide">Next stop, data</p><p class="sp-dot">HUD 2026-NOW BRD</p><p class="sp-mono">train.arrive("design")</p></div></section>
@@ -1530,9 +1531,9 @@
 
 
 
-<script src="assets/js/main.js?v=20261226w" defer></script>
-<script src="assets/js/accessibility.js?v=20261226w" defer></script>
-<script src="assets/js/animations.js?v=20261226w" defer></script>
+<script src="assets/js/main.js?v=20261227a" defer></script>
+<script src="assets/js/accessibility.js?v=20261227a" defer></script>
+<script src="assets/js/animations.js?v=20261227a" defer></script>
 <dialog id="citationView" aria-labelledby="citeTitle">
   <form method="dialog"><strong>Citation</strong><button autofocus>Close</button></form>
   <h2 id="citeTitle"></h2><p id="citeAuthors"></p>
