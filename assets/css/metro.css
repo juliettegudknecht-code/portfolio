@@ -741,4 +741,4 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 /* My why: the keynote plays in a train window */
 @media screen { .why-video { position:relative; box-sizing:border-box; width:min(100%,600px); aspect-ratio:16/9; margin-top:1rem; overflow:hidden; background:#000; border:6px solid #1c0d1b; border-radius:24px; } html body #about .why-video .vplay { display:block; width:100%; height:100%; margin:0; padding:0; } html body #about .why-video img, .why-video iframe { display:block; width:100%; height:100%; margin:0; border:0; border-radius:0; object-fit:contain; } .why-video .vplay:focus-visible { outline:4px solid #f06fae; outline-offset:-4px; } html body #about .why-video-cap { margin:.5rem 0 0; font-size:.95rem; line-height:1.4; } }
 @media print { .why-video { display:none; } }
-@media screen and (max-width:480px) { html:not([data-a11y~="large"]) .ticket-simple { padding:.3rem .8rem; font-size:.8rem; line-height:1.4; text-align:center; } }
+@media screen and (max-width:480px) { html:not([data-a11y~="large"]) .ticket-simple { padding:.3rem .7rem; font-size:.78rem; font-stretch:87%; line-height:1.4; text-align:center; } }
