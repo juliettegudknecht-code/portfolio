@@ -34,9 +34,19 @@ a { color:#7a3473; text-underline-offset:.2em; } a:hover { color:#1c0d1b; }
 .links a { display:inline-flex; align-items:center; min-height:46px; padding:0 1rem; border:2px solid #1c0d1b; color:#1c0d1b; font-weight:700; text-decoration:none; }
 .links a:hover { text-decoration:underline; } .links .main { background:#f06fae; }
 footer { margin-top:3rem; padding-top:1.1rem; border-top:3px solid #c6aaf0; color:#5c4a5e; font-size:1rem; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/atkinson-400.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 700; font-display: swap; src: url("assets/fonts/atkinson-700.woff2") format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+html[data-a11y~="large"] { font-size:125%; }
+html[data-a11y~="font"] * { font-family:"Atkinson Hyperlegible",sans-serif !important; } html[data-a11y~="font"] :is(h1,h2) { font-weight:700; }
+html[data-a11y~="contrast"] body, html[data-a11y~="contrast"] :is(.where,footer) { color:#000; } html[data-a11y~="contrast"] :is(.job,main a) { color:#4a0f45; } html[data-a11y~="contrast"] h2, html[data-a11y~="contrast"] footer { border-color:#000; }
+html[data-a11y~="links"] a { text-decoration:underline 2px !important; }
 @media (max-width:480px) { .links a { flex:1 1 auto; justify-content:center; } }
 @media print { body { border:0; font-size:10.5pt; } .page { width:100%; padding:0; } .links, .skip { display:none; } h2, h3 { break-after:avoid; } }
 </style>
+<script>
+/* Use the accessibility settings chosen on the main site. */
+try { var a = JSON.parse(localStorage.getItem('jg_a11y')) || {}; document.documentElement.dataset.a11y = Object.keys(a).filter(function (k) { return a[k]; }).join(' '); } catch (e) {}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

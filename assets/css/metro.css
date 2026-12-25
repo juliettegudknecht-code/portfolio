@@ -542,3 +542,20 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 @media screen and (max-width:900px) and (pointer:coarse) { .reel-board.is-naming { align-content:start; padding-top:78px; } }
 @media screen { .reel-wait .reel-sign, .reel-punch .reel-sign { transition:opacity .4s; } .reel-wait .reel-sign { opacity:0; } }
 @media screen and (max-height:480px) { .reel-board, .reel-board.is-naming { gap:.45rem; padding-block:10px; } .ticket { width:min(400px,96vw,74vh); } .ticket-name input { height:46px; } }
+@media screen and (max-height:480px) {
+  /* Sideways phones: everything on the ticket screen stays clear of Skip intro, even with larger text. */
+  .reel-board, .reel-board.is-naming { gap:6px; padding:8px 12px; } .ticket { width:min(400px,96vw,calc((100vh - 170px)*1.87)); } .ticket-name { margin:0; } .ticket-name label { font-size:18px; } .ticket-name input { width:92px; height:44px; font-size:26px; } .ticket-ask { margin:0; font-size:17px; } .ticket-more { flex-wrap:nowrap; } .ticket-more > * { padding:0 .7rem; font-size:15px; white-space:nowrap; } .reel-skip { right:8px; top:8px; font-size:14px; }
+}
+@media screen and (max-height:480px) and (max-width:700px) { .ticket-name { margin-right:110px; } }
+@media screen { .paint-row button[aria-pressed=true] i { box-shadow:0 0 0 1px #1c0d1b; } }
+@media screen and (max-width:760px) {
+  /* The train stays in view while its colors are picked. */
+  html body .station-body .paint { padding-top:0; } html body .station-body .paint svg { position:sticky; top:0; z-index:2; padding:1.1rem 0 .7rem; background:#1c0d1b; }
+  .paint .paint-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } .paint-row button { padding:0 .7rem; }
+}
+@media screen and (max-height:480px) { html body .station-body .paint svg { position:static; width:min(100%,300px); } }
+@media screen and (max-width:760px) {
+  /* Zoomed right out, names near either end open toward the middle. */
+  .is-far .metro-station:is([data-station=education],[data-station=visa],[data-station=kepler],[data-station=odni],[data-station=authentic],[data-station=leadership],[data-station=leda],[data-station=nonprofit])[aria-current] b { left:0; margin:0; transform:none; }
+  .is-far .metro-station:is([data-station=next],[data-station=campus],[data-station=hud])[aria-current] b { left:100%; margin:0; transform:translateX(-100%); }
+}

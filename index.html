@@ -21,10 +21,10 @@
 
 
 
-<link rel="stylesheet" href="assets/css/base.css?v=20261227f">
-<link rel="stylesheet" href="assets/css/components.css?v=20261227f">
-<link rel="stylesheet" href="assets/css/responsive.css?v=20261227f">
-<link rel="stylesheet" href="assets/css/fonts.css?v=20261227f">
+<link rel="stylesheet" href="assets/css/base.css?v=20261227j">
+<link rel="stylesheet" href="assets/css/components.css?v=20261227j">
+<link rel="stylesheet" href="assets/css/responsive.css?v=20261227j">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261227j">
 <style media="screen">
   #hf-atmos { display: none; }
   #stars { opacity: .55; }
@@ -158,9 +158,9 @@
   @media (max-width:720px) {.stop-lead {transform:none}}
 </style>
 <style media="print">.launchpad,.sky-map,.neighborhood,.cassiopeia {display:none}</style>
-<link rel="stylesheet" href="assets/css/sky.css?v=20261227f">
-<script defer src="assets/js/sky.js?v=20261227f"></script>
-<script defer src="assets/js/metro.js?v=20261227f"></script>
+<link rel="stylesheet" href="assets/css/sky.css?v=20261227j">
+<script defer src="assets/js/sky.js?v=20261227j"></script>
+<script defer src="assets/js/metro.js?v=20261227j"></script>
 <style media="screen">
   .hero h1 {font-weight:490;letter-spacing:-.043em;line-height:1.01}
   .hero .lede {font-size:clamp(1.03rem,1.4vw,1.16rem);line-height:1.57;max-width:50ch;text-wrap:pretty}
@@ -285,7 +285,7 @@
     #intro .intro-skip { bottom: 6px; }
   }
 </style>
-<link rel="stylesheet" href="assets/css/metro.css?v=20261227f">
+<link rel="stylesheet" href="assets/css/metro.css?v=20261227j">
 <script>
 /* Opening reel: every load and refresh, but not with reduced motion or a direct link to a stop or citation. CSS ends it; this skips it early. */
 (function (d) {
@@ -293,6 +293,7 @@
   try {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var nav = performance.getEntriesByType('navigation')[0], fresh = nav && nav.type === 'reload';
+    if (nav && nav.type === 'back_forward') return; // coming back from another page
     if (/^#(stop|cite)-/.test(location.hash) && !fresh) return;
     if (/"motion":true|"motion":1/.test(localStorage.getItem('jg_a11y') || '')) return;
     // A refresh starts again from the top of the page.
@@ -392,7 +393,7 @@
     if (box.value !== name) box.value = name;
     try { if (name) localStorage.setItem('jg_initials', name); else localStorage.removeItem('jg_initials'); } catch (e) {}
     who.textContent = name || 'you';
-    who.setAttribute('font-size', name.length > 2 ? 48 : 58);
+    who.setAttribute('font-size', (name.length > 2 ? 48 : 58) * (/"font"/.test(document.documentElement.dataset.a11y ? '"' + document.documentElement.dataset.a11y.split(' ').join('"') + '"' : '') ? .72 : 1));
     if (!name) { holes.innerHTML = stock; return; }
     var dots = [], col = 0;
     name.split('').forEach(function (c) {
@@ -1585,9 +1586,9 @@
 
 
 
-<script src="assets/js/main.js?v=20261227f" defer></script>
-<script src="assets/js/accessibility.js?v=20261227f" defer></script>
-<script src="assets/js/animations.js?v=20261227f" defer></script>
+<script src="assets/js/main.js?v=20261227j" defer></script>
+<script src="assets/js/accessibility.js?v=20261227j" defer></script>
+<script src="assets/js/animations.js?v=20261227j" defer></script>
 <dialog id="citationView" aria-labelledby="citeTitle">
   <form method="dialog"><strong>Citation</strong><button autofocus>Close</button></form>
   <h2 id="citeTitle"></h2><p id="citeAuthors"></p>

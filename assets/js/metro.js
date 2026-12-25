@@ -398,6 +398,8 @@
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => {
     if (history.state && history.state.doors) history.replaceState({used:1}, '');
+    // A closed stop leaves the address too, so the next one can use the Back button.
+    else if (/^#stop-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
     lines[line].stops[index].button.focus({preventScroll:true});
     const p = draw();
     zoomTo(p.x, middle(), FIT, 700);
@@ -680,7 +682,7 @@
     dialog.close();
     const scene = phone() ? $('.strip') : $('.metro-frame');
     scene.scrollIntoView({block:'start', behavior:still() ? 'instant' : 'smooth'});
-    setTimeout(() => { if (!dialog.open) go(line, index > lines[line].stops.length / 2 ? 0 : lines[line].stops.length - 1); }, still() ? 0 : 800);
+    setTimeout(() => { if (!dialog.open && !moving) go(line, index > lines[line].stops.length / 2 ? 0 : lines[line].stops.length - 1); }, still() ? 0 : 800);
   });
   dress();
 
