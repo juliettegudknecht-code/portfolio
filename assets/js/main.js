@@ -193,6 +193,22 @@
     vidDialog.addEventListener('close', function () { vidWrap.textContent = ''; });
   }
 
+  // The keynote in My why plays where it sits. Without this script it is a plain link to YouTube.
+  var whyPlay = document.querySelector('.why-video .vplay');
+  if (whyPlay) whyPlay.addEventListener('click', function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    dispatchEvent(new Event('jg:quiet'));
+    var frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + whyPlay.getAttribute('data-yt') + '?autoplay=1&playsinline=1&rel=0&start=' + whyPlay.getAttribute('data-start');
+    frame.title = 'My 2025 OSEP Leadership Conference keynote';
+    frame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+    frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    frame.setAttribute('allowfullscreen', '');
+    whyPlay.replaceWith(frame);
+    frame.focus();
+  });
+
   var printOpened = [];
   window.addEventListener('beforeprint', function () {
     printOpened = [];
