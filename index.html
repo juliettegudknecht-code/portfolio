@@ -21,10 +21,10 @@
 
 
 
-<link rel="stylesheet" href="assets/css/base.css?v=20270103d">
-<link rel="stylesheet" href="assets/css/components.css?v=20270103d">
-<link rel="stylesheet" href="assets/css/responsive.css?v=20270103d">
-<link rel="stylesheet" href="assets/css/fonts.css?v=20270103d">
+<link rel="stylesheet" href="assets/css/base.css?v=20270104a">
+<link rel="stylesheet" href="assets/css/components.css?v=20270104a">
+<link rel="stylesheet" href="assets/css/responsive.css?v=20270104a">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20270104a">
 <style media="screen">
   #hf-atmos { display: none; }
   #stars { opacity: .55; }
@@ -158,9 +158,9 @@
   @media (max-width:720px) {.stop-lead {transform:none}}
 </style>
 <style media="print">.launchpad,.sky-map,.neighborhood,.cassiopeia {display:none}</style>
-<link rel="stylesheet" href="assets/css/sky.css?v=20270103d">
-<script defer src="assets/js/sky.js?v=20270103d"></script>
-<script defer src="assets/js/metro.js?v=20270103d"></script>
+<link rel="stylesheet" href="assets/css/sky.css?v=20270104a">
+<script defer src="assets/js/sky.js?v=20270104a"></script>
+<script defer src="assets/js/metro.js?v=20270104a"></script>
 <style media="screen">
   .hero h1 {font-weight:490;letter-spacing:-.043em;line-height:1.01}
   .hero .lede {font-size:clamp(1.03rem,1.4vw,1.16rem);line-height:1.57;max-width:50ch;text-wrap:pretty}
@@ -285,7 +285,7 @@
     #intro .intro-skip { bottom: 6px; }
   }
 </style>
-<link rel="stylesheet" href="assets/css/metro.css?v=20270103d">
+<link rel="stylesheet" href="assets/css/metro.css?v=20270104a">
 <script>
 /* Opening reel: every load and refresh, but not with reduced motion or a direct link to a stop or citation. CSS ends it; this skips it early. */
 (function (d) {
@@ -311,7 +311,7 @@
     if (!d.classList.contains('reel-wait')) return;
     clearTimeout(timer);
     d.classList.replace('reel-wait', 'reel-punch');
-    timer = setTimeout(end, 7500);
+    timer = setTimeout(end, 8950);
   }
   function end() {
     d.classList.remove('reel-on', 'reel-wait', 'reel-punch', 'reel-phone');
@@ -347,10 +347,14 @@
 <body>
 <div class="reel">
   <div class="reel-scene" aria-hidden="true">
-    <div class="reel-sign"><em>Current stop</em><span class="reel-dot">PL</span><strong>HUD CPD</strong><small>Community Planning and Development</small></div>
+    <div class="reel-sign"><em><span>Now arriving</span><span>Current stop</span></em><span class="reel-dot">PL</span><strong>HUD CPD</strong><small>Community Planning and Development</small></div>
     <div class="reel-train"><div class="reel-car"><i class="reel-win"></i><div class="reel-door"><b></b><b></b></div><i class="reel-win"></i></div><div class="reel-car"><i class="reel-win"></i><div class="reel-door"><span class="reel-say">Data that counts everyone</span><b></b><b></b></div><i class="reel-win"></i><span class="reel-dest">HUD CPD</span></div><div class="reel-car"><i class="reel-win"></i><div class="reel-door"><b></b><b></b></div><i class="reel-win"></i></div></div>
     <div class="reel-edge"></div>
-    <p class="reel-call">All aboard!</p>
+  </div>
+  <div class="reel-calls" aria-hidden="true">
+    <p>Now arriving: Plum Line train to HUD.</p>
+    <p>Doors opening. Step back to allow customers to exit.</p>
+    <p>When boarding, please move to the center of the car.</p>
   </div>
   <div class="reel-board">
     <button type="button" class="ticket" data-board="ticket" aria-label="Welcome aboard. Punch your ticket to enter Juliette Gudknecht’s site."><svg viewBox="0 0 824 440" aria-hidden="true"><defs><filter id="ink" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
@@ -1609,9 +1613,9 @@
 
 
 
-<script src="assets/js/main.js?v=20270103d" defer></script>
-<script src="assets/js/accessibility.js?v=20270103d" defer></script>
-<script src="assets/js/animations.js?v=20270103d" defer></script>
+<script src="assets/js/main.js?v=20270104a" defer></script>
+<script src="assets/js/accessibility.js?v=20270104a" defer></script>
+<script src="assets/js/animations.js?v=20270104a" defer></script>
 <dialog id="citationView" aria-labelledby="citeTitle">
   <form method="dialog"><strong>Citation</strong><button autofocus>Close</button></form>
   <h2 id="citeTitle"></h2><p id="citeAuthors"></p>
