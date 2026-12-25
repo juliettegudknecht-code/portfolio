@@ -123,7 +123,7 @@
   const side = z => Math.max(0, Math.round((scroller.clientWidth - map.offsetWidth * z) / 2));   // centres a map narrower than the screen
   function rest() { map.style.transform = side(1) ? `translate(${side(1)}px,0)` : ''; }
   const drop = z => z < 1 ? Math.max(0, (scroller.clientHeight - 14 - map.offsetHeight * z) / 2) : 0;   // keeps a small map centred
-  const FIT = 1, MAX = 3.2, near = () => phone() ? 1.25 : 1.35;
+  const FIT = 1, MAX = 3.2, near = () => phone() ? 1 : 1.1;
   function fitFrame() {
     scroller.style.setProperty('--map-h', map.offsetHeight + 26 + 'px');
     if (zoom === 1 && !moving) rest();
@@ -271,7 +271,7 @@
     if (focus && phone()) { $('.console-enter').scrollIntoView({block:'center', behavior:'smooth'}); typing = setTimeout(key, 550); }
     else typing = setTimeout(key, 120);
   }
-  all('.console-picks button').forEach(b => b.addEventListener('click', () => { picked = true; type(b.dataset.code, true); }));
+  all('.console-picks button').forEach(b => b.addEventListener('click', () => { picked = true; busy = true; type(b.dataset.code, true); }));
   prompt.addEventListener('input', () => { clearTimeout(typing); ready(prompt.value.trim() !== ''); });
   $('.console').addEventListener('submit', e => {
     e.preventDefault();
@@ -324,6 +324,7 @@
   }
   const following = () => ORDER[(ORDER.indexOf(line) + 1) % ORDER.length];
 
+  let busy = false;                          // a visitor is using the map or console, so nothing opens by itself
   let moved = false;                         // a visitor has already sent the train somewhere
   function go(toLine, toIndex, options) {
     moved = true;
@@ -529,7 +530,9 @@
   // Zoom: buttons, ctrl or pinch on a trackpad, two fingers, and drag to pan.
   const clamp = z => Math.max(floor(), Math.min(MAX, z));
   const snap = z => Math.abs(z - 1) < .08 ? 1 : z;     // the buttons stop at the normal size on the way past
+  all('[data-zoom]').forEach(b => b.addEventListener('pointerdown', () => { busy = true; }));
   all('[data-zoom]').forEach(b => b.addEventListener('click', () => {
+    busy = true;
     if (dragged) return;                       // a hold already did the zooming
     stopRide();
     const v = view(), z = {in:snap(clamp(zoom * 1.5)), out:snap(clamp(zoom / 1.5)), all:whole()}[b.dataset.zoom];
@@ -811,7 +814,8 @@
 
   if ('IntersectionObserver' in window) {
     let arrived = false;
-    // The opening express run: end to end on the Plum Line, once.
+    // The opening express run: end to end on the Plum Line, once. It starts from the whole map.
+    if (!still()) { measure(); look(viewWidth / 2, middle(), phone() ? whole() : Math.min(.86, whole())); }
     new IntersectionObserver(entries => {
       visible = entries[entries.length - 1].isIntersecting;
       if (!visible || arrived || !entries.some(e => e.intersectionRatio >= .5) || document.documentElement.classList.contains('show-intro')) return;
@@ -820,13 +824,14 @@
       // The doors open at HUD once, if the map is still on screen when the train pulls in.
       const arrive = () => setTimeout(() => {
         const box = scroller.getBoundingClientRect(), seen = Math.min(innerHeight, box.bottom) - Math.max(0, box.top);
-        if (!moved && follow && !drag && !document.querySelector('dialog[open], .a11y-panel.open') && seen > box.height * .5) openDoors();
+        if (!moved && !busy && follow && !drag && !document.querySelector('dialog[open], .a11y-panel.open') && seen > box.height * .5) openDoors();
       }, 350);
       if (still()) return arrive();
       const target = lines.p.stops[index].at;
       at = -260;
-      scroller.scrollLeft = 0;
-      travel(target, {express:true, then:arrive});
+      draw();
+      // Hold on the whole map for a moment, then follow the train in.
+      setTimeout(() => { if (!moved && !dialog.open) travel(target, {express:true, close:FIT, then:arrive}); }, 900);
     }, {threshold:[0, .5, .75]}).observe(scroller);
   } else visible = true;
 })();
