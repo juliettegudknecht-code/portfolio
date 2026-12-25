@@ -284,9 +284,41 @@
     #intro .intro-skip { bottom: 6px; }
   }
 </style>
-<link rel="stylesheet" href="assets/css/metro.css?v=20261225">
+<link rel="stylesheet" href="assets/css/metro.css?v=20261225b">
+<script>
+/* Opening reel: once per visit, never with reduced motion or a direct link. CSS ends it; this skips it early. */
+(function (d) {
+  try {
+    if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (/"motion":true|"motion":1/.test(localStorage.getItem('jg_a11y') || '')) return;
+    if (sessionStorage.getItem('jg_reel')) return;
+    sessionStorage.setItem('jg_reel', '1');
+  } catch (e) {}
+  d.classList.add('reel-on');
+  function end() {
+    d.classList.remove('reel-on');
+    ['keydown', 'click', 'wheel', 'touchmove'].forEach(function (t) { removeEventListener(t, skip, true); });
+  }
+  function skip(e) {
+    if (e.type === 'keydown' && /^(Shift|Control|Alt|Meta)$/.test(e.key)) return;
+    if (e.type === 'click' || (e.type === 'keydown' && /^(Enter| |Escape)$/.test(e.key))) { e.preventDefault(); e.stopPropagation(); }
+    end();
+  }
+  ['keydown', 'click', 'wheel', 'touchmove'].forEach(function (t) { addEventListener(t, skip, {capture: true, passive: t === 'wheel' || t === 'touchmove'}); });
+  setTimeout(end, 5400);
+})(document.documentElement);
+</script>
 </head>
 <body>
+<div class="reel" aria-hidden="true">
+  <div class="reel-scene">
+    <div class="reel-sign"><span class="reel-dot">PL</span><strong>HUD CPD</strong><small>Community Planning and Development</small></div>
+    <div class="reel-train"><div class="reel-car"><i class="reel-win"></i><div class="reel-door"><b></b><b></b></div><i class="reel-win"></i></div><div class="reel-car"><i class="reel-win"></i><div class="reel-door"><b></b><b></b></div><i class="reel-win"></i><span class="reel-dest">HUD CPD</span></div><div class="reel-car"><i class="reel-win"></i><div class="reel-door"><b></b><b></b></div><i class="reel-win"></i></div></div>
+    <div class="reel-edge"></div>
+    <p class="reel-call">All aboard!</p>
+  </div>
+  <button type="button" class="reel-skip" tabindex="-1">Skip intro</button>
+</div>
 <div id="hf-atmos" aria-hidden="true"><div class="hf-neb"></div><div class="hf-scrim"></div></div>
 <div id="stars" aria-hidden="true"></div>
 

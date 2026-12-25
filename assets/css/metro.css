@@ -117,7 +117,7 @@
   .station-body .case-study { display:block; padding:0; border:0; }
   .station-body .case-study > * + * { margin-top:1.2rem; }
   .station-body .case-copy { max-width:none; margin:0; padding:0; }
-  .station-body .case-visual { min-height:0; height:auto; padding:0; background:none; }
+  .station-body .case-visual { min-height:0; height:auto; margin-bottom:1.5rem; padding:0; background:none; }
   .station-body .case-photo img, .station-body .photo-link img { display:block; position:static; width:min(100%,430px); height:auto; border-radius:0; }
   .station-body :is(p,li,.desc) { max-width:68ch; }
   .station-body .shot.photo-link { display:block; width:100%; }
@@ -222,4 +222,36 @@ html[data-a11y~="motion"] .doors { visibility:hidden !important; }
   html body .hero .stats { padding:1.2rem .9rem .8rem 3.3rem; background:linear-gradient(90deg,#0000 .8rem,#3a2138 .8rem 2.3rem,#0000 2.3rem),#f7dcea; }
   html body .hero .stats .stat { grid-template-columns:6.4rem minmax(0,1fr); gap:.6rem; }
   html body .hero .stats .stat b { font-size:1.08rem; }
+}
+
+/* Opening reel: the train pulls in, stops at HUD CPD, and the doors open onto the page. */
+.reel { display:none; }
+@media screen and (prefers-reduced-motion:no-preference) {
+  .reel-on { overflow:hidden; }
+  .reel-on .reel { --car:max(94vw,660px); --tall:clamp(250px,46vh,430px); position:fixed; z-index:1000; inset:0; display:block; overflow:hidden; background:#1c0d1b; animation:reel-out .55s 4.5s ease-in both; }
+  .reel-scene { position:absolute; inset:0; background:linear-gradient(#0000 55%,#1c0d1b 90%),url(../images/metro-vault.svg) 50% 0/cover; transform-origin:50% calc(100% - 92px - var(--tall)*.45); animation:reel-in 1.25s 3.75s cubic-bezier(.7,0,.9,.5) both; }
+  .reel-sign { position:absolute; left:50%; top:clamp(76px,11vh,120px); translate:-50% 0; display:grid; grid-template-columns:auto auto; align-items:center; gap:.2rem .8rem; width:max-content; max-width:92vw; padding:1rem 1.5rem; border-top:9px solid #f06fae; background:#1c0d1b; color:#fff; }
+  .reel-sign strong { font:400 clamp(1.9rem,6vw,3.4rem)/1 var(--wide); }
+  .reel-sign small { grid-column:1/-1; font:400 clamp(.86rem,2.4vw,1.05rem)/1.4 var(--hv); }
+  .reel-dot { display:grid; place-items:center; width:clamp(38px,8vw,54px); aspect-ratio:1; border-radius:50%; box-shadow:0 0 0 2px #fff; background:#93478a; font:700 1.1rem/1 var(--hv); }
+  .reel-train { position:absolute; bottom:92px; left:50%; display:flex; gap:10px; width:max-content; height:var(--tall); margin-left:calc(var(--car)*-1.5 - 10px); animation:reel-arrive 2.7s cubic-bezier(.12,.62,.16,1) both; }
+  .reel-car { position:relative; display:flex; justify-content:space-between; align-items:flex-start; width:var(--car); height:100%; padding:calc(var(--tall)*.2) 5% 0; border-radius:16px 16px 6px 6px; box-shadow:inset 0 8px #fff9;
+    background:linear-gradient(#0000 61%,#93478a 61% 70%,#f06fae 70% 74%,#0000 74%),linear-gradient(#0000 80%,#b3a9bd 80% 81%,#0000 81% 86%,#b3a9bd 86% 87%,#0000 87%),#e9e5ee; }
+  .reel-win { width:29%; height:38%; border:7px solid #1c0d1b; border-radius:20px; background:linear-gradient(115deg,#f7dcea 0 34%,#fff3f9 34% 46%,#f7dcea 46%); }
+  .reel-door { position:absolute; left:50%; bottom:0; translate:-50% 0; width:clamp(150px,24%,290px); height:86%; overflow:hidden; border:7px solid #1c0d1b; border-bottom:0; background:#fff3f9; }
+  .reel-door b { position:absolute; top:0; bottom:0; width:50%; border:2px solid #1c0d1b; background:linear-gradient(#0000 53.5%,#93478a 53.5% 64.5%,#f06fae 64.5% 69.3%,#0000 69.3%),#ddd6e4; }
+  .reel-door b::after { content:""; position:absolute; inset:10% 20% 53%; border-radius:9px; background:#4a1f46; }
+  .reel-door b:first-child { left:0; } .reel-door b:last-child { right:0; }
+  .reel-car:nth-child(2) .reel-door b:first-child { animation:reel-l .75s 2.95s cubic-bezier(.6,0,.2,1) both; }
+  .reel-car:nth-child(2) .reel-door b:last-child { animation:reel-r .75s 2.95s cubic-bezier(.6,0,.2,1) both; }
+  .reel-dest { position:absolute; left:5%; top:5%; padding:.15rem .7rem; background:#0d060c; color:#ffb1d6; font:900 clamp(1rem,2.4vw,1.5rem)/1.2 Doto,var(--mono); }
+  .reel-edge { position:absolute; inset:auto 0 0; height:92px; border-top:8px solid #efecf3; background:radial-gradient(circle,#fff 0 6px,#d3b2dd 7px 10px,#0000 11px) 0 8px/58px 28px repeat-x,linear-gradient(#967f9b 0 44px,#4e3a4d 44px); }
+  .reel-call { position:absolute; left:0; right:0; bottom:14px; margin:0; color:#fff; font:400 1.35rem/1.2 var(--wide); text-align:center; animation:reel-say .3s 2.95s both; }
+  .reel-skip { position:absolute; right:16px; top:16px; min-height:44px; padding:0 1rem; border:1px solid #fff; border-radius:0; background:#1c0d1b; color:#fff; font:400 .9rem var(--mono); cursor:pointer; }
+  @keyframes reel-arrive { from { transform:translateX(calc(var(--car)*-2.2)); } }
+  @keyframes reel-l { to { transform:translateX(-96%); } }
+  @keyframes reel-r { to { transform:translateX(96%); } }
+  @keyframes reel-say { from { opacity:0; } }
+  @keyframes reel-in { to { transform:scale(9); } }
+  @keyframes reel-out { to { opacity:0; visibility:hidden; } }
 }
