@@ -116,18 +116,21 @@
     if (on) measure();
     moving = on;
     map.style.willChange = on ? 'transform' : '';
-    if (!on && zoom === 1) map.style.transform = '';
+    if (!on && zoom === 1) rest();
   }
-  // Phones can zoom out until the whole map fits across the screen.
-  const floor = () => phone() ? Math.min(1, scroller.clientWidth / map.offsetWidth) : 1;
+  // Phones can zoom out until the whole map fits across the screen; larger screens show it whole and can go further.
+  const whole = () => Math.min(1, scroller.clientWidth / map.offsetWidth), floor = () => phone() ? whole() : Math.min(.65, whole());
+  const side = z => Math.max(0, Math.round((scroller.clientWidth - map.offsetWidth * z) / 2));   // centres a map narrower than the screen
+  function rest() { map.style.transform = side(1) ? `translate(${side(1)}px,0)` : ''; }
   const drop = z => z < 1 ? Math.max(0, (scroller.clientHeight - 14 - map.offsetHeight * z) / 2) : 0;   // keeps a small map centred
   const FIT = 1, MAX = 3.2, near = () => phone() ? 1.25 : 1.35;
   function fitFrame() {
     scroller.style.setProperty('--map-h', map.offsetHeight + 26 + 'px');
+    if (zoom === 1 && !moving) rest();
   }
   function view() {                          // the svg point now at the centre
     const unit = map.offsetWidth / viewWidth * zoom;
-    return {x:(scroller.scrollLeft + scroller.clientWidth / 2) / unit, y:zoom < 1 ? svg.viewBox.baseVal.height / 2 : (scroller.scrollTop + scroller.clientHeight / 2) / unit, z:zoom};
+    return {x:(scroller.scrollLeft + scroller.clientWidth / 2 - side(zoom)) / unit, y:zoom < 1 ? svg.viewBox.baseVal.height / 2 : (scroller.scrollTop + scroller.clientHeight / 2) / unit, z:zoom};
   }
   function look(x, y, z) {
     zoom = z;
@@ -136,7 +139,7 @@
     const top = z === 1 ? 0 : Math.max(0, Math.min(size.h * z + 14 - size.ch, y * unit - size.ch / 2));
     // Scrolling lands on whole pixels, so the transform carries the remainder.
     const wholeLeft = Math.round(left), wholeTop = Math.round(top);
-    map.style.transform = z === 1 && !moving ? '' : `translate(${wholeLeft - left}px,${wholeTop - top + drop(z)}px) scale(${z})`;
+    if (z === 1 && !moving) rest(); else map.style.transform = `translate(${wholeLeft - left + side(z)}px,${wholeTop - top + drop(z)}px) scale(${z})`;
     stretch(z);
     zoomed(z > 1);
     scroller.scrollLeft = wholeLeft;
@@ -383,7 +386,8 @@
       open.type = 'button';
       const name = document.createElement('b'), when = document.createElement('span');
       name.textContent = button.querySelector('b').textContent;
-      when.textContent = /^\d{4}/.test(button.dataset.year) ? button.dataset.year : '';
+      const note = button.querySelector('small').textContent;
+      when.textContent = /\d{4}/.test(note) ? [button.dataset.role, note].filter(Boolean).join(', ') : '';
       open.append(name, when);
       open.addEventListener('click', () => goTo(button));
       item.append(open);
@@ -526,10 +530,11 @@
 
   // Zoom: buttons, ctrl or pinch on a trackpad, two fingers, and drag to pan.
   const clamp = z => Math.max(floor(), Math.min(MAX, z));
+  const snap = z => Math.abs(z - 1) < .08 ? 1 : z;     // the buttons stop at the normal size on the way past
   all('[data-zoom]').forEach(b => b.addEventListener('click', () => {
     if (dragged) return;                       // a hold already did the zooming
     stopRide();
-    const v = view(), z = {in:clamp(zoom * 1.5), out:clamp(zoom / 1.5), all:floor()}[b.dataset.zoom];
+    const v = view(), z = {in:snap(clamp(zoom * 1.5)), out:snap(clamp(zoom / 1.5)), all:whole()}[b.dataset.zoom];
     const p = b.dataset.zoom === 'in' && zoom <= 1 ? draw() : v;
     follow = true;
     zoomTo(p.x, p.y, z, 350);
@@ -537,12 +542,12 @@
   function zoomAt(clientX, clientY, z) {
     glide(false); cancelAnimationFrame(camFrame); cancelAnimationFrame(frame); at = lines[line].stops[index].at; draw();
     const box = scroller.getBoundingClientRect(), px = clientX - box.left, py = clientY - box.top;
-    const mx = (scroller.scrollLeft + px) / zoom, my = (scroller.scrollTop + py - drop(zoom)) / zoom;
+    const mx = (scroller.scrollLeft + px - side(zoom)) / zoom, my = (scroller.scrollTop + py - drop(zoom)) / zoom;
     zoom = clamp(z);
-    map.style.transform = zoom === 1 ? '' : `translate(0,${drop(zoom)}px) scale(${zoom})`;
+    map.style.transform = `translate(${side(zoom)}px,${drop(zoom)}px) scale(${zoom})`;
     stretch(zoom);
     zoomed(zoom > 1);
-    scroller.scrollLeft = mx * zoom - px;
+    scroller.scrollLeft = mx * zoom + side(zoom) - px;
     scroller.scrollTop = my * zoom - py;
   }
   scroller.addEventListener('wheel', e => {
@@ -572,7 +577,7 @@
     draw();
     glide(true);
     const top = 14, from = map.offsetWidth / viewWidth * zoom;
-    const ax = (scroller.scrollLeft + px) / from, ay = (scroller.scrollTop + py - top - drop(zoom)) / from;
+    const ax = (scroller.scrollLeft + px - side(zoom)) / from, ay = (scroller.scrollTop + py - top - drop(zoom)) / from;
     let last = 0, speed = 0;
     const step = now => {
       const dt = last ? Math.min(40, now - last) : 0;
@@ -646,7 +651,7 @@
       holdTimer = setTimeout(() => {
         dragged = true;
         const p = draw(), unit = map.offsetWidth / viewWidth * zoom, train = zoom === 1 && b.dataset.zoom === 'in';
-        holdZoom(train ? p.x * unit - scroller.scrollLeft : scroller.clientWidth / 2, train ? p.y * unit + 14 : scroller.clientHeight / 2, b.dataset.zoom === 'in' ? 1 : -1);
+        holdZoom(train ? p.x * unit - scroller.scrollLeft + side(zoom) : scroller.clientWidth / 2, train ? p.y * unit + 14 : scroller.clientHeight / 2, b.dataset.zoom === 'in' ? 1 : -1);
       }, 260);
     });
     b.addEventListener('pointerleave', halt);
