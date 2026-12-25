@@ -24,7 +24,7 @@
   const articles = [...stops.children];
   stage.append(...articles);
   // Print shows every station as a plain list.
-  addEventListener('beforeprint', () => stops.append(...articles));
+  addEventListener('beforeprint', () => { stops.append(...articles); document.querySelector('.story').open = true; });
   addEventListener('afterprint', () => stage.append(...articles));
 
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches ||
