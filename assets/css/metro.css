@@ -702,3 +702,4 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 @media screen and (min-width:361px) and (max-width:389px) { .metro-tools { gap:6px; } .paint-open { flex-basis:8.6rem; padding-inline:.5rem; gap:.4rem; } .metro-zoom button { min-width:44px; } }
 @media screen { html body main .hero { padding-bottom:58px; } }
 @media screen and (max-width:600px) { html body .hero .actions { width:100%; } }
+@media screen { .station-sign .sign-time { margin:.55rem 0 0; color:#ffb1d6; font:400 1rem/1.4 var(--hv); } .station-sign .sign-time b { font-weight:700; } html[data-a11y~="contrast"] body .sign-time { color:#fff; } }

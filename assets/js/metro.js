@@ -18,6 +18,14 @@
   const buttons = all('button.metro-station');
   const viewWidth = svg.viewBox.baseVal.width;
 
+  // Time at the current stop goes up by itself. The first month counts as one, as it does on LinkedIn.
+  document.querySelectorAll('[data-since]').forEach(e => {
+    const [year, month] = e.dataset.since.split('-').map(Number), now = new Date();
+    const total = Math.max(1, (now.getFullYear() - year) * 12 + now.getMonth() + 2 - month);
+    const say = (n, word) => n ? n + ' ' + word + (n > 1 ? 's' : '') : '';
+    e.textContent = [say(Math.floor(total / 12), 'year'), say(total % 12, 'month')].filter(Boolean).join(', ');
+  });
+
   $('.metro-ui').hidden = false;
   $('.metro-lines').hidden = false;
   const dialog = document.getElementById('stationDialog'), stage = $('.station-stage'), stops = $('.metro-stops');
