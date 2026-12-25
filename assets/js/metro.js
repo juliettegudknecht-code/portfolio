@@ -35,6 +35,12 @@
   for (const id of ORDER) {
     const track = document.getElementById('track-' + id);
     const length = track.getTotalLength();
+    // Sample the track once; asking the SVG for points on every frame is slow.
+    const points = Array.from({length:Math.ceil(length / 2) + 1}, (_, i) => { const p = track.getPointAtLength(Math.min(length, i * 2)); return {x:p.x, y:p.y}; });
+    const point = s => {
+      const n = Math.max(0, Math.min(length, s)) / 2, i = Math.min(points.length - 2, Math.floor(n)), k = n - i;
+      return {x:points[i].x + (points[i + 1].x - points[i].x) * k, y:points[i].y + (points[i + 1].y - points[i].y) * k};
+    };
     const stops = buttons.filter(b => b.dataset.lines.includes(id)).map(button => {
       const x = parseFloat(button.style.getPropertyValue('--x')) / 100 * viewWidth;
       let lo = 0, hi = length;               // tracks only ever run left to right
@@ -45,7 +51,7 @@
       // The next stop sits past the end of the finished track.
       return {button, at:Math.max(lo, length + x - track.getPointAtLength(length).x)};
     }).sort((a, b) => a.at - b.at);
-    lines[id] = {track, length, stops};
+    lines[id] = {track, length, stops, point};
   }
 
   // Phones get each line as a tall list, newest stop first, in place of the wide map.
@@ -90,10 +96,10 @@
 
   // Past either end of the track the train continues in a straight line.
   function place(car, s) {
-    const {track, length} = lines[line];
+    const {length, point} = lines[line];
     const on = Math.max(0, Math.min(length, s));
-    const p = track.getPointAtLength(on);
-    const a = track.getPointAtLength(Math.max(0, on - 1)), b = track.getPointAtLength(Math.min(length, on + 1));
+    const p = point(on);
+    const a = point(on - 7), b = point(on + 7);  // a wide sample turns the car gently
     const angle = Math.atan2(b.y - a.y, b.x - a.x), extra = s - on;
     car.setAttribute('transform', `translate(${p.x + Math.cos(angle) * extra} ${p.y + Math.sin(angle) * extra}) rotate(${angle * 180 / Math.PI}) scale(${CAR_SCALE})`);
     return p;
@@ -115,7 +121,15 @@
   }
 
   /* Camera: scale the map inside its fixed frame and scroll to keep a point centred. */
-  let zoom = 1;
+  let zoom = 1, moving = false;
+  const size = {};
+  function measure() { size.w = map.offsetWidth; size.h = map.offsetHeight; size.cw = scroller.clientWidth; size.ch = scroller.clientHeight; }
+  function glide(on) {                       // keep the map on its own layer only while it moves
+    if (on) measure();
+    moving = on;
+    map.style.willChange = on ? 'transform' : '';
+    if (!on && zoom === 1) map.style.transform = '';
+  }
   const FIT = 1, NEAR = 2.3, MAX = 3.2;
   function fitFrame() {
     scroller.style.setProperty('--map-h', map.offsetHeight + 26 + 'px');
@@ -126,23 +140,29 @@
   }
   function look(x, y, z) {
     zoom = z;
-    map.style.transform = z === 1 ? '' : `scale(${z})`;
-    const unit = map.offsetWidth / viewWidth * z;
-    scroller.scrollLeft = x * unit - scroller.clientWidth / 2;
-    scroller.scrollTop = z === 1 ? 0 : y * unit - scroller.clientHeight / 2;
+    const unit = size.w / viewWidth * z;
+    const left = Math.max(0, Math.min(size.w * z - size.cw, x * unit - size.cw / 2));
+    const top = z === 1 ? 0 : Math.max(0, Math.min(size.h * z + 14 - size.ch, y * unit - size.ch / 2));
+    // Scrolling lands on whole pixels, so the transform carries the remainder.
+    const wholeLeft = Math.round(left), wholeTop = Math.round(top);
+    map.style.transform = z === 1 && !moving ? '' : `translate(${wholeLeft - left}px,${wholeTop - top}px) scale(${z})`;
+    scroller.scrollLeft = wholeLeft;
+    scroller.scrollTop = wholeTop;
   }
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   let camFrame = 0;
   function zoomTo(x, y, z, time = 500, done) {
     cancelAnimationFrame(camFrame);
+    measure();
     if (still()) { look(x, y, z); if (done) done(); return; }
+    glide(true);
     const from = view();
     let begun = 0;
     const step = now => {
       begun = begun || now;
       const t = Math.min(1, (now - begun) / time), k = ease(t);
       look(from.x + (x - from.x) * k, from.y + (y - from.y) * k, from.z * Math.pow(z / from.z, k));
-      if (t < 1) camFrame = requestAnimationFrame(step); else if (done) done();
+      if (t < 1) camFrame = requestAnimationFrame(step); else { glide(false); if (done) done(); }
     };
     camFrame = requestAnimationFrame(step);
   }
@@ -152,9 +172,11 @@
   function travel(target, {express = false, close = zoom, then} = {}) {
     cancelAnimationFrame(frame);
     cancelAnimationFrame(camFrame);
+    measure();
     const from = at, distance = target - from, start = view();
     const finish = () => { if (then) then(); };
     if (still()) { at = target; const p = draw(); look(p.x, p.y, close); return finish(); }
+    glide(true);
     const time = phone() ? 520 : express ? 3400 : Math.abs(distance) < 1 ? 420 : Math.max(700, Math.min(1500, 480 + Math.abs(distance) * 1.6));
     let begun = 0, last = 0;
     const step = now => {
@@ -165,7 +187,7 @@
       const k = Math.min(1, t * 2.2), hold = ease(k);
       look(start.x + (p.x - start.x) * hold, start.y + (p.y - start.y) * hold, start.z * Math.pow(close / start.z, ease(t)));
       last = now;
-      if (t < 1) frame = requestAnimationFrame(step); else finish();
+      if (t < 1) frame = requestAnimationFrame(step); else { glide(false); finish(); }
     };
     frame = requestAnimationFrame(step);
   }
@@ -404,7 +426,7 @@
     zoomTo(p.x, p.y, z, 350);
   }));
   function zoomAt(clientX, clientY, z) {
-    cancelAnimationFrame(camFrame); cancelAnimationFrame(frame); at = lines[line].stops[index].at; draw();
+    glide(false); cancelAnimationFrame(camFrame); cancelAnimationFrame(frame); at = lines[line].stops[index].at; draw();
     const box = scroller.getBoundingClientRect(), px = clientX - box.left, py = clientY - box.top;
     const mx = (scroller.scrollLeft + px) / zoom, my = (scroller.scrollTop + py) / zoom;
     zoom = clamp(z);
@@ -435,8 +457,8 @@
   addEventListener('pointermove', e => {
     if (!drag) return;
     if (!dragged && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+    if (!dragged) { cancelAnimationFrame(camFrame); glide(false); }
     dragged = true;
-    cancelAnimationFrame(camFrame);
     scroller.classList.add('is-dragging');
     scroller.scrollLeft = drag.l - e.clientX + drag.x;
     scroller.scrollTop = drag.t - e.clientY + drag.y;

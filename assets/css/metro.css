@@ -315,12 +315,12 @@ html[data-a11y~="motion"] .doors { visibility:hidden !important; }
 @media screen and (prefers-reduced-motion:no-preference) {
   .reel-on { overflow:hidden; }
   .reel-on .reel { --car:max(94vw,660px); --tall:clamp(250px,46vh,430px); position:fixed; z-index:1000; inset:0; display:block; overflow:hidden; background:#1c0d1b; animation:reel-out .5s 5.5s ease-in both; }
-  .reel-scene { position:absolute; inset:0; background:linear-gradient(#0000 55%,#1c0d1b 90%),url(../images/metro-vault.svg) 50% 0/cover; transform-origin:50% calc(100% - 92px - var(--tall)*.45); animation:reel-in 1.2s 4.8s cubic-bezier(.7,0,.9,.5) both; }
+  .reel-scene { position:absolute; inset:0; background:linear-gradient(#0000 55%,#1c0d1b 90%),url(../images/metro-vault.svg) 50% 0/cover; transform-origin:50% calc(100% - 92px - var(--tall)*.45); animation:reel-in 1.5s 4.8s cubic-bezier(.6,0,.4,1) both; }
   .reel-sign { position:absolute; left:50%; top:clamp(76px,11vh,120px); translate:-50% 0; display:grid; grid-template-columns:auto auto; align-items:center; gap:.2rem .8rem; width:max-content; max-width:92vw; padding:1rem 1.5rem; border-top:9px solid #f06fae; background:#1c0d1b; color:#fff; }
   .reel-sign strong { font:400 clamp(1.9rem,6vw,3.4rem)/1 var(--wide); }
   .reel-sign small { grid-column:1/-1; font:400 clamp(.86rem,2.4vw,1.05rem)/1.4 var(--hv); }
   .reel-dot { display:grid; place-items:center; width:clamp(38px,8vw,54px); aspect-ratio:1; border-radius:50%; box-shadow:0 0 0 2px #fff; background:#93478a; font:700 1.1rem/1 var(--hv); }
-  .reel-train { position:absolute; bottom:92px; left:50%; display:flex; gap:10px; width:max-content; height:var(--tall); margin-left:calc(var(--car)*-1.5 - 10px); animation:reel-arrive 2.7s cubic-bezier(.12,.62,.16,1) both; }
+  .reel-train { position:absolute; bottom:92px; left:50%; display:flex; gap:10px; width:max-content; height:var(--tall); margin-left:calc(var(--car)*-1.5 - 10px); animation:reel-arrive 2.9s cubic-bezier(.16,.68,.2,1) both; }
   .reel-car { position:relative; display:flex; justify-content:space-between; align-items:flex-start; width:var(--car); height:100%; padding:calc(var(--tall)*.2) 5% 0; border-radius:16px 16px 6px 6px; box-shadow:inset 0 8px #fff9;
     background:linear-gradient(#0000 61%,#93478a 61% 70%,#f06fae 70% 74%,#0000 74%),linear-gradient(#0000 80%,#b3a9bd 80% 81%,#0000 81% 86%,#b3a9bd 86% 87%,#0000 87%),#e9e5ee; }
   .reel-win { width:29%; height:38%; border:7px solid #1c0d1b; border-radius:20px; background:linear-gradient(115deg,#f7dcea 0 34%,#fff3f9 34% 46%,#f7dcea 46%); }
@@ -331,25 +331,26 @@ html[data-a11y~="motion"] .doors { visibility:hidden !important; }
   .reel-car:nth-child(2) .reel-door b:first-of-type { animation:reel-l .75s 2.95s cubic-bezier(.6,0,.2,1) both; }
   .reel-car:nth-child(2) .reel-door b:last-of-type { animation:reel-r .75s 2.95s cubic-bezier(.6,0,.2,1) both; }
   .reel-say { position:absolute; inset:0; display:grid; place-items:center; padding:0 .4rem 12%; color:#4a1f46; font:400 clamp(1.05rem,2.5vw,2rem)/1.12 var(--wide); text-align:center; }
+  .reel-train, .reel-door b, .ticket { will-change:transform; backface-visibility:hidden; }
   .reel-dest { position:absolute; left:5%; top:5%; padding:.15rem .7rem; background:#0d060c; color:#ffb1d6; font:900 clamp(1rem,2.4vw,1.5rem)/1.2 Doto,var(--mono); }
   .reel-edge { position:absolute; inset:auto 0 0; height:92px; border-top:8px solid #efecf3; background:radial-gradient(circle,#fff 0 6px,#d3b2dd 7px 10px,#0000 11px) 0 8px/58px 28px repeat-x,linear-gradient(#967f9b 0 44px,#4e3a4d 44px); }
   .reel-call { position:absolute; left:0; right:0; bottom:14px; margin:0; color:#fff; font:400 1.35rem/1.2 var(--wide); text-align:center; animation:reel-call .3s 2.95s both; }
   .reel-skip { position:absolute; right:16px; top:16px; min-height:44px; padding:0 1rem; border:1px solid #fff; border-radius:0; background:#1c0d1b; color:#fff; font:400 .9rem var(--mono); cursor:pointer; }
   .reel-wait .reel, .reel-wait .reel *:not(.ticket, .ticket *) { animation-play-state:paused !important; }
-  .reel-punch .reel { animation-delay:6.8s; } .reel-punch .reel-train { animation-delay:1.3s; }
+  .reel-punch .reel { animation-delay:6.75s; } .reel-punch .reel-train { animation-delay:1.3s; }
   .reel-punch .reel-car:nth-child(2) .reel-door b, .reel-punch .reel-call { animation-delay:4.25s !important; }
-  .reel-punch .reel-scene { animation-delay:6.1s; }
+  .reel-punch .reel-scene { animation-delay:5.85s; }
   .reel-board { position:absolute; inset:0; display:grid; place-content:center; justify-items:center; gap:1rem; padding:64px 12px 24px; background:#1c0d1bd9; }
   .reel-punch .reel-board { pointer-events:none; animation:reel-out .4s 1.05s both; }
   .ticket { width:min(760px,96vw,125vh); padding:0; border:0; background:none; cursor:pointer; filter:drop-shadow(0 18px 26px #0009); rotate:-2deg; }
   .ticket svg { display:block; width:100%; height:auto; }
   .ticket:hover { rotate:0deg; }
   .ticket:focus-visible, .ticket-quiet:focus-visible { outline:3px solid #fff; outline-offset:6px; }
-  .reel-punch .ticket { animation:ticket-go .75s .7s cubic-bezier(.6,0,.9,.4) both; }
+  .reel-punch .ticket { animation:ticket-go .85s .65s cubic-bezier(.5,-.18,.75,.4) both; }
   .c-paper { fill:#fff6e6; } .c-lilac { fill:#c6aaf0; } .c-pink { fill:#ff8fc4; } .c-white { fill:#fff; }
   .tk-ink path, .tk-ink ellipse, .tk-ink circle { fill:none; stroke:#2b1529; stroke-width:5.5; stroke-linecap:round; stroke-linejoin:round; }
   .tk-ink .perf { stroke-width:5; stroke-dasharray:1 13; } .tk-ink .fill { fill:#2b1529; stroke-width:2; } .tk-ink .eye { fill:#fff; stroke:none; } .tk-ink .smile { stroke:#fff; stroke-width:5; }
-  .tk-ink .cap { fill:#93478a; } .tk-ink .badge { fill:#ffd23f; stroke-width:4; }
+  .tk-ink .wheel { fill:#fff; stroke-width:4.5; }
   .tk-l { fill:#2b1529; font-family:"Londrina Solid",Impact,sans-serif; font-weight:900; } .tk-l.c-pink { fill:#ff8fc4; }
   .tk-h { fill:#2b1529; font-family:Gaegu,"Comic Sans MS",cursive; font-weight:700; }
   .tk-punch circle { fill:#1c0d1b; opacity:0; }
@@ -363,6 +364,6 @@ html[data-a11y~="motion"] .doors { visibility:hidden !important; }
   @keyframes reel-l { to { transform:translateX(-96%); } }
   @keyframes reel-r { to { transform:translateX(96%); } }
   @keyframes reel-call { from { opacity:0; } }
-  @keyframes reel-in { to { transform:scale(9); } }
+  @keyframes reel-in { to { transform:scale(5.2); } }
   @keyframes reel-out { to { opacity:0; visibility:hidden; } }
 }

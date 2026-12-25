@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://juliettegud.com/">
 <meta property="og:title" content="Juliette Gudknecht · Federal Data Scientist">
 <meta property="og:description" content="Juliette Gudknecht is a federal data scientist on the HUD team that calculates about $5 billion in annual grant allocations under formulas set by Congress. At the U.S. Department of Education, she co-managed 12 national data collections and oversaw more than $20 million a year in grants.">
-<meta property="og:image" content="https://juliettegud.com/og.jpg?v=3">
+<meta property="og:image" content="https://juliettegud.com/og.jpg?v=4">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -160,7 +160,7 @@
 <style media="print">.launchpad,.sky-map,.neighborhood,.cassiopeia {display:none}</style>
 <link rel="stylesheet" href="assets/css/sky.css?v=20261224">
 <script defer src="assets/js/sky.js?v=20261225"></script>
-<script defer src="assets/js/metro.js?v=20261225k"></script>
+<script defer src="assets/js/metro.js?v=20261225n"></script>
 <style media="screen">
   .hero h1 {font-weight:490;letter-spacing:-.043em;line-height:1.01}
   .hero .lede {font-size:clamp(1.03rem,1.4vw,1.16rem);line-height:1.57;max-width:50ch;text-wrap:pretty}
@@ -285,15 +285,20 @@
     #intro .intro-skip { bottom: 6px; }
   }
 </style>
-<link rel="stylesheet" href="assets/css/metro.css?v=20261225m">
+<link rel="stylesheet" href="assets/css/metro.css?v=20261225n">
 <script>
-/* Opening reel: once per visit, never with reduced motion or a direct link. CSS ends it; this skips it early. */
+/* Opening reel: every load and refresh, but not with reduced motion or a direct link to a stop or citation. CSS ends it; this skips it early. */
 (function (d) {
+  function top() { if (scrollY) scrollTo({top: 0, behavior: 'instant'}); }
   try {
-    if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var nav = performance.getEntriesByType('navigation')[0], fresh = nav && nav.type === 'reload';
+    if (/^#(stop|cite)-/.test(location.hash) && !fresh) return;
     if (/"motion":true|"motion":1/.test(localStorage.getItem('jg_a11y') || '')) return;
-    if (sessionStorage.getItem('jg_reel')) return;
-    sessionStorage.setItem('jg_reel', '1');
+    // A refresh starts again from the top of the page.
+    history.scrollRestoration = 'manual';
+    if (fresh) addEventListener('scroll', top);
+    if (fresh && location.hash) history.replaceState(null, '', location.pathname + location.search);
   } catch (e) {}
   d.classList.add('reel-on');
   // The ticket waits to be punched. On phones that tap also starts the music.
@@ -310,6 +315,8 @@
   function end() {
     d.classList.remove('reel-on', 'reel-wait', 'reel-punch', 'reel-phone');
     clearTimeout(timer);
+    top(); removeEventListener('scroll', top);
+    history.scrollRestoration = 'auto';
     ['keydown', 'click', 'wheel', 'touchmove'].forEach(function (t) { removeEventListener(t, skip, true); });
   }
   function skip(e) {
@@ -341,21 +348,12 @@
   <div class="reel-board">
     <button type="button" class="ticket" data-board="ticket" aria-label="Welcome aboard. Punch your ticket to enter Juliette Gudknecht’s site."><svg viewBox="0 0 824 440" aria-hidden="true"><defs><filter id="ink" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
 <g filter="url(#ink)"><path class="c-paper" d="M34 47Q180 36 330 42T636 38Q641 58 654 57Q667 56 670 37Q736 41 792 36Q797 120 791 214T795 398Q732 402 671 398Q666 381 653 382Q640 383 637 402Q420 396 300 402T31 398Q37 300 32 220T34 47Z"/><path class="c-lilac" d="M654 57Q667 56 670 37Q736 41 792 36Q797 120 791 214T795 398Q732 402 671 398Q666 381 653 382Q657 220 654 57Z"/>
-<g transform="translate(-6 5)"><path class="c-white" d="M66 170Q64 118 112 114Q152 110 192 115Q232 120 231 172Q234 240 229 312Q148 320 67 311Q63 240 66 170Z"/>
-<path class="c-pink" d="M65 246Q148 253 231 246L230 278Q148 285 66 277Z"/><path class="c-pink" d="M284 318Q450 312 622 317L618 364Q450 370 287 365Z"/><text class="tk-l c-pink" transform="translate(301 176) rotate(-2.8)" font-size="113" text-anchor="middle">W</text><text class="tk-l c-pink" transform="translate(359 174) rotate(0.3)" font-size="110" text-anchor="middle">e</text><text class="tk-l c-pink" transform="translate(397 174) rotate(0.1)" font-size="107" text-anchor="middle">l</text><text class="tk-l c-pink" transform="translate(434 177) rotate(-3.4)" font-size="107" text-anchor="middle">c</text><text class="tk-l c-pink" transform="translate(482 177) rotate(2.6)" font-size="108" text-anchor="middle">o</text><text class="tk-l c-pink" transform="translate(546 175) rotate(1.0)" font-size="116" text-anchor="middle">m</text><text class="tk-l c-pink" transform="translate(608 179) rotate(-0.8)" font-size="116" text-anchor="middle">e</text><text class="tk-l c-pink" transform="translate(301 285) rotate(2.9)" font-size="126" text-anchor="middle">a</text><text class="tk-l c-pink" transform="translate(361 286) rotate(-3.1)" font-size="126" text-anchor="middle">b</text><text class="tk-l c-pink" transform="translate(420 293) rotate(-2.6)" font-size="130" text-anchor="middle">o</text><text class="tk-l c-pink" transform="translate(479 291) rotate(-1.0)" font-size="129" text-anchor="middle">a</text><text class="tk-l c-pink" transform="translate(532 286) rotate(-3.5)" font-size="125" text-anchor="middle">r</text><text class="tk-l c-pink" transform="translate(585 292) rotate(-0.6)" font-size="126" text-anchor="middle">d</text><text class="tk-l c-pink" transform="translate(632 291) rotate(-0.4)" font-size="126" text-anchor="middle">!</text></g>
-<g class="tk-ink"><path d="M34 47Q180 36 330 42T636 38Q641 58 654 57Q667 56 670 37Q736 41 792 36Q797 120 791 214T795 398Q732 402 671 398Q666 381 653 382Q640 383 637 402Q420 396 300 402T31 398Q37 300 32 220T34 47Z"/><path class="perf" d="M654 66Q658 220 654 374"/><path d="M66 170Q64 118 112 114Q152 110 192 115Q232 120 231 172Q234 240 229 312Q148 320 67 311Q63 240 66 170Z"/>
-<path class="fill" d="M82 168Q82 134 114 133Q148 129 184 133Q215 135 214 170Q216 198 212 220Q148 226 84 220Q80 194 82 168Z"/>
-<path d="M65 246Q148 253 231 246M66 277Q148 285 230 278M92 316L74 344M205 316L224 343M80 334Q150 340 218 333"/>
-<ellipse class="eye" cx="121" cy="172" rx="21" ry="25"/><ellipse class="eye" cx="176" cy="171" rx="22" ry="26"/>
-<circle class="fill" cx="128" cy="177" r="10"/><circle class="fill" cx="183" cy="176" r="10.500"/><circle class="eye" cx="131" cy="172" r="3.200"/><circle class="eye" cx="186" cy="171" r="3.200"/>
-<path class="smile" d="M130 204Q149 219 170 203"/>
-<path d="M85 296Q92 290 98 297M199 298Q206 291 213 297"/>
-<path class="cap" d="M98 112Q92 84 104 70Q148 54 194 68Q204 84 199 111Q148 99 98 112Z"/><path class="fill" d="M84 116Q148 92 215 114Q205 128 190 122Q148 110 108 124Q92 130 84 116Z"/><circle class="badge" cx="149" cy="83" r="10"/>
-<path d="M233 210Q256 200 254 172M254 172Q243 166 246 156M254 172Q254 158 260 150M254 172Q266 166 270 158"/><path d="M284 318Q450 312 622 317L618 364Q450 370 287 365Z"/></g>
+<g transform="translate(-6 5)"><path class="c-lilac" d="M74 274Q86 272 99 275L98 337H75Z"/><path class="c-pink" d="M108 258Q120 256 133 259L132 337H109Z"/><path class="c-lilac" d="M142 242Q154 240 167 243L166 337H143Z"/><path class="c-pink" d="M176 226Q188 224 201 227L200 337H177Z"/><path class="c-lilac" d="M210 210Q222 208 235 211L234 337H211Z"/><g transform="translate(152 212) rotate(-24)"><path class="c-white" d="M-78 -8Q-80 -36 -77 -57Q-40 -61 -5 -58Q-3 -34 -5 -8Q-40 -5 -78 -8ZM5 -8Q3 -36 5 -58Q34 -61 56 -58Q76 -54 82 -28Q86 -12 80 -8Q40 -5 5 -8Z"/><path class="c-pink" d="M-79 -29Q-40 -26 -4 -29L-4 -18Q-40 -15 -79 -18ZM4 -29Q44 -26 82 -29L84 -18Q44 -15 4 -18Z"/></g><path class="c-pink" d="M284 318Q450 312 622 317L618 364Q450 370 287 365Z"/><text class="tk-l c-pink" transform="translate(301 176) rotate(-2.8)" font-size="113" text-anchor="middle">W</text><text class="tk-l c-pink" transform="translate(359 174) rotate(0.3)" font-size="110" text-anchor="middle">e</text><text class="tk-l c-pink" transform="translate(397 174) rotate(0.1)" font-size="107" text-anchor="middle">l</text><text class="tk-l c-pink" transform="translate(434 177) rotate(-3.4)" font-size="107" text-anchor="middle">c</text><text class="tk-l c-pink" transform="translate(482 177) rotate(2.6)" font-size="108" text-anchor="middle">o</text><text class="tk-l c-pink" transform="translate(546 175) rotate(1.0)" font-size="116" text-anchor="middle">m</text><text class="tk-l c-pink" transform="translate(608 179) rotate(-0.8)" font-size="116" text-anchor="middle">e</text><text class="tk-l c-pink" transform="translate(301 285) rotate(2.9)" font-size="126" text-anchor="middle">a</text><text class="tk-l c-pink" transform="translate(361 286) rotate(-3.1)" font-size="126" text-anchor="middle">b</text><text class="tk-l c-pink" transform="translate(420 293) rotate(-2.6)" font-size="130" text-anchor="middle">o</text><text class="tk-l c-pink" transform="translate(479 291) rotate(-1.0)" font-size="129" text-anchor="middle">a</text><text class="tk-l c-pink" transform="translate(532 286) rotate(-3.5)" font-size="125" text-anchor="middle">r</text><text class="tk-l c-pink" transform="translate(585 292) rotate(-0.6)" font-size="126" text-anchor="middle">d</text><text class="tk-l c-pink" transform="translate(632 291) rotate(-0.4)" font-size="126" text-anchor="middle">!</text></g>
+<g class="tk-ink"><path d="M34 47Q180 36 330 42T636 38Q641 58 654 57Q667 56 670 37Q736 41 792 36Q797 120 791 214T795 398Q732 402 671 398Q666 381 653 382Q640 383 637 402Q420 396 300 402T31 398Q37 300 32 220T34 47Z"/><path class="perf" d="M654 66Q658 220 654 374"/><path d="M56 104Q59 220 57 340Q150 343 256 339M47 116L57 101L67 115M245 330L259 339L246 349"/><path d="M74 274Q86 272 99 275L98 337H75Z"/><path d="M108 258Q120 256 133 259L132 337H109Z"/><path d="M142 242Q154 240 167 243L166 337H143Z"/><path d="M176 226Q188 224 201 227L200 337H177Z"/><path d="M210 210Q222 208 235 211L234 337H211Z"/><path d="M62 253Q150 215 250 168"/><g transform="translate(152 212) rotate(-24)"><path d="M-78 -8Q-80 -36 -77 -57Q-40 -61 -5 -58Q-3 -34 -5 -8Q-40 -5 -78 -8ZM5 -8Q3 -36 5 -58Q34 -61 56 -58Q76 -54 82 -28Q86 -12 80 -8Q40 -5 5 -8Z"/><path d="M-79 -29Q-40 -26 -4 -29L-4 -18Q-40 -15 -79 -18ZM4 -29Q44 -26 82 -29L84 -18Q44 -15 4 -18Z"/><path class="fill" d="M-71 -50L-54 -51L-54 -36L-71 -35Z"/><path class="fill" d="M-48 -50L-31 -51L-31 -36L-48 -35Z"/><path class="fill" d="M-25 -50L-8 -51L-8 -36L-25 -35Z"/><path class="fill" d="M12 -50L29 -51L29 -36L12 -35Z"/><path class="fill" d="M35 -50L52 -51L52 -36L35 -35Z"/><path class="fill" d="M59 -50Q68 -47 73 -35L59 -35Z"/><circle class="wheel" cx="-60" cy="-3" r="6.500"/><circle class="wheel" cx="-22" cy="-3" r="6.500"/><circle class="wheel" cx="22" cy="-3" r="6.500"/><circle class="wheel" cx="62" cy="-3" r="6.500"/></g><circle class="wheel" cx="64" cy="252" r="7"/><circle class="wheel" cx="250" cy="168" r="7"/><path d="M284 318Q450 312 622 317L618 364Q450 370 287 365Z"/></g>
 <text class="tk-l" transform="translate(301 176) rotate(-2.8)" font-size="113" text-anchor="middle">W</text><text class="tk-l" transform="translate(359 174) rotate(0.3)" font-size="110" text-anchor="middle">e</text><text class="tk-l" transform="translate(397 174) rotate(0.1)" font-size="107" text-anchor="middle">l</text><text class="tk-l" transform="translate(434 177) rotate(-3.4)" font-size="107" text-anchor="middle">c</text><text class="tk-l" transform="translate(482 177) rotate(2.6)" font-size="108" text-anchor="middle">o</text><text class="tk-l" transform="translate(546 175) rotate(1.0)" font-size="116" text-anchor="middle">m</text><text class="tk-l" transform="translate(608 179) rotate(-0.8)" font-size="116" text-anchor="middle">e</text><text class="tk-l" transform="translate(301 285) rotate(2.9)" font-size="126" text-anchor="middle">a</text><text class="tk-l" transform="translate(361 286) rotate(-3.1)" font-size="126" text-anchor="middle">b</text><text class="tk-l" transform="translate(420 293) rotate(-2.6)" font-size="130" text-anchor="middle">o</text><text class="tk-l" transform="translate(479 291) rotate(-1.0)" font-size="129" text-anchor="middle">a</text><text class="tk-l" transform="translate(532 286) rotate(-3.5)" font-size="125" text-anchor="middle">r</text><text class="tk-l" transform="translate(585 292) rotate(-0.6)" font-size="126" text-anchor="middle">d</text><text class="tk-l" transform="translate(632 291) rotate(-0.4)" font-size="126" text-anchor="middle">!</text>
 <text class="tk-h" x="453" y="352" text-anchor="middle" font-size="33">Next stop: HUD CPD</text>
 <g transform="translate(725 150) rotate(-7)"><text class="tk-l" text-anchor="middle" y="-34" font-size="44">Admit</text><text class="tk-l" text-anchor="middle" y="20" font-size="58">you</text></g>
-<text class="tk-h" x="725" y="242" text-anchor="middle" font-size="20">for 25 stops</text></g>
+<text class="tk-h" x="725" y="242" text-anchor="middle" font-size="32">n = 25</text></g>
 <text class="tk-h" x="290" y="80" font-size="29" transform="rotate(-1 306 82)">Juliette Gudknecht</text>
 <g class="tk-punch"><circle style="--n:0" cx="699.9" cy="296.3" r="4.600"/><circle style="--n:1" cx="710.2" cy="296.1" r="4.600"/><circle style="--n:2" cx="710.6" cy="308.2" r="4.600"/><circle style="--n:3" cx="711.0" cy="318.9" r="4.600"/><circle style="--n:4" cx="677.8" cy="330.2" r="4.600"/><circle style="--n:5" cx="710.5" cy="331.2" r="4.600"/><circle style="--n:6" cx="687.6" cy="342.4" r="4.600"/><circle style="--n:7" cx="698.7" cy="342.7" r="4.600"/><circle style="--n:8" cx="744.6" cy="296.1" r="4.600"/><circle style="--n:9" cx="756.0" cy="295.7" r="4.600"/><circle style="--n:10" cx="766.9" cy="296.2" r="4.600"/><circle style="--n:11" cx="733.1" cy="307.5" r="4.600"/><circle style="--n:12" cx="733.5" cy="319.9" r="4.600"/><circle style="--n:13" cx="755.4" cy="319.5" r="4.600"/><circle style="--n:14" cx="765.9" cy="319.5" r="4.600"/><circle style="--n:15" cx="733.2" cy="331.6" r="4.600"/><circle style="--n:16" cx="767.1" cy="330.5" r="4.600"/><circle style="--n:17" cx="744.0" cy="342.7" r="4.600"/><circle style="--n:18" cx="754.6" cy="342.3" r="4.600"/><circle style="--n:19" cx="766.1" cy="341.8" r="4.600"/></g></svg></button>
     <p class="ticket-ask">Punch your ticket to board</p>
@@ -842,7 +840,7 @@
 <div class="pbody">
 <h3>Python QC &amp; Automation Toolkit</h3>
 <div class="org">U.S. Department of Education, Office of Special Education Programs</div>
-<p>I wrote Python scripts that read scoring reports and flagged errors for review. The division also adopted the Section 508 reporting templates I developed.</p>
+<p>I wrote Python code to automate parts of the data collection process while keeping a human in the loop. The scripts read scoring reports and identified possible errors for a person to check. The division also adopted the Section 508 reporting templates I developed.</p>
 </div>
 </div>
         </div>
