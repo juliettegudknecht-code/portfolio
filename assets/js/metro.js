@@ -260,8 +260,8 @@
     prompt.value = '';
     ready(false);
     // Bring the map into view so the train is seen leaving.
-    const scene = phone() ? $('.strip') : $('.metro-frame'), frameTop = scene.getBoundingClientRect().top;
-    if (frameTop < 70) scene.scrollIntoView({block:'start', behavior:still() ? 'instant' : 'smooth'});
+    const view = scene(), frameTop = view.getBoundingClientRect().top;
+    if (frameTop < 40) view.scrollIntoView({block:'start', behavior:still() ? 'instant' : 'smooth'});
     run(source);
   });
 
@@ -324,9 +324,15 @@
     travel(lines[line].stops[index].at, options);
   }
 
+  // Where to stop when showing the map: at its title when both fit on the screen, otherwise at the map itself.
+  const scene = () => {
+    const title = $('.vault'), bar = phone() ? 0 : document.querySelector('header').offsetHeight;
+    const fits = scroller.getBoundingClientRect().bottom - title.getBoundingClientRect().top <= innerHeight - bar + 12;
+    return fits ? title : phone() ? $('.strip') : $('.metro-frame');
+  };
   // Shortcuts below the map bring it into view, then send the train.
   const goTo = button => {
-    (phone() ? $('.strip') : $('.metro-frame')).scrollIntoView({block:'start', behavior:still() ? 'instant' : 'smooth'});
+    scene().scrollIntoView({block:'start', behavior:still() ? 'instant' : 'smooth'});
     button.click();
   };
 
@@ -737,10 +743,8 @@
   addEventListener('keydown', () => document.documentElement.classList.add('uses-keys'), true);
   addEventListener('pointerdown', () => document.documentElement.classList.remove('uses-keys'), true);
 
-  // On a phone or a short screen the section title pushes the map out of view, so map links go to the map itself.
-  const cramped = () => phone() || $('.metro-frame').getBoundingClientRect().bottom - root.getBoundingClientRect().top > innerHeight - 50;
   function toMap(smooth) {
-    const place = phone() ? $('.strip') : $('.metro-frame');
+    const place = scene();
     place.scrollIntoView({block:'start', behavior:smooth && !still() ? 'smooth' : 'instant'});
     let touched = false;
     addEventListener('touchstart', () => { touched = true; }, {once:true, passive:true});
@@ -748,12 +752,12 @@
   }
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href="#metro"]');
-    if (!a || !cramped()) return;
+    if (!a) return;
     e.preventDefault();
     history.pushState(null, '', '#metro');
     setTimeout(() => toMap(true));                     // after the menu has closed
   });
-  if (location.hash === '#metro' && cramped()) addEventListener('load', () => toMap(false));
+  if (location.hash === '#metro') addEventListener('load', () => toMap(false));
 
   // Personalize your train. The choices are kept in this browser only.
   const STOCK = {coat:'white', color:'', pattern:'stripe'}, KEEP = 'metro-train';
@@ -795,8 +799,7 @@
   // Close the doors and ride the length of the line in the new colors.
   $('.paint-ride').addEventListener('click', () => {
     dialog.close();
-    const scene = phone() ? $('.strip') : $('.metro-frame');
-    scene.scrollIntoView({block:'start', behavior:still() ? 'instant' : 'smooth'});
+    scene().scrollIntoView({block:'start', behavior:still() ? 'instant' : 'smooth'});
     setTimeout(() => { if (!dialog.open && !moving) go(line, index > lines[line].stops.length / 2 ? 0 : lines[line].stops.length - 1); }, still() ? 0 : 800);
   });
   dress();
