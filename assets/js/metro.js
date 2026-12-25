@@ -340,6 +340,12 @@
     travel(lines[line].stops[index].at, options);
   }
 
+  // Shortcuts below the map bring it into view, then send the train.
+  const goTo = button => {
+    (phone() ? $('.strip') : $('.metro-frame')).scrollIntoView({block:'start', behavior:still() ? 'instant' : 'smooth'});
+    button.click();
+  };
+
   // Five express stops get a star on the map and a shortcut under it.
   const express = all('[data-express]');
   express.forEach(b => {
@@ -354,12 +360,37 @@
     star.setAttribute('class', 'metro-star');
     star.setAttribute('d', 'M' + Array.from({length:10}, (_, i) => { const r = i % 2 ? 4.5 : 10.4, a = Math.PI * i / 5; return (cx + r * Math.sin(a)).toFixed(1) + ' ' + (cy - r * Math.cos(a)).toFixed(1); }).join('L') + 'Z');
     dot.after(star);
-    b.addEventListener('click', () => {
-      const scene = phone() ? $('.strip') : $('.metro-frame');
-      scene.scrollIntoView({block:'start', behavior:still() ? 'instant' : 'smooth'});
-      button.click();
-    });
+    b.addEventListener('click', () => goTo(button));
   });
+
+  // The same stops as a list, grouped the way the map is.
+  for (const id of ORDER) {
+    const column = document.createElement('div'), title = document.createElement('h3');
+    column.style.setProperty('--line', `var(--${id})`);
+    title.innerHTML = `<span class="roundel line-${id}" aria-hidden="true">${CODE[id]}</span><span></span>`;
+    title.lastChild.textContent = $(`.metro-lines [data-line=${id}] span + span`).lastChild.textContent.trim();
+    column.append(title);
+    let group = '', list;
+    buttons.filter(b => b.dataset.lines[0] === id).forEach(button => {
+      if (button.dataset.group !== group) {
+        group = button.dataset.group;
+        const name = document.createElement('h4');
+        name.textContent = group;
+        list = document.createElement('ul');
+        column.append(name, list);
+      }
+      const item = document.createElement('li'), open = document.createElement('button');
+      open.type = 'button';
+      const name = document.createElement('b'), when = document.createElement('span');
+      name.textContent = button.querySelector('b').textContent;
+      when.textContent = /^\d{4}/.test(button.dataset.year) ? button.dataset.year : '';
+      open.append(name, when);
+      open.addEventListener('click', () => goTo(button));
+      item.append(open);
+      list.append(item);
+    });
+    $('.stop-lines').append(column);
+  }
 
   // Stops a visitor has opened are punched on the map, like the ticket.
   const visited = new Set(), count = document.createElement('p'), total = buttons.filter(b => b.dataset.station !== 'next').length;
