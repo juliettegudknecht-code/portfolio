@@ -284,7 +284,7 @@
     #intro .intro-skip { bottom: 6px; }
   }
 </style>
-<link rel="stylesheet" href="assets/css/metro.css?v=20261225b">
+<link rel="stylesheet" href="assets/css/metro.css?v=20261225c">
 <script>
 /* Opening reel: once per visit, never with reduced motion or a direct link. CSS ends it; this skips it early. */
 (function (d) {
@@ -305,7 +305,7 @@
     end();
   }
   ['keydown', 'click', 'wheel', 'touchmove'].forEach(function (t) { addEventListener(t, skip, {capture: true, passive: t === 'wheel' || t === 'touchmove'}); });
-  setTimeout(end, 5400);
+  setTimeout(end, 6300);
 })(document.documentElement);
 </script>
 </head>
@@ -313,7 +313,7 @@
 <div class="reel" aria-hidden="true">
   <div class="reel-scene">
     <div class="reel-sign"><span class="reel-dot">PL</span><strong>HUD CPD</strong><small>Community Planning and Development</small></div>
-    <div class="reel-train"><div class="reel-car"><i class="reel-win"></i><div class="reel-door"><b></b><b></b></div><i class="reel-win"></i></div><div class="reel-car"><i class="reel-win"></i><div class="reel-door"><b></b><b></b></div><i class="reel-win"></i><span class="reel-dest">HUD CPD</span></div><div class="reel-car"><i class="reel-win"></i><div class="reel-door"><b></b><b></b></div><i class="reel-win"></i></div></div>
+    <div class="reel-train"><div class="reel-car"><i class="reel-win"></i><div class="reel-door"><b></b><b></b></div><i class="reel-win"></i></div><div class="reel-car"><i class="reel-win"></i><div class="reel-door"><span class="reel-say">Data that counts everyone</span><b></b><b></b></div><i class="reel-win"></i><span class="reel-dest">HUD CPD</span></div><div class="reel-car"><i class="reel-win"></i><div class="reel-door"><b></b><b></b></div><i class="reel-win"></i></div></div>
     <div class="reel-edge"></div>
     <p class="reel-call">All aboard!</p>
   </div>
