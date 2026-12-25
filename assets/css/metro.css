@@ -485,3 +485,10 @@ html[data-a11y~="motion"] .doors { visibility:hidden !important; }
 @media screen and (max-width:760px) { html body .hero .map-go { box-sizing:border-box; width:calc(100% - 6px); justify-content:space-between; } }
 @media screen { html body .hero .map-go ~ .lede { margin-top:0; padding-top:0; } }
 @media screen and (max-width:760px) { html[data-a11y~="font"]:not([data-a11y~="large"]) .metro-map { width:1520px; } }
+@media screen {
+  .hero .name-plate { min-height:calc(var(--band) - 128px); } html body .hero .name-plate h1 { min-height:0; }
+  html body .hero .job-line { margin:.55rem 0 0; color:#ffb1d6; font:700 clamp(1.15rem,2vw,1.6rem)/1.2 var(--hv); letter-spacing:0; }
+  html[data-a11y~="contrast"] body .hero .job-line { color:#fff; }
+}
+@media screen { html body main .hero { --band:314px; } html[data-a11y~="large"] body main .hero { --band:350px; } }
+@media screen and (max-width:900px) { html body main .hero { --band:224px; } html[data-a11y~="large"] body main .hero { --band:256px; } }
