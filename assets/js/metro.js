@@ -122,6 +122,7 @@
 
   /* Camera: scale the map inside its fixed frame and scroll to keep a point centred. */
   let zoom = 1, moving = false;
+  const hint = document.querySelector('.metro-hint');
   const size = {};
   function measure() { size.w = map.offsetWidth; size.h = map.offsetHeight; size.cw = scroller.clientWidth; size.ch = scroller.clientHeight; }
   function glide(on) {                       // keep the map on its own layer only while it moves
@@ -146,11 +147,12 @@
     // Scrolling lands on whole pixels, so the transform carries the remainder.
     const wholeLeft = Math.round(left), wholeTop = Math.round(top);
     map.style.transform = z === 1 && !moving ? '' : `translate(${wholeLeft - left}px,${wholeTop - top}px) scale(${z})`;
+    hint.hidden = z > 1;
     scroller.scrollLeft = wholeLeft;
     scroller.scrollTop = wholeTop;
   }
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  let camFrame = 0;
+  let camFrame = 0, coast = 0;
   function zoomTo(x, y, z, time = 500, done) {
     cancelAnimationFrame(camFrame);
     measure();
@@ -170,6 +172,7 @@
 
   // Run the train to a point on its line. close: camera height while travelling.
   function travel(target, {express = false, close = zoom, then} = {}) {
+    cancelAnimationFrame(coast);
     cancelAnimationFrame(frame);
     cancelAnimationFrame(camFrame);
     measure();
@@ -420,6 +423,7 @@
   // Zoom: buttons, ctrl or pinch on a trackpad, two fingers, and drag to pan.
   const clamp = z => Math.max(FIT, Math.min(MAX, z));
   all('[data-zoom]').forEach(b => b.addEventListener('click', () => {
+    if (dragged) return;                       // a hold already did the zooming
     stopRide();
     const v = view(), z = {in:clamp(zoom * 1.5), out:clamp(zoom / 1.5), all:FIT}[b.dataset.zoom];
     const p = b.dataset.zoom === 'in' && zoom === 1 ? draw() : v;
@@ -431,6 +435,7 @@
     const mx = (scroller.scrollLeft + px) / zoom, my = (scroller.scrollTop + py) / zoom;
     zoom = clamp(z);
     map.style.transform = zoom === 1 ? '' : `scale(${zoom})`;
+    hint.hidden = zoom > 1;
     scroller.scrollLeft = mx * zoom - px;
     scroller.scrollTop = my * zoom - py;
   }
@@ -449,21 +454,92 @@
     zoomAt((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2, pinch.z * spread(e.touches) / pinch.d);
   }, {passive:false});
   scroller.addEventListener('touchend', () => { pinch = null; });
-  let drag = null, dragged = false;
+  // Hold on the map to zoom in on that spot, drag to move. Hold + or - to keep zooming.
+  let drag = null, dragged = false, holdTimer = 0, holdFrame = 0;
+  function halt() { clearTimeout(holdTimer); cancelAnimationFrame(coast); if (holdFrame) { cancelAnimationFrame(holdFrame); holdFrame = 0; glide(false); } }
+  function holdZoom(px, py, way) {
+    stopRide();
+    cancelAnimationFrame(frame); cancelAnimationFrame(camFrame);
+    at = lines[line].stops[index].at;
+    draw();
+    glide(true);
+    const top = 14, from = map.offsetWidth / viewWidth * zoom;
+    const ax = (scroller.scrollLeft + px) / from, ay = (scroller.scrollTop + py - top) / from;
+    let last = 0, speed = 0;
+    const step = now => {
+      const dt = last ? Math.min(40, now - last) : 0;
+      last = now;
+      speed = Math.min(1, speed + dt / 260);           // ease into the zoom
+      const z = clamp(zoom * Math.exp(way * dt * .0011 * speed)), unit = size.w / viewWidth * z;
+      look(ax + (size.cw / 2 - px) / unit, ay + (top - py + size.ch / 2) / unit, z);
+      if (dt && z === clamp(way > 0 ? 99 : 0)) { holdFrame = 0; glide(false); return; }  // fully zoomed: redraw the text sharply
+      holdFrame = requestAnimationFrame(step);
+    };
+    holdFrame = requestAnimationFrame(step);
+  }
   scroller.addEventListener('pointerdown', e => {
+    halt();
     dragged = false;
-    if (e.pointerType === 'mouse' && e.button === 0) drag = {x:e.clientX, y:e.clientY, l:scroller.scrollLeft, t:scroller.scrollTop};
+    if (e.button !== 0 || !e.isPrimary) return;
+    const mouse = e.pointerType === 'mouse', box = scroller.getBoundingClientRect();
+    drag = {x:e.clientX, y:e.clientY, l:scroller.scrollLeft, t:scroller.scrollTop, mouse, vx:0, vy:0, px:e.clientX, py:e.clientY, time:e.timeStamp};
+    holdTimer = setTimeout(() => { dragged = true; holdZoom(e.clientX - box.left, e.clientY - box.top, 1); }, 260);
   });
+  scroller.addEventListener('dragstart', e => e.preventDefault());
+  scroller.addEventListener('contextmenu', e => { if (drag && !drag.mouse) e.preventDefault(); });
   addEventListener('pointermove', e => {
     if (!drag) return;
-    if (!dragged && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
-    if (!dragged) { cancelAnimationFrame(camFrame); glide(false); }
-    dragged = true;
-    scroller.classList.add('is-dragging');
+    if (!drag.moving) {
+      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+      halt();
+      if (!drag.mouse) return;                         // touch already scrolls the map
+      cancelAnimationFrame(camFrame);
+      glide(false);
+      Object.assign(drag, {moving:true, x:e.clientX, y:e.clientY, l:scroller.scrollLeft, t:scroller.scrollTop});
+      dragged = true;
+      scroller.classList.add('is-dragging');
+    }
+    const dt = Math.max(1, e.timeStamp - drag.time);
+    drag.vx = drag.vx * .6 + (e.clientX - drag.px) / dt * .4;
+    drag.vy = drag.vy * .6 + (e.clientY - drag.py) / dt * .4;
+    Object.assign(drag, {px:e.clientX, py:e.clientY, time:e.timeStamp});
     scroller.scrollLeft = drag.l - e.clientX + drag.x;
     scroller.scrollTop = drag.t - e.clientY + drag.y;
   });
-  addEventListener('pointerup', () => { drag = null; scroller.classList.remove('is-dragging'); });
+  function release(e) {
+    halt();
+    const d = drag;
+    drag = null;
+    scroller.classList.remove('is-dragging');
+    setTimeout(() => { dragged = false; });            // the click that follows still sees it
+    if (!d || !d.moving || still() || e.timeStamp - d.time > 60) return;
+    let {vx, vy} = d, x = scroller.scrollLeft, y = scroller.scrollTop, last = 0;
+    const step = now => {
+      const dt = last ? Math.min(40, now - last) : 16;
+      last = now;
+      scroller.scrollLeft = x -= vx * dt;
+      scroller.scrollTop = y -= vy * dt;
+      vx *= Math.exp(-dt / 220); vy *= Math.exp(-dt / 220);
+      if (Math.hypot(vx, vy) > .03) coast = requestAnimationFrame(step);
+    };
+    coast = requestAnimationFrame(step);
+  }
+  addEventListener('pointerup', release);
+  addEventListener('pointercancel', release);
+  all('[data-zoom=in], [data-zoom=out]').forEach(b => {
+    b.addEventListener('pointerdown', e => {
+      halt();
+      dragged = false;
+      if (e.button) return;
+      holdTimer = setTimeout(() => {
+        dragged = true;
+        const p = draw(), unit = map.offsetWidth / viewWidth * zoom, train = zoom === 1 && b.dataset.zoom === 'in';
+        holdZoom(train ? p.x * unit - scroller.scrollLeft : scroller.clientWidth / 2, train ? p.y * unit + 14 : scroller.clientHeight / 2, b.dataset.zoom === 'in' ? 1 : -1);
+      }, 260);
+    });
+    b.addEventListener('pointerleave', halt);
+    b.addEventListener('contextmenu', e => e.preventDefault());
+  });
 
   // Links straight to a station, including addresses from the earlier layout.
   const MOVED = {work:'hud', 'featured-work':'hud', projects:'osep', education:'education', skills:'skills', publications:'library', honors:'awards', speaking:'keynote'};
