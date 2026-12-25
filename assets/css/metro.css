@@ -709,16 +709,3 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 @media screen { html body #about .sec-body > h3 { margin:1.5rem 0 .5rem; font:700 1.3rem/1.3 var(--hv); } #about .views-note { font-size:.9rem; } nav.site a { white-space:nowrap; } }
 @media screen { html[data-a11y~="large"] .reel .reel-mute { right:194px; } }
 @media screen { #about .sec-body > .keynote-quote { margin:1.3rem 0; } }
-/* My why: a train that gets counted twice. Without scripts it shows the finished count. */
-@media screen {
-  #about .why-count { margin:1.5rem 0; padding:0 0 1.2rem; max-width:600px; background:#1c0d1b; color:#fff; overflow:hidden; } .why-count svg { display:block; width:100%; height:auto; padding-top:14px; }
-  html body #about .why-count figcaption { margin:1rem 1.2rem 0; color:#f3e6f0; font:400 1rem/1.45 var(--hv); } html[data-a11y~="captions"] .why-count .a11y-cap { display:block; margin-top:.5rem; color:#fff; background:none; }
-  .wy-ask { display:block; min-height:52px; margin:1rem auto 0; padding:.3rem 1.5rem; border:0; background:#f06fae; color:#1c0d1b; font:400 1.1rem/1.2 var(--wide); cursor:pointer; box-shadow:4px 4px 0 #b99be8; } .wy-ask[hidden] { display:none; } .wy-ask[aria-disabled=true] { opacity:.45; cursor:default; } .wy-ask:focus-visible { outline:3px solid #fff; outline-offset:5px; }
-  .wy-sign { fill:#0d060c; stroke:#b3a9bd; stroke-width:2.5; } .wy-label { fill:#fff; font:400 18px var(--hv); } .wy-num { fill:#ffb1d6; font:900 44px Doto,var(--mono); } .wy-n { fill:#cbb8cc; font:400 14px var(--mono); }
-  .wy-led { fill:#3a2138; transition:fill .2s; } .wy-led.is-on { fill:#d5c3f5; } .wy-led.is-late { fill:#f06fae; }
-  .wy-body { fill:#eeebf2; } .wy-stripe { fill:#93478a; } .wy-wheel { fill:#8d7a9c; } .wy-edge { fill:#8f7f9b; } .wy-lip { fill:#e8e0ec; } .wy-lamp { fill:#fff; stroke:#bba6c4; stroke-width:4; }
-  .wy-win { fill:#2a1529; transition:fill .5s; } .wy-rider { fill:#59405a; stroke:none; transition:fill .25s; } .wy-line { fill:none; stroke:#59405a; stroke-width:3; transition:stroke .25s; } .wy-rider.is-seen { fill:#d5c3f5; } .wy-arm { fill:none; stroke:#59405a; stroke-width:5; stroke-linecap:round; opacity:0; }
-  .is-lit .wy-win, .is-found .wy-win { fill:#ffe9a8; } .is-lit .wy-rider, .is-found .wy-rider { fill:#6b2f66; } .is-found .is-hid { fill:#e8408f; } .is-found .is-hid .wy-line { stroke:#1c0d1b; } .is-found .is-hid rect { fill:#1c0d1b; } .is-found .wy-arm { opacity:1; stroke:#e8408f; }
-  .wy-beam { fill:#fff; opacity:0; } .is-away .wy-train { transform:translateX(-380px); } .is-rolling .wy-train { transition:transform 1.3s cubic-bezier(.15,.7,.25,1); }
-}
-@media screen and (prefers-reduced-motion:no-preference) { html:not([data-a11y~="motion"]) .is-waving .wy-arm { animation:wy-wave .45s ease-in-out 6 alternate; } @keyframes wy-wave { from { rotate:-14deg; } to { rotate:24deg; } } }
