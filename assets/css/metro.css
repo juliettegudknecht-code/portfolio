@@ -589,3 +589,10 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 @media screen { .ticket-simple { text-wrap:balance; } }
 @media screen and (max-height:480px) and (max-width:640px) { html body .ticket-more { gap:8px; } html body .ticket-more > * { font-size:12px !important; letter-spacing:-.02em; padding:0 .4rem; } }
 @media screen and (max-width:360px) and (max-height:600px) { html[data-a11y~="large"] body .ticket-more { gap:6px; } html[data-a11y~="large"] body .ticket-more > * { font-size:14px !important; } html[data-a11y~="large"] body .reel-board .ticket-ask { font-size:1rem; min-height:50px; } }
+@media screen {
+  /* OSEP and the stops within it */
+  .metro-zone { fill:#b99be8; fill-opacity:.2; stroke:#cdb4f2; stroke-width:2.5; stroke-dasharray:2 7; stroke-linecap:round; } .metro-zone-name { fill:#d9c6f7; font:700 16px var(--hv); }
+  html body .station-sign .sign-where a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
+  .substops { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .6rem; margin:0 0 1.4rem; } .substops b { flex-basis:100%; } html body .station-body .substops a { display:inline-flex; align-items:center; min-height:46px; padding:0 1rem; border:2px solid #93478a; color:#6f2f68; font-weight:700; text-decoration:none; } html body .station-body .substops a:hover { background:#93478a; color:#fff; }
+  html[data-a11y~="contrast"] .metro-zone { fill-opacity:0; stroke:#fff; } html[data-a11y~="contrast"] .metro-zone-name { fill:#fff; } html[data-a11y~="contrast"] body .station-body .substops a { color:#000; border-color:#000; }
+}
