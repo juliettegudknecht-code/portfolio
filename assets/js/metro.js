@@ -530,6 +530,7 @@
   // Zoom: buttons, ctrl or pinch on a trackpad, two fingers, and drag to pan.
   const clamp = z => Math.max(floor(), Math.min(MAX, z));
   const snap = z => Math.abs(z - 1) < .08 ? 1 : z;     // the buttons stop at the normal size on the way past
+  document.querySelectorAll('.map-save a').forEach(a => a.addEventListener('click', () => { busy = true; }));
   all('[data-zoom]').forEach(b => b.addEventListener('pointerdown', () => { busy = true; }));
   all('[data-zoom]').forEach(b => b.addEventListener('click', () => {
     busy = true;

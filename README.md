@@ -39,6 +39,10 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000`. Opening `index.html` directly from disk also works for most of the site.
 
+## Downloadable map
+
+The PDF and PNG behind "Export map" are drawn from the page. After changing a stop, run `node tools/export-map.js http://localhost:8000/` (needs Playwright) to redraw them.
+
 ## Accessibility
 
 The panel in the corner offers reduced motion, plain language, larger text, high contrast, a readable font, underlined links, and image captions. Settings persist between visits. All animations also respect the `prefers-reduced-motion` system setting, and the site is keyboard navigable.
