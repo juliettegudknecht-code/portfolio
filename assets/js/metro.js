@@ -42,12 +42,50 @@
         const mid = (lo + hi) / 2;
         if (track.getPointAtLength(mid).x < x) lo = mid; else hi = mid;
       }
-      return {button, at:lo};
+      // The next stop sits past the end of the finished track.
+      return {button, at:Math.max(lo, length + x - track.getPointAtLength(length).x)};
     }).sort((a, b) => a.at - b.at);
     lines[id] = {track, length, stops};
   }
 
-  let line = 'p', index = lines.p.stops.length - 1, at = lines.p.stops[index].at;
+  // Phones get each line as a tall list, newest stop first, in place of the wide map.
+  const strip = $('.strip'), stripList = $('.strip ol'), stripTrain = $('.strip-train');
+  const phone = () => getComputedStyle(strip).display !== 'none';
+  let stripLine = '';
+  const signs = letters => [...letters].map(id => `<span class="roundel line-${id}" aria-hidden="true">${CODE[id]}</span>`).join('');
+  for (const id of ORDER) {
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.dataset.line = id;
+    tab.innerHTML = signs(id) + '<span></span>';
+    tab.lastChild.textContent = $(`.metro-lines [data-line=${id}] span + span`).lastChild.textContent.trim();
+    tab.addEventListener('click', () => { stopRide(); if (id !== line) go(id, lines[id].stops.length - 1); });
+    $('.strip-tabs').append(tab);
+  }
+  function drawStrip() {
+    const {stops} = lines[line];
+    if (stripLine !== line) {
+      stripLine = line;
+      strip.className = 'strip line-' + line;
+      stripList.replaceChildren(...stops.map(({button}, i) => {
+        const item = document.createElement('li'), b = document.createElement('button');
+        b.type = 'button';
+        b.innerHTML = '<span class="strip-name"><b></b><small></small></span>' + signs(button.dataset.lines.replace(line, ''));
+        b.querySelector('b').textContent = button.querySelector('b').textContent;
+        b.querySelector('small').textContent = button.querySelector('small').textContent;
+        b.addEventListener('click', () => { stopRide(); visit(line, i); });
+        item.append(b);
+        return item;
+      }).reverse());
+    }
+    const rows = [...stripList.children], here = rows[rows.length - 1 - index];
+    rows.forEach(r => { if (r === here) r.firstChild.setAttribute('aria-current', 'true'); else r.firstChild.removeAttribute('aria-current'); });
+    stripTrain.style.transform = `translateY(${here.offsetTop + here.offsetHeight / 2}px)`;
+    if (riding && phone()) here.scrollIntoView({block:'nearest', behavior:'smooth'});
+    return here.firstChild;
+  }
+
+  let line = 'p', index = lines.p.stops.findIndex(s => s.button.dataset.station === 'hud'), at = lines.p.stops[index].at;
   let frame = 0, timer = 0, riding = false, visible = false;
 
   // Past either end of the track the train continues in a straight line.
@@ -117,7 +155,7 @@
     const from = at, distance = target - from, start = view();
     const finish = () => { if (then) then(); };
     if (still()) { at = target; const p = draw(); look(p.x, p.y, close); return finish(); }
-    const time = express ? 3400 : Math.abs(distance) < 1 ? 420 : Math.max(700, Math.min(1500, 480 + Math.abs(distance) * 1.6));
+    const time = phone() ? 520 : express ? 3400 : Math.abs(distance) < 1 ? 420 : Math.max(700, Math.min(1500, 480 + Math.abs(distance) * 1.6));
     let begun = 0, last = 0;
     const step = now => {
       if (!begun) begun = last = now;
@@ -191,7 +229,7 @@
     clearTimeout(typing);
     ready(false);
     prompt.value = '';
-    const done = () => { ready(true); if (focus) enter.focus({preventScroll:true}); };
+    const done = () => { if (focus && phone()) return $('.console').requestSubmit(); ready(true); if (focus) enter.focus({preventScroll:true}); };
     if (still()) { prompt.value = code; return done(); }
     const key = () => {
       prompt.value = code.slice(0, prompt.value.length + 1);
@@ -208,11 +246,17 @@
     prompt.value = '';
     ready(false);
     // Bring the map into view so the train is seen leaving.
-    const frameTop = $('.metro-frame').getBoundingClientRect().top;
-    if (frameTop < 70) $('.metro-frame').scrollIntoView({block:'start', behavior:still() ? 'instant' : 'smooth'});
+    const scene = phone() ? strip : $('.metro-frame'), frameTop = scene.getBoundingClientRect().top;
+    if (frameTop < 70) scene.scrollIntoView({block:'start', behavior:still() ? 'instant' : 'smooth'});
     run(source);
   });
 
+  function label(button, small, big) {
+    const a = document.createElement('small'), b = document.createElement('span');
+    a.textContent = small + ' ';
+    b.textContent = big;
+    button.replaceChildren(a, b);
+  }
   function show() {
     const {stops} = lines[line], current = stops[index].button;
     for (const b of buttons) {
@@ -231,18 +275,25 @@
       return row;
     });
     $('.board tbody').replaceChildren(...rows);
-    for (const b of all('.metro-lines button')) b.setAttribute('aria-pressed', String(b.dataset.line === line));
+    drawStrip();
+    for (const b of all('.metro-lines button, .strip-tabs button')) b.setAttribute('aria-pressed', String(b.dataset.line === line));
     train.setAttribute('class', 'metro-train line-' + line);
     streak.setAttribute('class', 'metro-streak line-' + line);
     streak.setAttribute('d', lines[line].track.getAttribute('d'));
     if (current !== logged) { print(`train.arrive("${current.dataset.station}")  # ${NAMES[line]}`); logged = current; }
     const onward = index < stops.length - 1 ? 'Next stop' : 'Change to ' + NAMES[following()];
     for (const b of [prev, $('.dlg-prev')]) b.disabled = index === 0;
-    for (const b of [next, $('.dlg-next')]) b.textContent = onward;
+    next.textContent = onward;
+    const name = i => stops[i].button.querySelector('b').textContent;
+    label($('.dlg-prev'), 'Previous', index ? name(index - 1) : 'Start of line');
+    label($('.dlg-next'), index < stops.length - 1 ? 'Next' : 'Change to', index < stops.length - 1 ? name(index + 1) : NAMES[following()]);
+    label($('.dlg-close'), 'Close', 'doors');
   }
   const following = () => ORDER[(ORDER.indexOf(line) + 1) % ORDER.length];
 
+  let moved = false;                         // a visitor has already sent the train somewhere
   function go(toLine, toIndex, options) {
+    moved = true;
     if (toLine !== line) {
       // Change trains here if this station serves the new line; otherwise the
       // new train pulls in from the nearer end of its line.
@@ -281,7 +332,7 @@
   }
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => {
-    lines[line].stops[index].button.focus({preventScroll:true});
+    (phone() ? drawStrip() : lines[line].stops[index].button).focus({preventScroll:true});
     const p = draw();
     zoomTo(p.x, middle(), FIT, 700);
   });
@@ -299,7 +350,7 @@
     clearTimeout(timer);
     timer = setTimeout(() => {
       if (still()) return stopRide(true);
-      if (visible && !document.hidden) go(line, index + 1, {close:NEAR});
+      if ((visible || phone()) && !document.hidden) go(line, index + 1, {close:NEAR});
       if (index >= lines[line].stops.length - 1) timer = setTimeout(() => stopRide(true), DWELL); else schedule();
     }, DWELL);
   }
@@ -429,7 +480,7 @@
     const hello = new IntersectionObserver(entries => {
       if (!entries.some(e => e.isIntersecting)) return;
       hello.disconnect();
-      if (!prompt.value && document.activeElement !== prompt) type('ride("pink")', false);
+      if (!phone() && !prompt.value && document.activeElement !== prompt) type('ride("pink")', false);
     }, {threshold:.6});
     hello.observe($('.console'));
     // Enter works from anywhere while a typed command is waiting on screen.
@@ -446,7 +497,7 @@
       visible = entries[entries.length - 1].isIntersecting;
       if (!visible || arrived || document.documentElement.classList.contains('show-intro')) return;
       arrived = true;
-      if (still() || dialog.open || location.hash.startsWith('#stop-') || line !== 'p' || index !== lines.p.stops.length - 1) return;
+      if (still() || dialog.open || location.hash.startsWith('#stop-') || moved) return;
       const target = lines.p.stops[index].at;
       at = -160;
       scroller.scrollLeft = 0;
