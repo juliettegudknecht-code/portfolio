@@ -9,7 +9,7 @@ const url = process.argv[2] || 'http://localhost:8000/';
 
 (async () => {
   const browser = await chromium.launch();
-  const page = await browser.newPage({viewport:{width:1600, height:900}, deviceScaleFactor:2, reducedMotion:'reduce'});
+  const page = await browser.newPage({viewport:{width:1600, height:912}, deviceScaleFactor:2, reducedMotion:'reduce'});
   await page.goto(url);
   await page.waitForTimeout(800);
   await page.evaluate(() => {
@@ -29,9 +29,9 @@ const url = process.argv[2] || 'http://localhost:8000/';
     document.querySelector('#poster h1').textContent = title;
     document.querySelector('#poster .metro-frame').append(map);
     const css = document.createElement('style');
-    css.textContent = `@page { size:1600px 900px; margin:0; } html, html body { margin:0; padding:0; background:#1c0d1b !important; overflow:hidden; }
+    css.textContent = `@page { size:1600px 912px; margin:0; } html, html body { margin:0; padding:0; background:#1c0d1b !important; overflow:hidden; }
       body::before, body::after { display:none !important; }
-      #poster { position:relative; width:1600px; height:904px; padding:0 !important; margin:0; background:#1c0d1b; color:#fff; overflow:hidden; }
+      #poster { position:relative; width:1600px; height:912px; padding:0 !important; margin:0; background:#1c0d1b; color:#fff; overflow:hidden; }
       #poster header { display:block; position:static; padding:46px 70px 34px; background:#4b2148; border:0; border-bottom:10px solid #f06fae; box-shadow:0 7px 0 #b99be8; }
       #poster h1 { margin:0; max-width:none; color:#fff; font:400 45px/1.1 var(--wide); } #poster header p { margin:12px 0 0; color:#ffc9e1; font:600 23px/1.3 var(--hv); }
       #poster .metro-frame { position:absolute; left:50px; top:246px; width:1500px; height:480px; background:none; overflow:visible; border:0; }
@@ -56,6 +56,6 @@ const url = process.argv[2] || 'http://localhost:8000/';
   await page.waitForTimeout(400);
   await page.screenshot({path:out + '.png'});
   await page.emulateMedia({media:'screen'});
-  await page.pdf({path:out + '.pdf', width:'1600px', height:'900px', printBackground:true, tagged:true});
+  await page.pdf({path:out + '.pdf', width:'1600px', height:'912px', printBackground:true, tagged:true});
   await browser.close();
 })();

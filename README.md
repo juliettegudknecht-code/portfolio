@@ -41,7 +41,7 @@ Then open `http://localhost:8000`. Opening `index.html` directly from disk also 
 
 ## Downloadable map
 
-The PDF and PNG behind "Export map" are drawn from the page. After changing a stop, run `node tools/export-map.js http://localhost:8000/` (needs Playwright) to redraw them.
+The PDF and PNG behind the "Export" buttons are drawn from the page. After changing a stop, run `node tools/export-map.js http://localhost:8000/` (needs Playwright) to redraw them.
 
 ## Accessibility
 
