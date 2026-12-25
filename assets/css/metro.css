@@ -529,3 +529,5 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 @media screen and (max-width:760px) { .paint-go .paint-ride { flex:1 0 100%; } }
 @media screen { html body .metro-station[data-station=education][aria-current] b { padding-inline:.12rem; } }
 @media screen { html[data-a11y] body .station-body .paint :is(.paint-label,.paint-note) { color:#fff !important; } html[data-a11y~="contrast"] body .paint-row button:not([aria-pressed=true]), html[data-a11y~="contrast"] body .paint-go button:not(.paint-ride) { border-color:#fff; color:#fff; } }
+@media screen { html[data-a11y~="contrast"] body #stop-design#stop-design .paint :is(.paint-label,.paint-note) { color:#fff !important; } }
+@media screen { html[data-a11y~="contrast"] body #stop-design#stop-design .specimens .sp-dot { color:#fff !important; } }
