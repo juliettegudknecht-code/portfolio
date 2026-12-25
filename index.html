@@ -21,10 +21,10 @@
 
 
 
-<link rel="stylesheet" href="assets/css/base.css?v=20270122c">
-<link rel="stylesheet" href="assets/css/components.css?v=20270122c">
-<link rel="stylesheet" href="assets/css/responsive.css?v=20270122c">
-<link rel="stylesheet" href="assets/css/fonts.css?v=20270122c">
+<link rel="stylesheet" href="assets/css/base.css?v=20270125b">
+<link rel="stylesheet" href="assets/css/components.css?v=20270125b">
+<link rel="stylesheet" href="assets/css/responsive.css?v=20270125b">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20270125b">
 <style media="screen">
   #hf-atmos { display: none; }
   #stars { opacity: .55; }
@@ -158,9 +158,9 @@
   @media (max-width:720px) {.stop-lead {transform:none}}
 </style>
 <style media="print">.launchpad,.sky-map,.neighborhood,.cassiopeia {display:none}</style>
-<link rel="stylesheet" href="assets/css/sky.css?v=20270122c">
-<script defer src="assets/js/sky.js?v=20270122c"></script>
-<script defer src="assets/js/metro.js?v=20270122c"></script>
+<link rel="stylesheet" href="assets/css/sky.css?v=20270125b">
+<script defer src="assets/js/sky.js?v=20270125b"></script>
+<script defer src="assets/js/metro.js?v=20270125b"></script>
 <style media="screen">
   .hero h1 {font-weight:490;letter-spacing:-.043em;line-height:1.01}
   .hero .lede {font-size:clamp(1.03rem,1.4vw,1.16rem);line-height:1.57;max-width:50ch;text-wrap:pretty}
@@ -285,7 +285,7 @@
     #intro .intro-skip { bottom: 6px; }
   }
 </style>
-<link rel="stylesheet" href="assets/css/metro.css?v=20270122c">
+<link rel="stylesheet" href="assets/css/metro.css?v=20270125b">
 <script>
 /* Opening reel: every load and refresh, but not with reduced motion or a direct link to a stop or citation. CSS ends it; this skips it early. */
 (function (d) {
@@ -315,15 +315,15 @@
   }
   // A soft two-note door chime as the doors open, only after a visitor punches the ticket themselves.
   var sound;
-  // Phones only allow sound from a tap, and mute this kind of chime when set to silent. There it is a short
-  // recording that starts with the tap, and the song follows it.
-  var bell = phone ? new Audio('assets/audio/door-chime.wav') : null;
+  // Phones only allow sound from a tap, and mute this kind of chime when set to silent. There it is a
+  // recording that starts with the tap, silent until the doors open, and the song follows it.
+  var bell = phone ? new Audio('assets/audio/door-chime.mp3') : null;
   if (bell) bell.preload = 'auto';
   function ring() {
     d.classList.add('reel-sound');
     var going = bell.play();
     if (going && going.catch) going.catch(function () {});
-    dispatchEvent(new CustomEvent('jg:music', {detail: 1950}));
+    dispatchEvent(new CustomEvent('jg:music', {detail: 6700}));
   }
   function hush() {
     d.classList.remove('reel-sound');
@@ -352,6 +352,7 @@
   }
   function end() {
     hush();
+    dispatchEvent(new Event('jg:go')); // skipped before the chime: no need for the song to wait
     d.classList.remove('reel-on', 'reel-wait', 'reel-punch', 'reel-phone');
     clearTimeout(timer);
     top(); removeEventListener('scroll', top);
@@ -411,7 +412,7 @@
 <text class="tk-h" x="290" y="80" font-size="29" transform="rotate(-1 306 82)">Juliette Gudknecht</text>
 <g class="tk-punch"><circle style="--n:0" cx="699.9" cy="296.3" r="4.600"/><circle style="--n:1" cx="710.2" cy="296.1" r="4.600"/><circle style="--n:2" cx="710.6" cy="308.2" r="4.600"/><circle style="--n:3" cx="711.0" cy="318.9" r="4.600"/><circle style="--n:4" cx="677.8" cy="330.2" r="4.600"/><circle style="--n:5" cx="710.5" cy="331.2" r="4.600"/><circle style="--n:6" cx="687.6" cy="342.4" r="4.600"/><circle style="--n:7" cx="698.7" cy="342.7" r="4.600"/><circle style="--n:8" cx="744.6" cy="296.1" r="4.600"/><circle style="--n:9" cx="756.0" cy="295.7" r="4.600"/><circle style="--n:10" cx="766.9" cy="296.2" r="4.600"/><circle style="--n:11" cx="733.1" cy="307.5" r="4.600"/><circle style="--n:12" cx="733.5" cy="319.9" r="4.600"/><circle style="--n:13" cx="755.4" cy="319.5" r="4.600"/><circle style="--n:14" cx="765.9" cy="319.5" r="4.600"/><circle style="--n:15" cx="733.2" cy="331.6" r="4.600"/><circle style="--n:16" cx="767.1" cy="330.5" r="4.600"/><circle style="--n:17" cx="744.0" cy="342.7" r="4.600"/><circle style="--n:18" cx="754.6" cy="342.3" r="4.600"/><circle style="--n:19" cx="766.1" cy="341.8" r="4.600"/></g></svg></button>
     <button type="button" class="ticket-ask" data-board="ticket">Punch your train ticket</button>
-    <div class="ticket-more"><button type="button" class="ticket-quiet" data-board="quiet">Board with sound off</button><a class="ticket-simple" href="simple.html">Click to enter simple portfolio version</a></div>
+    <div class="ticket-more"><button type="button" class="ticket-quiet" data-board="quiet">Board with sound off</button><a class="ticket-simple" href="simple.html">Simple version</a></div>
   </div>
   <button type="button" class="reel-mute">Sound off</button>
   <button type="button" class="reel-skip">Skip intro</button>
@@ -649,7 +650,7 @@
       <div class="wrap">
         <div class="pylon">
           <h2 id="metroTitle">My Career Transit Map</h2>
-          <p class="complex-text">Three lines and 26 stations cover my work so far, and the next one is under construction. Choose a stop and the doors will open.</p>
+          <p class="complex-text">Pick a stop to see the work.</p>
           <p class="plain-text">This map shows my jobs, research and talks. Each dot is a stop. Pick a stop to read about it.</p>
           <div class="metro-lines" role="group" aria-label="Choose a line" hidden>
             <button type="button" data-line="p" aria-pressed="false"><span class="roundel line-p" aria-hidden="true">PL</span><span><b>Plum Line</b> Federal service</span></button>
@@ -1641,9 +1642,9 @@
 
 
 
-<script src="assets/js/main.js?v=20270122c" defer></script>
-<script src="assets/js/accessibility.js?v=20270122c" defer></script>
-<script src="assets/js/animations.js?v=20270122c" defer></script>
+<script src="assets/js/main.js?v=20270125b" defer></script>
+<script src="assets/js/accessibility.js?v=20270125b" defer></script>
+<script src="assets/js/animations.js?v=20270125b" defer></script>
 <dialog id="citationView" aria-labelledby="citeTitle">
   <form method="dialog"><strong>Citation</strong><button autofocus>Close</button></form>
   <h2 id="citeTitle"></h2><p id="citeAuthors"></p>

@@ -469,6 +469,7 @@ var ddDialog = document.getElementById('ddDialog');
   if (document.documentElement.classList.contains('reel-phone')) ensurePlayer();
 
   addEventListener('jg:music', function (e) { if (on) return; hold = Date.now() + (e.detail || 0); btn.click(); });
+  addEventListener('jg:go', function () { if (hold > Date.now()) { clearTimeout(turnUp); hold = 0; if (ready) release(); } });
   addEventListener('jg:quiet', function () { if (on) btn.click(); });
 
   btn.addEventListener('click', function () {

@@ -120,7 +120,7 @@
   let follow = true;                         // off while a visitor is moving the map themselves
   let camX = 0, camY = 0;                    // how far the map has slid left and up
   const far = () => zoom < .6;
-  function zoomed(on) { hint.hidden = on; root.classList.toggle('is-zoomed', on); if (root.classList.toggle('is-far', far()) !== wasFar) { wasFar = far(); if (hintText) { hintText(); hug(); } } }
+  function zoomed(on) { hint.hidden = on; root.classList.toggle('is-zoomed', on); root.classList.toggle('is-rest', !phone() && zoom < .8); if (root.classList.toggle('is-far', far()) !== wasFar) { wasFar = far(); if (hintText) { hintText(); hug(); } } }
   let wasFar = false, hintText = null;
   function measure() { size.w = map.offsetWidth; size.h = map.offsetHeight; size.cw = scroller.clientWidth; size.ch = scroller.clientHeight; }
   function glide(on) {                       // keep the map on its own layer only while it moves
