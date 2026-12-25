@@ -340,6 +340,27 @@
     travel(lines[line].stops[index].at, options);
   }
 
+  // Five express stops get a star on the map and a shortcut under it.
+  const express = all('[data-express]');
+  express.forEach(b => {
+    const button = buttons.find(s => s.dataset.station === b.dataset.express);
+    button.classList.add('is-express');
+    const box = svg.viewBox.baseVal, [x, y] = ['--x', '--y'].map(v => parseFloat(button.style.getPropertyValue(v)) / 100);
+    const dot = all('.metro-dot').filter(d => Math.abs(d.cx.baseVal.value - x * box.width) < 6 && Math.abs(d.cy.baseVal.value - y * box.height) < 24).sort((a, c) => a.r.baseVal.value - c.r.baseVal.value)[0];
+    const cx = dot.cx.baseVal.value, cy = dot.cy.baseVal.value;
+    dot.setAttribute('r', 14.5);
+    dot.classList.add('is-express');
+    const star = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    star.setAttribute('class', 'metro-star');
+    star.setAttribute('d', 'M' + Array.from({length:10}, (_, i) => { const r = i % 2 ? 4.5 : 10.4, a = Math.PI * i / 5; return (cx + r * Math.sin(a)).toFixed(1) + ' ' + (cy - r * Math.cos(a)).toFixed(1); }).join('L') + 'Z');
+    dot.after(star);
+    b.addEventListener('click', () => {
+      const scene = phone() ? $('.strip') : $('.metro-frame');
+      scene.scrollIntoView({block:'start', behavior:still() ? 'instant' : 'smooth'});
+      button.click();
+    });
+  });
+
   // Stops a visitor has opened are punched on the map, like the ticket.
   const visited = new Set(), count = document.createElement('p'), total = buttons.filter(b => b.dataset.station !== 'next').length;
   count.className = 'metro-count';
