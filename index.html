@@ -21,10 +21,10 @@
 
 
 
-<link rel="stylesheet" href="assets/css/base.css?v=20270109a">
-<link rel="stylesheet" href="assets/css/components.css?v=20270109a">
-<link rel="stylesheet" href="assets/css/responsive.css?v=20270109a">
-<link rel="stylesheet" href="assets/css/fonts.css?v=20270109a">
+<link rel="stylesheet" href="assets/css/base.css?v=20270110c">
+<link rel="stylesheet" href="assets/css/components.css?v=20270110c">
+<link rel="stylesheet" href="assets/css/responsive.css?v=20270110c">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20270110c">
 <style media="screen">
   #hf-atmos { display: none; }
   #stars { opacity: .55; }
@@ -158,9 +158,9 @@
   @media (max-width:720px) {.stop-lead {transform:none}}
 </style>
 <style media="print">.launchpad,.sky-map,.neighborhood,.cassiopeia {display:none}</style>
-<link rel="stylesheet" href="assets/css/sky.css?v=20270109a">
-<script defer src="assets/js/sky.js?v=20270109a"></script>
-<script defer src="assets/js/metro.js?v=20270109a"></script>
+<link rel="stylesheet" href="assets/css/sky.css?v=20270110c">
+<script defer src="assets/js/sky.js?v=20270110c"></script>
+<script defer src="assets/js/metro.js?v=20270110c"></script>
 <style media="screen">
   .hero h1 {font-weight:490;letter-spacing:-.043em;line-height:1.01}
   .hero .lede {font-size:clamp(1.03rem,1.4vw,1.16rem);line-height:1.57;max-width:50ch;text-wrap:pretty}
@@ -285,7 +285,7 @@
     #intro .intro-skip { bottom: 6px; }
   }
 </style>
-<link rel="stylesheet" href="assets/css/metro.css?v=20270109a">
+<link rel="stylesheet" href="assets/css/metro.css?v=20270110c">
 <script>
 /* Opening reel: every load and refresh, but not with reduced motion or a direct link to a stop or citation. CSS ends it; this skips it early. */
 (function (d) {
@@ -315,7 +315,12 @@
   }
   // A soft two-note door chime as the doors open, only after a visitor punches the ticket themselves.
   var sound;
+  function hush() {
+    d.classList.remove('reel-sound');
+    if (sound) { try { sound.close(); } catch (e) {} sound = null; }
+  }
   function chime() {
+    d.classList.add('reel-sound');
     var Audio = window.AudioContext || window.webkitAudioContext;
     if (!Audio) return;
     try { sound = new Audio(); if (sound.resume) sound.resume(); } catch (e) { return; }
@@ -335,7 +340,7 @@
     }, 4950);
   }
   function end() {
-    if (sound) { try { sound.close(); } catch (e) {} sound = null; }
+    hush();
     d.classList.remove('reel-on', 'reel-wait', 'reel-punch', 'reel-phone');
     clearTimeout(timer);
     top(); removeEventListener('scroll', top);
@@ -349,6 +354,11 @@
     if (d.classList.contains('reel-wait')) {
       // A tap beside the ticket does nothing, so a stray touch does not skip the intro.
       if (e.type === 'click' && !at.closest('[data-board], .reel-skip')) return;
+    }
+    if (e.type === 'click' && at.closest('.reel-mute')) { // stops the chime and the song, and the intro carries on
+      e.preventDefault(); e.stopPropagation();
+      hush(); dispatchEvent(new Event('jg:quiet'));
+      return;
     }
     var pick = e.type === 'click' && e.target.closest && e.target.closest('[data-board]');
     if (pick) {
@@ -390,8 +400,9 @@
 <text class="tk-h" x="290" y="80" font-size="29" transform="rotate(-1 306 82)">Juliette Gudknecht</text>
 <g class="tk-punch"><circle style="--n:0" cx="699.9" cy="296.3" r="4.600"/><circle style="--n:1" cx="710.2" cy="296.1" r="4.600"/><circle style="--n:2" cx="710.6" cy="308.2" r="4.600"/><circle style="--n:3" cx="711.0" cy="318.9" r="4.600"/><circle style="--n:4" cx="677.8" cy="330.2" r="4.600"/><circle style="--n:5" cx="710.5" cy="331.2" r="4.600"/><circle style="--n:6" cx="687.6" cy="342.4" r="4.600"/><circle style="--n:7" cx="698.7" cy="342.7" r="4.600"/><circle style="--n:8" cx="744.6" cy="296.1" r="4.600"/><circle style="--n:9" cx="756.0" cy="295.7" r="4.600"/><circle style="--n:10" cx="766.9" cy="296.2" r="4.600"/><circle style="--n:11" cx="733.1" cy="307.5" r="4.600"/><circle style="--n:12" cx="733.5" cy="319.9" r="4.600"/><circle style="--n:13" cx="755.4" cy="319.5" r="4.600"/><circle style="--n:14" cx="765.9" cy="319.5" r="4.600"/><circle style="--n:15" cx="733.2" cy="331.6" r="4.600"/><circle style="--n:16" cx="767.1" cy="330.5" r="4.600"/><circle style="--n:17" cx="744.0" cy="342.7" r="4.600"/><circle style="--n:18" cx="754.6" cy="342.3" r="4.600"/><circle style="--n:19" cx="766.1" cy="341.8" r="4.600"/></g></svg></button>
     <button type="button" class="ticket-ask" data-board="ticket">Punch your train ticket</button>
-    <div class="ticket-more"><button type="button" class="ticket-quiet" data-board="quiet">Board without music</button><a class="ticket-simple" href="simple.html">Click to enter simple portfolio version</a></div>
+    <div class="ticket-more"><button type="button" class="ticket-quiet" data-board="quiet">Board with sound off</button><a class="ticket-simple" href="simple.html">Click to enter simple portfolio version</a></div>
   </div>
+  <button type="button" class="reel-mute">Sound off</button>
   <button type="button" class="reel-skip">Skip intro</button>
 </div>
 
@@ -1304,13 +1315,8 @@
           <p class="paint-label" id="paint-coat">Train</p><div class="paint-row" role="group" aria-labelledby="paint-coat"><button type="button" data-set="coat" data-to="white" aria-pressed="false"><i style="background:#eeebf2"></i>White</button><button type="button" data-set="coat" data-to="blush" aria-pressed="false"><i style="background:#ffc9e1"></i>Blush</button><button type="button" data-set="coat" data-to="lavender" aria-pressed="false"><i style="background:#d5c3f5"></i>Lavender</button><button type="button" data-set="coat" data-to="night" aria-pressed="false"><i style="background:#3b2355"></i>Night train</button></div><p class="paint-label" id="paint-color">Trim</p><div class="paint-row" role="group" aria-labelledby="paint-color"><button type="button" data-set="color" data-to="#f06fae" aria-pressed="false"><i style="background:#f06fae"></i>Pink</button><button type="button" data-set="color" data-to="#b99be8" aria-pressed="false"><i style="background:#b99be8"></i>Lilac</button><button type="button" data-set="color" data-to="#93478a" aria-pressed="false"><i style="background:#93478a"></i>Plum</button><button type="button" data-set="color" data-to="#6fd3b4" aria-pressed="false"><i style="background:#6fd3b4"></i>Mint</button><button type="button" data-set="color" data-to="#ff9a5a" aria-pressed="false"><i style="background:#ff9a5a"></i>Sunset</button><button type="button" data-set="color" data-to="#4aa3f0" aria-pressed="false"><i style="background:#4aa3f0"></i>Sky</button></div><p class="paint-label" id="paint-pattern">Pattern</p><div class="paint-row" role="group" aria-labelledby="paint-pattern"><button type="button" data-set="pattern" data-to="stripe" aria-pressed="false">Stripe</button><button type="button" data-set="pattern" data-to="hearts" aria-pressed="false">Hearts</button><button type="button" data-set="pattern" data-to="stars" aria-pressed="false">Stars</button><button type="button" data-set="pattern" data-to="dots" aria-pressed="false">Dots</button></div>
           <div class="paint-go"><button type="button" class="paint-ride">Send it down the line</button><button type="button" class="paint-lucky">Surprise me</button><button type="button" class="paint-reset">Start over</button></div>
           <p class="paint-note" role="status">Your train is saved for your next visit.</p></div>
-          <section class="tl-pane"><h3>Built and designed by me</h3>
-          <p>I love building websites and designing graphics, and this site is where the two meet. It is an interactive transit map of my career in HTML, CSS, and JavaScript. It works on phones, by keyboard, and with seven accessibility settings.</p></section>
-          <section class="tl-pane"><h3>Colors and lettering</h3>
-          <div class="swatches" role="list"><div role="listitem"><i style="background:#93478a"></i><b>Plum</b><span>#93478a</span></div><div role="listitem"><i style="background:#b99be8"></i><b>Lilac</b><span>#b99be8</span></div><div role="listitem"><i style="background:#f06fae"></i><b>Pink</b><span>#f06fae</span></div><div role="listitem"><i style="background:#1c0d1b"></i><b>Night</b><span>#1c0d1b</span></div></div>
-          <div class="specimens"><p class="sp-wide">Next stop, data</p><p class="sp-dot">HUD 2026-NOW BRD</p><p class="sp-mono">train.arrive("design")</p></div></section>
-          <section class="tl-pane"><h3>The boarding ticket</h3>
-          <button class="shot photo ticket-art" type="button" aria-label="View picture: The ticket that opens this site."><img src="assets/images/welcome-ticket.webp" alt="Hand-drawn style ticket reading Welcome aboard, with a train climbing a bar chart" width="1140" height="621" loading="lazy"><span class="shot-cap">The ticket that opens this site.</span><span class="a11y-cap">Image: Hand-drawn style ticket reading Welcome aboard, with a train climbing a bar chart.</span></button></section>
+          <section class="tl-pane"><h3>I love design</h3>
+          <p>Building websites and making graphics are two of my favorite things to do, so I designed and built this site myself.</p></section>
           <section class="tl-pane"><h3>Design in federal work</h3>
           <ul><li>Helped design the accessibility guide, sensory guide, and sensory room for a <a href="#stop-keynote">national conference</a>.</li>
           <li>Developed the <a href="#stop-dashboard">IDEA dashboard</a> and Section 508 reporting templates adopted across <a href="#stop-osep">OSEP</a>.</li></ul></section>
@@ -1630,9 +1636,9 @@
 
 
 
-<script src="assets/js/main.js?v=20270109a" defer></script>
-<script src="assets/js/accessibility.js?v=20270109a" defer></script>
-<script src="assets/js/animations.js?v=20270109a" defer></script>
+<script src="assets/js/main.js?v=20270110c" defer></script>
+<script src="assets/js/accessibility.js?v=20270110c" defer></script>
+<script src="assets/js/animations.js?v=20270110c" defer></script>
 <dialog id="citationView" aria-labelledby="citeTitle">
   <form method="dialog"><strong>Citation</strong><button autofocus>Close</button></form>
   <h2 id="citeTitle"></h2><p id="citeAuthors"></p>

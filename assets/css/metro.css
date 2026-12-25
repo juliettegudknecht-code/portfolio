@@ -545,7 +545,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 @media screen and (max-height:480px) { .reel-board { gap:.45rem; padding-block:10px; } .ticket { width:min(400px,96vw,74vh); } }
 @media screen and (max-height:480px) {
   /* Sideways phones: everything on the ticket screen stays clear of Skip intro, even with larger text. */
-  .reel-board { gap:6px; padding:8px 12px; } .ticket { width:min(400px,96vw,calc((100vh - 170px)*1.87)); } .ticket-ask { margin:0; font-size:17px; } .ticket-more { flex-wrap:nowrap; } .ticket-more > * { padding:0 .7rem; font-size:15px; white-space:nowrap; } .reel-skip { right:8px; top:8px; font-size:14px; }
+  .reel-board { gap:6px; padding:8px 12px; } .ticket { width:min(400px,96vw,calc((100vh - 170px)*1.87)); } .ticket-ask { margin:0; font-size:17px; } .ticket-more { flex-wrap:nowrap; } .ticket-more > * { padding:0 .7rem; font-size:15px; white-space:nowrap; } .reel-skip { right:8px; top:8px; font-size:14px; } .reel .reel-mute { right:149px; top:8px; font-size:14px; }
 }
 @media screen { .paint-row button[aria-pressed=true] i { box-shadow:0 0 0 1px #1c0d1b; } }
 @media screen and (max-width:760px) {
@@ -703,3 +703,6 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 @media screen { html body main .hero { padding-bottom:58px; } }
 @media screen and (max-width:600px) { html body .hero .actions { width:100%; } }
 @media screen { .station-sign .sign-time { margin:.55rem 0 0; color:#ffb1d6; font:400 1rem/1.4 var(--hv); } .station-sign .sign-time b { font-weight:700; } html[data-a11y~="contrast"] body .sign-time { color:#fff; } }
+/* Sound can be turned off on the ticket, or during the intro before the doors chime */
+@media screen { .ticket-quiet { display:block; } .reel-mute { display:none; position:absolute; right:148px; top:16px; min-height:44px; padding:0 1rem; border:1px solid #fff; background:#1c0d1b; color:#fff; font:400 .9rem var(--mono); cursor:pointer; } .reel-sound.reel-punch .reel-mute { display:block; } .reel-mute:focus-visible { outline:3px solid #fff; outline-offset:3px; } }
+@media screen { .reel-mute { right:160px; } }

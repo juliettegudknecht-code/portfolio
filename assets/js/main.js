@@ -428,6 +428,7 @@ var ddDialog = document.getElementById('ddDialog');
   if (document.documentElement.classList.contains('reel-phone')) ensurePlayer();
 
   addEventListener('jg:music', function () { if (!on) btn.click(); });
+  addEventListener('jg:quiet', function () { if (on) btn.click(); });
 
   btn.addEventListener('click', function () {
     if (!on) {
