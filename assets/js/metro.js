@@ -100,7 +100,17 @@
   const hint = document.querySelector('.metro-hint');
   const size = {};
   let follow = true;                         // off while a visitor is moving the map themselves
-  function zoomed(on) { hint.hidden = on; root.classList.toggle('is-zoomed', on); }
+  function zoomed(on) { hint.hidden = on; root.classList.toggle('is-zoomed', on); root.classList.toggle('is-far', zoom < .6); }
+  // Safari does not count a zoomed map when it works out how far it can scroll,
+  // so an empty box of the same size holds the space open.
+  const room = document.createElement('div');
+  room.className = 'metro-room';
+  room.setAttribute('aria-hidden', 'true');
+  scroller.append(room);
+  function stretch(z) {
+    room.style.width = z === 1 ? '0' : map.offsetWidth * z + 'px';
+    room.style.height = z === 1 ? '0' : map.offsetHeight * z + 14 + 'px';
+  }
   function measure() { size.w = map.offsetWidth; size.h = map.offsetHeight; size.cw = scroller.clientWidth; size.ch = scroller.clientHeight; }
   function glide(on) {                       // keep the map on its own layer only while it moves
     if (on) measure();
@@ -108,13 +118,16 @@
     map.style.willChange = on ? 'transform' : '';
     if (!on && zoom === 1) map.style.transform = '';
   }
+  // Phones can zoom out until the whole map fits across the screen.
+  const floor = () => phone() ? Math.min(1, scroller.clientWidth / map.offsetWidth) : 1;
+  const drop = z => z < 1 ? Math.max(0, (scroller.clientHeight - 14 - map.offsetHeight * z) / 2) : 0;   // keeps a small map centred
   const FIT = 1, MAX = 3.2, near = () => phone() ? 1.25 : 1.35;
   function fitFrame() {
     scroller.style.setProperty('--map-h', map.offsetHeight + 26 + 'px');
   }
   function view() {                          // the svg point now at the centre
     const unit = map.offsetWidth / viewWidth * zoom;
-    return {x:(scroller.scrollLeft + scroller.clientWidth / 2) / unit, y:(scroller.scrollTop + scroller.clientHeight / 2) / unit, z:zoom};
+    return {x:(scroller.scrollLeft + scroller.clientWidth / 2) / unit, y:zoom < 1 ? svg.viewBox.baseVal.height / 2 : (scroller.scrollTop + scroller.clientHeight / 2) / unit, z:zoom};
   }
   function look(x, y, z) {
     zoom = z;
@@ -123,7 +136,8 @@
     const top = z === 1 ? 0 : Math.max(0, Math.min(size.h * z + 14 - size.ch, y * unit - size.ch / 2));
     // Scrolling lands on whole pixels, so the transform carries the remainder.
     const wholeLeft = Math.round(left), wholeTop = Math.round(top);
-    map.style.transform = z === 1 && !moving ? '' : `translate(${wholeLeft - left}px,${wholeTop - top}px) scale(${z})`;
+    map.style.transform = z === 1 && !moving ? '' : `translate(${wholeLeft - left}px,${wholeTop - top + drop(z)}px) scale(${z})`;
+    stretch(z);
     zoomed(z > 1);
     scroller.scrollLeft = wholeLeft;
     scroller.scrollTop = wholeTop;
@@ -158,7 +172,7 @@
     const finish = () => { if (then) then(); };
     if (still()) { at = target; const p = draw(); look(p.x, p.y, close); return finish(); }
     glide(true);
-    const time = quick && phone() ? 560 : express ? 3400 : Math.abs(distance) < 1 ? 420 : Math.max(700, Math.min(1500, 480 + Math.abs(distance) * 1.6));
+    const time = phone() ? (express ? 4600 : Math.max(900, Math.min(2600, 700 + Math.abs(distance) * 2))) : express ? 3400 : Math.abs(distance) < 1 ? 420 : Math.max(700, Math.min(1500, 480 + Math.abs(distance) * 1.6));
     let begun = 0, last = 0;
     const step = now => {
       if (!begun) begun = last = now;
@@ -226,7 +240,7 @@
         return to(others[Math.floor(Math.random() * others.length)].dataset.station, {close:near(), then:openDoors});
       }
       case 'map': { const p = draw(); return zoomTo(p.x, middle(), FIT); }
-      case 'zoom': { const p = draw(), z = parseFloat(arg); return z ? zoomTo(p.x, p.y, Math.max(FIT, Math.min(MAX, z)), 600) : print('zoom(1) to zoom(3.2)'); }
+      case 'zoom': { const p = draw(), z = parseFloat(arg); return z ? zoomTo(p.x, p.y, clamp(z), 600) : print('zoom(1) to zoom(3.2)'); }
       case 'ride': {
         const l = arg ? LINE_WORDS[arg.toLowerCase()] : line;
         if (!l) return print(`LineNotFound: "${arg}". Try plum, lilac or pink`);
@@ -411,21 +425,22 @@
   }
 
   // Zoom: buttons, ctrl or pinch on a trackpad, two fingers, and drag to pan.
-  const clamp = z => Math.max(FIT, Math.min(MAX, z));
+  const clamp = z => Math.max(floor(), Math.min(MAX, z));
   all('[data-zoom]').forEach(b => b.addEventListener('click', () => {
     if (dragged) return;                       // a hold already did the zooming
     stopRide();
-    const v = view(), z = {in:clamp(zoom * 1.5), out:clamp(zoom / 1.5), all:FIT}[b.dataset.zoom];
-    const p = b.dataset.zoom === 'in' && zoom === 1 ? draw() : v;
+    const v = view(), z = {in:clamp(zoom * 1.5), out:clamp(zoom / 1.5), all:floor()}[b.dataset.zoom];
+    const p = b.dataset.zoom === 'in' && zoom <= 1 ? draw() : v;
     follow = true;
     zoomTo(p.x, p.y, z, 350);
   }));
   function zoomAt(clientX, clientY, z) {
     glide(false); cancelAnimationFrame(camFrame); cancelAnimationFrame(frame); at = lines[line].stops[index].at; draw();
     const box = scroller.getBoundingClientRect(), px = clientX - box.left, py = clientY - box.top;
-    const mx = (scroller.scrollLeft + px) / zoom, my = (scroller.scrollTop + py) / zoom;
+    const mx = (scroller.scrollLeft + px) / zoom, my = (scroller.scrollTop + py - drop(zoom)) / zoom;
     zoom = clamp(z);
-    map.style.transform = zoom === 1 ? '' : `scale(${zoom})`;
+    map.style.transform = zoom === 1 ? '' : `translate(0,${drop(zoom)}px) scale(${zoom})`;
+    stretch(zoom);
     zoomed(zoom > 1);
     scroller.scrollLeft = mx * zoom - px;
     scroller.scrollTop = my * zoom - py;
@@ -457,7 +472,7 @@
     draw();
     glide(true);
     const top = 14, from = map.offsetWidth / viewWidth * zoom;
-    const ax = (scroller.scrollLeft + px) / from, ay = (scroller.scrollTop + py - top) / from;
+    const ax = (scroller.scrollLeft + px) / from, ay = (scroller.scrollTop + py - top - drop(zoom)) / from;
     let last = 0, speed = 0;
     const step = now => {
       const dt = last ? Math.min(40, now - last) : 0;
@@ -568,9 +583,10 @@
   addEventListener('keydown', () => document.documentElement.classList.add('uses-keys'), true);
   addEventListener('pointerdown', () => document.documentElement.classList.remove('uses-keys'), true);
 
-  // On a phone the section title fills the screen, so map links go to the map itself.
+  // On a phone or a short screen the section title pushes the map out of view, so map links go to the map itself.
+  const cramped = () => phone() || $('.metro-frame').getBoundingClientRect().bottom - root.getBoundingClientRect().top > innerHeight - 50;
   function toMap(smooth) {
-    const place = $('.strip');
+    const place = phone() ? $('.strip') : $('.metro-frame');
     place.scrollIntoView({block:'start', behavior:smooth && !still() ? 'smooth' : 'instant'});
     let touched = false;
     addEventListener('touchstart', () => { touched = true; }, {once:true, passive:true});
@@ -578,12 +594,12 @@
   }
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href="#metro"]');
-    if (!a || !phone()) return;
+    if (!a || !cramped()) return;
     e.preventDefault();
     history.pushState(null, '', '#metro');
     setTimeout(() => toMap(true));                     // after the menu has closed
   });
-  if (location.hash === '#metro' && phone()) addEventListener('load', () => toMap(false));
+  if (location.hash === '#metro' && cramped()) addEventListener('load', () => toMap(false));
 
   // Web and design: paint the train.
   all('[data-paint]').forEach(b => b.addEventListener('click', () => {
@@ -608,7 +624,7 @@
     if (scroller.clientWidth === frameWidth) return;
     frameWidth = scroller.clientWidth;
     measure();
-    if (!moving) { const p = draw(); look(p.x, zoom === 1 ? 0 : p.y, zoom); }
+    if (!moving) { const p = draw(); look(p.x, zoom === 1 ? 0 : p.y, clamp(zoom)); }
   }).observe(scroller);
   // An accessibility setting can resize the map or turn motion off.
   new MutationObserver(() => {
@@ -616,6 +632,7 @@
     if (moving) return;
     zoomed(false);
     zoom = 1;
+    stretch(1);
     fitFrame();
     measure();
     look(draw().x, 0, 1);

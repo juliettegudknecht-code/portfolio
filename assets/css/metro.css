@@ -492,3 +492,13 @@ html[data-a11y~="motion"] .doors { visibility:hidden !important; }
 }
 @media screen { html body main .hero { --band:314px; } html[data-a11y~="large"] body main .hero { --band:350px; } }
 @media screen and (max-width:900px) { html body main .hero { --band:224px; } html[data-a11y~="large"] body main .hero { --band:256px; } }
+@media screen {
+  .metro-room { position:absolute; left:0; top:0; visibility:hidden; pointer-events:none; }
+  html body .station-body :is(.pw-open,.case-link) { display:inline-flex; align-items:center; min-height:44px; } html body .station-body .plink a { padding-block:.3em; }
+  html[data-a11y~="font"] body :is(.station-sign h2,.hero h1,.pylon h2,.map-go) { font-weight:700; }
+}
+@media screen and (max-width:760px) {
+  /* Zoomed right out there is no room for every name, so only the current stop keeps its label. */
+  .is-far .metro-station small { display:none; } .is-far .metro-station b { visibility:hidden; }
+  .is-far .metro-station[aria-current] { z-index:2; } .is-far .metro-station[aria-current] b { visibility:visible; position:relative; left:50%; width:19rem; width:fit-content; max-width:19rem; min-width:max-content; padding:.3rem .8rem; transform:translateX(-50%); font-size:2.9rem; line-height:1.05; }
+}
