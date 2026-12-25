@@ -339,8 +339,41 @@
     travel(lines[line].stops[index].at, options);
   }
 
+  // Stops a visitor has opened are punched on the map, like the ticket.
+  const visited = new Set(), count = document.createElement('p'), total = buttons.filter(b => b.dataset.station !== 'next').length;
+  count.className = 'metro-count';
+  $('.metro-hint').after(count);
+  function punch() {
+    const button = lines[line].stops[index].button, [x, y] = ['--x', '--y'].map(v => parseFloat(button.style.getPropertyValue(v)) / 100);
+    if (button.dataset.station === 'next' || visited.has(button)) return;
+    visited.add(button);
+    button.setAttribute('aria-description', 'Visited');
+    const box = svg.viewBox.baseVal;
+    const near = all('.metro-dot').filter(d => Math.abs(d.cx.baseVal.value - x * box.width) < 6 && Math.abs(d.cy.baseVal.value - y * box.height) < 24);
+    if (near.length) near.sort((a, b) => a.r.baseVal.value - b.r.baseVal.value)[0].classList.add('is-punched');
+    count.textContent = visited.size === total ? `All ${total} stops visited` : `${visited.size} of ${total} stops visited`;
+  }
+
+  // The phone's Back button closes an open stop instead of leaving the site.
+  let openedAt = 0;
+  function holdBack() {
+    openedAt = scrollY;
+    if (location.hash.startsWith('#stop-') || (history.state && history.state.doors)) return;
+    if (history.state && history.state.used) history.replaceState({doors:1}, ''); else history.pushState({doors:1}, '');
+  }
+  addEventListener('popstate', () => {
+    if (!dialog.open || /^#(stop|cite)-/.test(location.hash) || (history.state && history.state.doors)) return;
+    const top = document.querySelector('#shotDialog[open], #vidDialog[open]');
+    if (top) { top.close(); history.pushState({doors:1}, ''); } else dialog.close();
+    // Going back can move the page to an earlier link, so put it where it was.
+    const stay = () => scrollTo({top:openedAt, behavior:'instant'});
+    stay(); requestAnimationFrame(stay); setTimeout(stay, 60);
+  });
+
   function openDoors() {
     if (dialog.open) return;
+    punch();
+    holdBack();
     dialog.classList.remove('is-opening');
     stage.scrollTop = 0;
     dialog.showModal();
@@ -357,10 +390,11 @@
     if (by < 0) { if (index > 0) go(line, index - 1, options); }
     else if (index < lines[line].stops.length - 1) go(line, index + 1, options);
     else go(following(), 0, options);
-    if (inside) { stage.scrollTop = 0; stage.focus({preventScroll:true}); }
+    if (inside) { punch(); stage.scrollTop = 0; stage.focus({preventScroll:true}); }
   }
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => {
+    if (history.state && history.state.doors) history.replaceState({used:1}, '');
     lines[line].stops[index].button.focus({preventScroll:true});
     const p = draw();
     zoomTo(p.x, middle(), FIT, 700);
@@ -564,7 +598,7 @@
     stopRide();
     const to = button.dataset.lines[0], i = lines[to].stops.findIndex(s => s.button === button);
     if (dialog.open || hash.startsWith('cite-')) {
-      line = to; index = i; at = lines[to].stops[i].at; show(); draw(); openDoors();
+      line = to; index = i; at = lines[to].stops[i].at; show(); draw(); if (dialog.open) punch(); else openDoors();
       return;
     }
     root.querySelector('.metro-frame').scrollIntoView({block:'center', behavior:'instant'});
