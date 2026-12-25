@@ -283,8 +283,7 @@ html body .to-top svg { width:26px; height:31px; }
   .metro-frame::before, .metro-frame::after { content:""; position:absolute; z-index:1; top:0; bottom:44px; left:0; width:22px; background:linear-gradient(90deg,#1c0d1b,#1c0d1b00); pointer-events:none; }
   .metro-frame::after { left:auto; right:0; transform:scaleX(-1); }
   .metro-hint { position:static; padding:4px 20px 6px; font-size:1rem; text-align:center; }
-  .metro-zoom { display:none; } .is-zoomed .metro-zoom { position:absolute; z-index:2; display:flex; right:12px; top:12px; } .metro-zoom button:not(:last-child) { display:none; }
-  .metro-zoom button:last-child { border:0; }
+  .metro-zoom { position:static; width:fit-content; margin:6px auto 4px; } .metro-zoom button { min-width:52px; height:48px; } .metro-station { user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
   .is-zoomed .metro-frame { padding-bottom:43px; }
   .platform { padding-block:1.2rem; } .platform .wrap { margin-top:0; }
   .console-picks { display:grid; margin-bottom:.6rem; } .console-picks button { min-height:50px; text-align:left; }

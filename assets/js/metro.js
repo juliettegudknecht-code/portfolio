@@ -438,6 +438,8 @@
     zoomAt(e.clientX, e.clientY, zoom * Math.exp(-e.deltaY * .01));
   }, {passive:false});
   let pinch = null;
+  // Once a finger has been held down it drags the map, like the mouse does.
+  scroller.addEventListener('touchmove', e => { if (drag && drag.held && e.touches.length === 1 && e.cancelable) e.preventDefault(); }, {passive:false});
   const spread = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
   scroller.addEventListener('touchstart', e => { if (e.touches.length === 2) { stopRide(); pinch = {d:spread(e.touches), z:zoom}; } }, {passive:true});
   scroller.addEventListener('touchmove', e => {
@@ -477,7 +479,7 @@
     if (e.button !== 0 || !e.isPrimary) return;
     const mouse = e.pointerType === 'mouse', box = scroller.getBoundingClientRect();
     drag = {x:e.clientX, y:e.clientY, l:scroller.scrollLeft, t:scroller.scrollTop, mouse, vx:0, vy:0, px:e.clientX, py:e.clientY, time:e.timeStamp};
-    holdTimer = setTimeout(() => { dragged = true; holdZoom(e.clientX - box.left, e.clientY - box.top, 1); }, mouse ? 260 : 480);   // a slow tap still opens the stop
+    holdTimer = setTimeout(() => { dragged = true; drag.held = true; holdZoom(e.clientX - box.left, e.clientY - box.top, 1); }, mouse ? 260 : 380);   // a slow tap still opens the stop
   });
   scroller.addEventListener('dragstart', e => e.preventDefault());
   scroller.addEventListener('contextmenu', e => { if (drag && !drag.mouse) e.preventDefault(); });
@@ -486,7 +488,7 @@
     if (!drag.moving) {
       if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
       halt();
-      if (!drag.mouse) {                               // touch already scrolls the map
+      if (!drag.mouse && !drag.held) {                               // touch already scrolls the map
         if (Math.abs(e.clientX - drag.x) > Math.abs(e.clientY - drag.y)) follow = false;
         return;
       }
@@ -566,8 +568,8 @@
 
   const mapHint = hint.textContent;
   function wording() {
-    hint.textContent = phone() ? 'Swipe the map. Tap a stop to open it.' : mapHint;
-    $('[data-zoom=all]').textContent = phone() ? 'Zoom out' : 'Whole map';
+    hint.textContent = phone() ? 'Hold to zoom, drag to move. Tap a stop to open it.' : mapHint;
+    $('[data-zoom=all]').textContent = 'Whole map';
   }
   wording();
   phoneQuery.addEventListener('change', wording);
