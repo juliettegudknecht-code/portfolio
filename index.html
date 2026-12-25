@@ -21,10 +21,10 @@
 
 
 
-<link rel="stylesheet" href="assets/css/base.css?v=20261230b">
-<link rel="stylesheet" href="assets/css/components.css?v=20261230b">
-<link rel="stylesheet" href="assets/css/responsive.css?v=20261230b">
-<link rel="stylesheet" href="assets/css/fonts.css?v=20261230b">
+<link rel="stylesheet" href="assets/css/base.css?v=20261230e">
+<link rel="stylesheet" href="assets/css/components.css?v=20261230e">
+<link rel="stylesheet" href="assets/css/responsive.css?v=20261230e">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261230e">
 <style media="screen">
   #hf-atmos { display: none; }
   #stars { opacity: .55; }
@@ -158,9 +158,9 @@
   @media (max-width:720px) {.stop-lead {transform:none}}
 </style>
 <style media="print">.launchpad,.sky-map,.neighborhood,.cassiopeia {display:none}</style>
-<link rel="stylesheet" href="assets/css/sky.css?v=20261230b">
-<script defer src="assets/js/sky.js?v=20261230b"></script>
-<script defer src="assets/js/metro.js?v=20261230b"></script>
+<link rel="stylesheet" href="assets/css/sky.css?v=20261230e">
+<script defer src="assets/js/sky.js?v=20261230e"></script>
+<script defer src="assets/js/metro.js?v=20261230e"></script>
 <style media="screen">
   .hero h1 {font-weight:490;letter-spacing:-.043em;line-height:1.01}
   .hero .lede {font-size:clamp(1.03rem,1.4vw,1.16rem);line-height:1.57;max-width:50ch;text-wrap:pretty}
@@ -285,7 +285,7 @@
     #intro .intro-skip { bottom: 6px; }
   }
 </style>
-<link rel="stylesheet" href="assets/css/metro.css?v=20261230b">
+<link rel="stylesheet" href="assets/css/metro.css?v=20261230e">
 <script>
 /* Opening reel: every load and refresh, but not with reduced motion or a direct link to a stop or citation. CSS ends it; this skips it early. */
 (function (d) {
@@ -547,7 +547,8 @@
           <p class="role-line">Your conductor</p>
           <div class="name-plate"><h1>Juliette <br>Gudknecht</h1>
           <p class="job-line">Federal Data Scientist</p></div>
-          <a class="map-go" href="#metro"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M7 3h16a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z" fill="#1c0d1b"/><path d="M7 7h16v8H7Z" fill="#fff"/><path d="M6.500 19.500h4M19.500 19.500h4" stroke="#fff" stroke-width="2.600"/><path d="M8 25l-3 4M22 25l3 4" stroke="#1c0d1b" stroke-width="2.600"/></svg><span>See the transit map</span><i aria-hidden="true">&darr;</i></a>
+          <div class="hero-go"><a class="map-go" href="#metro"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M7 3h16a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z" fill="#1c0d1b"/><path d="M7 7h16v8H7Z" fill="#fff"/><path d="M6.500 19.500h4M19.500 19.500h4" stroke="#fff" stroke-width="2.600"/><path d="M8 25l-3 4M22 25l3 4" stroke="#1c0d1b" stroke-width="2.600"/></svg><span>See the transit map</span><i aria-hidden="true">&darr;</i></a>
+          <a class="work-go" href="#featured"><span>Three featured projects</span></a></div>
       <p class="lede complex-text">I am a data scientist who works with large public datasets. I write Python code, check that the numbers hold up, and build dashboards that make them easier to use. I work at the U.S. Department of Housing and Urban Development and previously worked at the U.S. Department of Education.</p>
           <p class="lede plain-text">I am a data scientist. I write code, check numbers, and make charts and dashboards that are easy to use. I work at HUD, the U.S. housing department. Before that, I worked at the U.S. Department of Education.</p>
       <p class="byline">MS in Applied Statistics, Columbia University · 12 academic publications</p>
@@ -580,6 +581,35 @@
       </div>
     </div>
   </div>
+
+  <section id="featured" class="featured" aria-labelledby="featuredTitle">
+    <div class="wrap">
+      <h2 id="featuredTitle">Three featured projects</h2>
+      <div class="feature-row">
+        <article class="feature">
+          <p class="feature-kind">Machine learning</p>
+          <h3>Can you spot a Legendary Pokémon by its stats?</h3>
+          <p>Compared seven models on 800 Pokédex entries, testing each generation on models that had not seen it. Logistic regression got 19 of its 21 picks right.</p>
+          <p class="feature-tools">Python · Personal project, open code</p>
+          <div class="feature-links"><a href="https://juliettegudknecht-code.github.io/PokemonProject/" target="_blank" rel="noopener">Try the live site</a><a href="https://github.com/juliettegudknecht-code/PokemonProject" target="_blank" rel="noopener">View the code</a></div>
+        </article>
+        <article class="feature">
+          <p class="feature-kind">Data integration</p>
+          <h3>One dashboard for national special education data</h3>
+          <p>Brought more than 700 source files and 12 federal data collections into one dashboard covering 16,742 school districts.</p>
+          <p class="feature-tools">U.S. Department of Education</p>
+          <div class="feature-links"><a href="#stop-dashboard">See the project</a></div>
+        </article>
+        <article class="feature">
+          <p class="feature-kind">Automation</p>
+          <h3>Automated reporting for 77 national data products</h3>
+          <p>Wrote Python that builds the Excel output and checks the data across about 400 tabs. Colleagues across OSEP adopted the accessible reporting templates.</p>
+          <p class="feature-tools">Python, Excel · U.S. Department of Education</p>
+          <div class="feature-links"><a href="#stop-osep" data-part="Python, automation and dashboards">See the project</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <section id="metro" class="metro" aria-labelledby="metroTitle">
     <div class="vault">
@@ -1580,9 +1610,9 @@
 
 
 
-<script src="assets/js/main.js?v=20261230b" defer></script>
-<script src="assets/js/accessibility.js?v=20261230b" defer></script>
-<script src="assets/js/animations.js?v=20261230b" defer></script>
+<script src="assets/js/main.js?v=20261230e" defer></script>
+<script src="assets/js/accessibility.js?v=20261230e" defer></script>
+<script src="assets/js/animations.js?v=20261230e" defer></script>
 <dialog id="citationView" aria-labelledby="citeTitle">
   <form method="dialog"><strong>Citation</strong><button autofocus>Close</button></form>
   <h2 id="citeTitle"></h2><p id="citeAuthors"></p>

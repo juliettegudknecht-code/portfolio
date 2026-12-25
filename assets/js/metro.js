@@ -426,13 +426,21 @@
     stay(); requestAnimationFrame(stay); setTimeout(stay, 60);
   });
 
+  // Every stop starts at its sign. Turning scrolling off for a moment stops a flick that is still gliding on a phone.
+  function toTop() {
+    stage.style.overflow = 'hidden';
+    stage.scrollTop = 0;
+    void stage.offsetHeight;
+    stage.style.overflow = '';
+  }
+
   function openDoors() {
     if (dialog.open) return;
     punch();
     holdBack();
     dialog.classList.remove('is-opening');
-    stage.scrollTop = 0;
     dialog.showModal();
+    toTop();                                           // only works once the stop is showing
     stage.focus({preventScroll:true});
     if (still()) return;
     dialog.classList.add('is-opening');
@@ -446,7 +454,7 @@
     if (by < 0) { if (index > 0) go(line, index - 1, options); }
     else if (index < lines[line].stops.length - 1) go(line, index + 1, options);
     else go(following(), 0, options);
-    if (inside) { punch(); stage.scrollTop = 0; stage.focus({preventScroll:true}); }
+    if (inside) { punch(); toTop(); stage.focus({preventScroll:true}); }
   }
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => {
@@ -656,13 +664,24 @@
     stopRide();
     const to = button.dataset.lines[0], i = lines[to].stops.findIndex(s => s.button === button);
     if (dialog.open || hash.startsWith('cite-')) {
-      line = to; index = i; at = lines[to].stops[i].at; show(); draw(); if (dialog.open) punch(); else openDoors();
+      line = to; index = i; at = lines[to].stops[i].at; show(); draw(); if (dialog.open) { punch(); toTop(); } else openDoors();
       return;
     }
     root.querySelector('.metro-frame').scrollIntoView({block:'center', behavior:'instant'});
     visit(to, i);
   }
   addEventListener('hashchange', route);
+  // Featured projects open where they are, without the ride, at the part they name.
+  document.querySelectorAll('.feature a[href^="#stop-"]').forEach(a => a.addEventListener('click', e => {
+    const button = buttons.find(b => '#stop-' + b.dataset.station === a.hash);
+    if (!button || e.metaKey || e.ctrlKey) return;
+    e.preventDefault(); e.stopPropagation();
+    stopRide();
+    line = button.dataset.lines[0]; index = lines[line].stops.findIndex(s => s.button === button); at = lines[line].stops[index].at;
+    show(); draw(); openDoors();
+    const part = a.dataset.part && [...stage.querySelectorAll('.stop-group')].find(g => g.querySelector('h3').textContent === a.dataset.part && g.getClientRects().length);
+    if (part) { part.open = true; stage.scrollTop += part.getBoundingClientRect().top - stage.getBoundingClientRect().top - 12; }
+  }));
   // Choosing the same link twice still opens the station.
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
