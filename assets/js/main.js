@@ -324,7 +324,7 @@ var ddDialog = document.getElementById('ddDialog');
   }
 })();
 
-/* Never Say Never. Playback starts only after a visitor clicks. */
+/* Boston by Stella Lefty. Playback starts only after a visitor clicks. */
 (function () {
   var btn = document.getElementById('musicBtn');
   if (!btn) return;
@@ -334,7 +334,7 @@ var ddDialog = document.getElementById('ddDialog');
     on = playing;
     btn.classList.toggle('playing', on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.setAttribute('aria-label', on ? 'Pause Never Say Never' : 'Play Never Say Never');
+    btn.setAttribute('aria-label', on ? 'Pause Boston by Stella Lefty' : 'Play Boston by Stella Lefty');
   }
 
   // The card stays invisible unless the browser refuses to start the song.
@@ -368,8 +368,8 @@ var ddDialog = document.getElementById('ddDialog');
     player = new YT.Player('ytm', {
       height: '200',
       width: '240',
-      videoId: '_Z5-P9v3F8w',
-      playerVars: { autoplay: want ? 1 : 0, controls: 1, playsinline: 1, rel: 0, loop: 1, playlist: '_Z5-P9v3F8w' },
+      videoId: 'v2ttAph6PhM',
+      playerVars: { autoplay: want ? 1 : 0, controls: 1, playsinline: 1, rel: 0, loop: 1, playlist: 'v2ttAph6PhM' },
       events: {
         onReady: function () { ready = true; if (want) { play(); watch(); } },
         onStateChange: function (e) {
@@ -405,15 +405,16 @@ var ddDialog = document.getElementById('ddDialog');
   }
 
   // Did it start? If not, turn the button off and offer the player.
-  function watch() {
+  function watch(again) {
     clearTimeout(check);
     check = setTimeout(function () {
       var state = -1;
       try { state = player.getPlayerState(); } catch (e) {}
       if (!want || state === 1) return;
+      if (state === 3 && !again) { watch(true); return; } // still loading on a slow connection
       show(false);
       if (ready) ask(true); else want = false;
-    }, ready ? 3500 : 9000);
+    }, again ? 8000 : ready ? 3500 : 9000);
   }
 
   // Phones only allow sound in the instant of a tap, so have the player ready before the ticket is punched.

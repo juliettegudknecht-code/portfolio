@@ -878,7 +878,7 @@ dialog.collection-dialog { max-width: 600px; padding: 34px; border-color: #44517
 .stat::after { content: ''; position: absolute; inset: auto 18px 0; height: 2px; border-radius: 2px 2px 0 0; background: linear-gradient(90deg, var(--pink-deep), #7f9fc6); opacity: 0.62; }
 
 
-/* Never Say Never, played only after a visitor clicks */
+/* Music, played only after a visitor clicks */
 .music-btn { position: fixed; left: 18px; bottom: 74px; z-index: 90; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--border); background: var(--card); color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55); touch-action: manipulation; }
 .music-btn:hover { border-color: var(--pink); }
 .music-btn svg { width: 20px; height: 20px; }
