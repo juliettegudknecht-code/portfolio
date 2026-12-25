@@ -21,10 +21,10 @@
 
 
 
-<link rel="stylesheet" href="assets/css/base.css?v=20261229b">
-<link rel="stylesheet" href="assets/css/components.css?v=20261229b">
-<link rel="stylesheet" href="assets/css/responsive.css?v=20261229b">
-<link rel="stylesheet" href="assets/css/fonts.css?v=20261229b">
+<link rel="stylesheet" href="assets/css/base.css?v=20261230b">
+<link rel="stylesheet" href="assets/css/components.css?v=20261230b">
+<link rel="stylesheet" href="assets/css/responsive.css?v=20261230b">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261230b">
 <style media="screen">
   #hf-atmos { display: none; }
   #stars { opacity: .55; }
@@ -158,9 +158,9 @@
   @media (max-width:720px) {.stop-lead {transform:none}}
 </style>
 <style media="print">.launchpad,.sky-map,.neighborhood,.cassiopeia {display:none}</style>
-<link rel="stylesheet" href="assets/css/sky.css?v=20261229b">
-<script defer src="assets/js/sky.js?v=20261229b"></script>
-<script defer src="assets/js/metro.js?v=20261229b"></script>
+<link rel="stylesheet" href="assets/css/sky.css?v=20261230b">
+<script defer src="assets/js/sky.js?v=20261230b"></script>
+<script defer src="assets/js/metro.js?v=20261230b"></script>
 <style media="screen">
   .hero h1 {font-weight:490;letter-spacing:-.043em;line-height:1.01}
   .hero .lede {font-size:clamp(1.03rem,1.4vw,1.16rem);line-height:1.57;max-width:50ch;text-wrap:pretty}
@@ -285,7 +285,7 @@
     #intro .intro-skip { bottom: 6px; }
   }
 </style>
-<link rel="stylesheet" href="assets/css/metro.css?v=20261229b">
+<link rel="stylesheet" href="assets/css/metro.css?v=20261230b">
 <script>
 /* Opening reel: every load and refresh, but not with reduced motion or a direct link to a stop or citation. CSS ends it; this skips it early. */
 (function (d) {
@@ -311,7 +311,6 @@
     if (!d.classList.contains('reel-wait')) return;
     clearTimeout(timer);
     d.classList.replace('reel-wait', 'reel-punch');
-    if (document.activeElement && document.activeElement.id === 'ticketName') document.activeElement.blur();
     timer = setTimeout(end, 7500);
   }
   function end() {
@@ -323,23 +322,11 @@
   }
   function skip(e) {
     if (!e.isTrusted) return; // the ticket pressing the music button
-    var at = e.target.closest ? e.target : document.body, box = document.getElementById('ticketName');
+    var at = e.target.closest ? e.target : document.body;
     if (at.closest('.ticket-simple')) return; // a link to the simple page
     if (d.classList.contains('reel-wait')) {
-      if (at.closest('.ticket-name')) {
-        clearTimeout(timer);
-        if (e.type !== 'keydown' || !/^(Enter|Escape)$/.test(e.key)) return;
-        if (e.key === 'Enter') {
-          e.preventDefault(); e.stopPropagation(); box.blur();
-          if (phone) dispatchEvent(new Event('jg:music'));
-          return board();
-        }
-      }
-      if (/^(wheel|touchmove)$/.test(e.type) && box && (box.value || document.activeElement === box)) return;
-      // A tap beside the ticket does nothing, so putting the keyboard away does not skip the intro.
+      // A tap beside the ticket does nothing, so a stray touch does not skip the intro.
       if (e.type === 'click' && !at.closest('[data-board], .reel-skip')) return;
-      // Typing a letter anywhere starts filling in the ticket.
-      if (e.type === 'keydown' && box && e.key.length === 1 && /\S/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) { clearTimeout(timer); box.focus(); return; }
     }
     var pick = e.type === 'click' && e.target.closest && e.target.closest('[data-board]');
     if (pick) {
@@ -366,14 +353,13 @@
     <p class="reel-call">All aboard!</p>
   </div>
   <div class="reel-board">
-    <div class="ticket-name"><label for="ticketName">Your initials?</label><input id="ticketName" type="text" maxlength="3" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go"></div>
     <button type="button" class="ticket" data-board="ticket" aria-label="Welcome aboard. Punch your ticket to enter Juliette Gudknecht’s site."><svg viewBox="0 0 824 440" aria-hidden="true"><defs><filter id="ink" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
 <g filter="url(#ink)"><path class="c-paper" d="M34 47Q180 36 330 42T636 38Q641 58 654 57Q667 56 670 37Q736 41 792 36Q797 120 791 214T795 398Q732 402 671 398Q666 381 653 382Q640 383 637 402Q420 396 300 402T31 398Q37 300 32 220T34 47Z"/><path class="c-lilac" d="M654 57Q667 56 670 37Q736 41 792 36Q797 120 791 214T795 398Q732 402 671 398Q666 381 653 382Q657 220 654 57Z"/>
 <g transform="translate(-6 5)"><path class="c-lilac" d="M74 274Q86 272 99 275L98 337H75Z"/><path class="c-pink" d="M108 258Q120 256 133 259L132 337H109Z"/><path class="c-lilac" d="M142 242Q154 240 167 243L166 337H143Z"/><path class="c-pink" d="M176 226Q188 224 201 227L200 337H177Z"/><path class="c-lilac" d="M210 210Q222 208 235 211L234 337H211Z"/><g transform="translate(152 212) rotate(-24)"><path class="c-white" d="M-78 -8Q-80 -36 -77 -57Q-40 -61 -5 -58Q-3 -34 -5 -8Q-40 -5 -78 -8ZM5 -8Q3 -36 5 -58Q34 -61 56 -58Q76 -54 82 -28Q86 -12 80 -8Q40 -5 5 -8Z"/><path class="c-pink" d="M-79 -29Q-40 -26 -4 -29L-4 -18Q-40 -15 -79 -18ZM4 -29Q44 -26 82 -29L84 -18Q44 -15 4 -18Z"/></g><path class="c-pink" d="M284 318Q450 312 622 317L618 364Q450 370 287 365Z"/><text class="tk-l c-pink" transform="translate(301 176) rotate(-2.8)" font-size="113" text-anchor="middle">W</text><text class="tk-l c-pink" transform="translate(359 174) rotate(0.3)" font-size="110" text-anchor="middle">e</text><text class="tk-l c-pink" transform="translate(397 174) rotate(0.1)" font-size="107" text-anchor="middle">l</text><text class="tk-l c-pink" transform="translate(434 177) rotate(-3.4)" font-size="107" text-anchor="middle">c</text><text class="tk-l c-pink" transform="translate(482 177) rotate(2.6)" font-size="108" text-anchor="middle">o</text><text class="tk-l c-pink" transform="translate(546 175) rotate(1.0)" font-size="116" text-anchor="middle">m</text><text class="tk-l c-pink" transform="translate(608 179) rotate(-0.8)" font-size="116" text-anchor="middle">e</text><text class="tk-l c-pink" transform="translate(301 285) rotate(2.9)" font-size="126" text-anchor="middle">a</text><text class="tk-l c-pink" transform="translate(361 286) rotate(-3.1)" font-size="126" text-anchor="middle">b</text><text class="tk-l c-pink" transform="translate(420 293) rotate(-2.6)" font-size="130" text-anchor="middle">o</text><text class="tk-l c-pink" transform="translate(479 291) rotate(-1.0)" font-size="129" text-anchor="middle">a</text><text class="tk-l c-pink" transform="translate(532 286) rotate(-3.5)" font-size="125" text-anchor="middle">r</text><text class="tk-l c-pink" transform="translate(585 292) rotate(-0.6)" font-size="126" text-anchor="middle">d</text><text class="tk-l c-pink" transform="translate(632 291) rotate(-0.4)" font-size="126" text-anchor="middle">!</text></g>
 <g class="tk-ink"><path d="M34 47Q180 36 330 42T636 38Q641 58 654 57Q667 56 670 37Q736 41 792 36Q797 120 791 214T795 398Q732 402 671 398Q666 381 653 382Q640 383 637 402Q420 396 300 402T31 398Q37 300 32 220T34 47Z"/><path class="perf" d="M654 66Q658 220 654 374"/><path d="M56 104Q59 220 57 340Q150 343 256 339M47 116L57 101L67 115M245 330L259 339L246 349"/><path d="M74 274Q86 272 99 275L98 337H75Z"/><path d="M108 258Q120 256 133 259L132 337H109Z"/><path d="M142 242Q154 240 167 243L166 337H143Z"/><path d="M176 226Q188 224 201 227L200 337H177Z"/><path d="M210 210Q222 208 235 211L234 337H211Z"/><path d="M62 253Q150 215 250 168"/><g transform="translate(152 212) rotate(-24)"><path d="M-78 -8Q-80 -36 -77 -57Q-40 -61 -5 -58Q-3 -34 -5 -8Q-40 -5 -78 -8ZM5 -8Q3 -36 5 -58Q34 -61 56 -58Q76 -54 82 -28Q86 -12 80 -8Q40 -5 5 -8Z"/><path d="M-79 -29Q-40 -26 -4 -29L-4 -18Q-40 -15 -79 -18ZM4 -29Q44 -26 82 -29L84 -18Q44 -15 4 -18Z"/><path class="fill" d="M-71 -50L-54 -51L-54 -36L-71 -35Z"/><path class="fill" d="M-48 -50L-31 -51L-31 -36L-48 -35Z"/><path class="fill" d="M-25 -50L-8 -51L-8 -36L-25 -35Z"/><path class="fill" d="M12 -50L29 -51L29 -36L12 -35Z"/><path class="fill" d="M35 -50L52 -51L52 -36L35 -35Z"/><path class="fill" d="M59 -50Q68 -47 73 -35L59 -35Z"/><circle class="wheel" cx="-60" cy="-3" r="6.500"/><circle class="wheel" cx="-22" cy="-3" r="6.500"/><circle class="wheel" cx="22" cy="-3" r="6.500"/><circle class="wheel" cx="62" cy="-3" r="6.500"/></g><circle class="wheel" cx="64" cy="252" r="7"/><circle class="wheel" cx="250" cy="168" r="7"/><path d="M284 318Q450 312 622 317L618 364Q450 370 287 365Z"/></g>
 <text class="tk-l" transform="translate(301 176) rotate(-2.8)" font-size="113" text-anchor="middle">W</text><text class="tk-l" transform="translate(359 174) rotate(0.3)" font-size="110" text-anchor="middle">e</text><text class="tk-l" transform="translate(397 174) rotate(0.1)" font-size="107" text-anchor="middle">l</text><text class="tk-l" transform="translate(434 177) rotate(-3.4)" font-size="107" text-anchor="middle">c</text><text class="tk-l" transform="translate(482 177) rotate(2.6)" font-size="108" text-anchor="middle">o</text><text class="tk-l" transform="translate(546 175) rotate(1.0)" font-size="116" text-anchor="middle">m</text><text class="tk-l" transform="translate(608 179) rotate(-0.8)" font-size="116" text-anchor="middle">e</text><text class="tk-l" transform="translate(301 285) rotate(2.9)" font-size="126" text-anchor="middle">a</text><text class="tk-l" transform="translate(361 286) rotate(-3.1)" font-size="126" text-anchor="middle">b</text><text class="tk-l" transform="translate(420 293) rotate(-2.6)" font-size="130" text-anchor="middle">o</text><text class="tk-l" transform="translate(479 291) rotate(-1.0)" font-size="129" text-anchor="middle">a</text><text class="tk-l" transform="translate(532 286) rotate(-3.5)" font-size="125" text-anchor="middle">r</text><text class="tk-l" transform="translate(585 292) rotate(-0.6)" font-size="126" text-anchor="middle">d</text><text class="tk-l" transform="translate(632 291) rotate(-0.4)" font-size="126" text-anchor="middle">!</text>
 <text class="tk-h" x="453" y="352" text-anchor="middle" font-size="30">Current stop: HUD CPD</text>
-<g transform="translate(725 150) rotate(-7)"><text class="tk-l" text-anchor="middle" y="-34" font-size="44">Admit</text><text class="tk-l" text-anchor="middle" y="20" font-size="58" id="ticketWho">you</text></g>
+<g transform="translate(725 150) rotate(-7)"><text class="tk-l" text-anchor="middle" y="-34" font-size="44">Admit</text><text class="tk-l" text-anchor="middle" y="20" font-size="58">you</text></g>
 <text class="tk-h" x="725" y="242" text-anchor="middle" font-size="29">27 stops</text></g>
 <text class="tk-h" x="290" y="80" font-size="29" transform="rotate(-1 306 82)">Juliette Gudknecht</text>
 <g class="tk-punch"><circle style="--n:0" cx="699.9" cy="296.3" r="4.600"/><circle style="--n:1" cx="710.2" cy="296.1" r="4.600"/><circle style="--n:2" cx="710.6" cy="308.2" r="4.600"/><circle style="--n:3" cx="711.0" cy="318.9" r="4.600"/><circle style="--n:4" cx="677.8" cy="330.2" r="4.600"/><circle style="--n:5" cx="710.5" cy="331.2" r="4.600"/><circle style="--n:6" cx="687.6" cy="342.4" r="4.600"/><circle style="--n:7" cx="698.7" cy="342.7" r="4.600"/><circle style="--n:8" cx="744.6" cy="296.1" r="4.600"/><circle style="--n:9" cx="756.0" cy="295.7" r="4.600"/><circle style="--n:10" cx="766.9" cy="296.2" r="4.600"/><circle style="--n:11" cx="733.1" cy="307.5" r="4.600"/><circle style="--n:12" cx="733.5" cy="319.9" r="4.600"/><circle style="--n:13" cx="755.4" cy="319.5" r="4.600"/><circle style="--n:14" cx="765.9" cy="319.5" r="4.600"/><circle style="--n:15" cx="733.2" cy="331.6" r="4.600"/><circle style="--n:16" cx="767.1" cy="330.5" r="4.600"/><circle style="--n:17" cx="744.0" cy="342.7" r="4.600"/><circle style="--n:18" cx="754.6" cy="342.3" r="4.600"/><circle style="--n:19" cx="766.1" cy="341.8" r="4.600"/></g></svg></button>
@@ -382,38 +368,6 @@
   </div>
   <button type="button" class="reel-skip">Skip intro</button>
 </div>
-<script>
-/* The visitor's initials go on the ticket and are punched into it. They stay in this browser. */
-(function () {
-  var box = document.getElementById('ticketName'), who = document.getElementById('ticketWho'), holes = document.querySelector('.tk-punch');
-  var LETTERS = {"A":".XX./X..X/XXXX/X..X/X..X","B":"XXX./X..X/XXX./X..X/XXX.","C":".XXX/X.../X.../X.../.XXX","D":"XXX./X..X/X..X/X..X/XXX.","E":"XXXX/X.../XXX./X.../XXXX","F":"XXXX/X.../XXX./X.../X...","G":".XXX/X.../X.XX/X..X/.XXX","H":"X..X/X..X/XXXX/X..X/X..X","I":"XXX/.X./.X./.X./XXX","J":"..XX/...X/...X/X..X/.XX.","K":"X..X/X.X./XX../X.X./X..X","L":"X.../X.../X.../X.../XXXX","M":"X...X/XX.XX/X.X.X/X...X/X...X","N":"X...X/XX..X/X.X.X/X..XX/X...X","O":".XX./X..X/X..X/X..X/.XX.","P":"XXX./X..X/XXX./X.../X...","Q":".XX./X..X/X..X/X.XX/.XXX","R":"XXX./X..X/XXX./X.X./X..X","S":".XXX/X.../.XX./...X/XXX.","T":"XXXXX/..X../..X../..X../..X..","U":"X..X/X..X/X..X/X..X/.XX.","V":"X...X/X...X/X...X/.X.X./..X..","W":"X...X/X...X/X.X.X/XX.XX/X...X","X":"X...X/.X.X./..X../.X.X./X...X","Y":"X...X/.X.X./..X../..X../..X..","Z":"XXXX/...X/.XX./X.../XXXX"};
-  var stock = holes.innerHTML;
-  function print() {
-    var name = box.value.normalize('NFD').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3);
-    if (box.value !== name) box.value = name;
-    try { if (name) localStorage.setItem('jg_initials', name); else localStorage.removeItem('jg_initials'); } catch (e) {}
-    who.textContent = name || 'you';
-    who.setAttribute('font-size', (name.length > 2 ? 48 : 58) * (/"font"/.test(document.documentElement.dataset.a11y ? '"' + document.documentElement.dataset.a11y.split(' ').join('"') + '"' : '') ? .72 : 1));
-    if (!name) { holes.innerHTML = stock; return; }
-    var dots = [], col = 0;
-    name.split('').forEach(function (c) {
-      var rows = LETTERS[c].split('/');
-      rows.forEach(function (row, y) { row.split('').forEach(function (on, x) { if (on === 'X') dots.push([col + x, y]); }); });
-      col += rows[0].length + 1;
-    });
-    var gap = Math.min(11.4, 112 / (col - 2)), left = 722 - gap * (col - 2) / 2;
-    holes.innerHTML = dots.map(function (p, i) {
-      return '<circle style="--n:' + (i * 19 / dots.length).toFixed(1) + '" cx="' + (left + p[0] * gap).toFixed(1) + '" cy="' + (319 + (p[1] - 2) * gap).toFixed(1) + '" r="' + (gap * .41).toFixed(1) + '"/>';
-    }).join('');
-  }
-  try { box.value = localStorage.getItem('jg_initials') || ''; } catch (e) {}
-  if (box.value) print();
-  // Once the box is used it stays above the phone keyboard; moving back would make the ticket slip from under a tap.
-  box.addEventListener('focus', function () { box.closest('.reel-board').classList.add('is-naming'); });
-  box.addEventListener('input', function (e) { if (!e.isComposing) print(); });
-  box.addEventListener('compositionend', print);
-})();
-</script>
 
 <a class="skip-link" href="#top">Skip to content</a>
 
@@ -1608,7 +1562,7 @@
   <h2>Privacy policy</h2>
   <div class="updated">Last updated December 2026</div>
   <p>This is a personal portfolio site. It does <strong>not collect personal information</strong>, run analytics or advertising trackers, or set tracking cookies.</p>
-  <p><strong>On-device settings.</strong> If you change the accessibility options (reduce motion, larger text, and so on), those choices are stored only in your own browser using local storage so the site remembers them on your next visit. The initials on your ticket and the train you personalize are stored the same way. They never leave your device and are never sent anywhere. You can clear them anytime with the &ldquo;Reset&rdquo; button in the accessibility panel.</p>
+  <p><strong>On-device settings.</strong> If you change the accessibility options (reduce motion, larger text, and so on), those choices are stored only in your own browser using local storage so the site remembers them on your next visit. The train you personalize is stored the same way. They never leave your device and are never sent anywhere. You can clear them anytime with the &ldquo;Reset&rdquo; button in the accessibility panel.</p>
   <p><strong>Contact &amp; links.</strong> If you email me, I receive whatever you choose to send (your name, email address, and message) and use it only to reply. This site also links to outside services like LinkedIn, Google Scholar, and YouTube, and the talk videos and music are YouTube embeds. Videos load from YouTube only when you press play. On a computer the music does too. On phones the music player loads when the opening ticket appears, but it stays silent until you tap. Once you follow a link or one of these players loads, that service runs under its own privacy policy, not mine.</p>
   <p><strong>Third-party marks.</strong> Product names and logos are the property of their respective owners and are used here only to identify skills. Their use does not imply affiliation or endorsement.</p>
   <p><strong>Questions?</strong> Email <a href="mailto:juliettegudknecht14@gmail.com">juliettegudknecht14@gmail.com</a>. Views expressed here are my own and not those of my employer.</p>
@@ -1626,9 +1580,9 @@
 
 
 
-<script src="assets/js/main.js?v=20261229b" defer></script>
-<script src="assets/js/accessibility.js?v=20261229b" defer></script>
-<script src="assets/js/animations.js?v=20261229b" defer></script>
+<script src="assets/js/main.js?v=20261230b" defer></script>
+<script src="assets/js/accessibility.js?v=20261230b" defer></script>
+<script src="assets/js/animations.js?v=20261230b" defer></script>
 <dialog id="citationView" aria-labelledby="citeTitle">
   <form method="dialog"><strong>Citation</strong><button autofocus>Close</button></form>
   <h2 id="citeTitle"></h2><p id="citeAuthors"></p>

@@ -532,21 +532,17 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 @media screen { html[data-a11y~="contrast"] body #stop-design#stop-design .paint :is(.paint-label,.paint-note) { color:#fff !important; } }
 @media screen { html[data-a11y~="contrast"] body #stop-design#stop-design .specimens .sp-dot { color:#fff !important; } }
 @media screen {
-  /* Initials on the ticket, and the way to the simple page */
-  .ticket-name { display:flex; align-items:center; justify-content:center; gap:.9rem; margin-bottom:.4rem; } .ticket-name label { color:#fff; font:400 1.25rem/1.2 var(--wide); }
-  .ticket-name input { box-sizing:border-box; width:6.2rem; height:56px; padding:0 .3rem; border:3px solid #f06fae; border-radius:0; background:#fff6e6; color:#2b1529; font:900 1.9rem/1 "Londrina Solid",Impact,sans-serif; letter-spacing:.08em; text-align:center; text-transform:uppercase; } .ticket-name input:focus { outline:3px solid #fff; outline-offset:3px; }
+  /* The way to the simple page */
   .ticket-more { display:flex; flex-wrap:wrap; justify-content:center; gap:.7rem; }
   .ticket-simple { display:inline-flex; align-items:center; min-height:44px; padding:0 1.2rem; border:1px solid #cbb8cc; color:#fff; font:400 .95rem var(--mono); text-decoration:none; } .ticket-simple:hover { text-decoration:underline; text-underline-offset:4px; } .ticket-simple:focus-visible { outline:3px solid #fff; outline-offset:4px; }
   html body .hero .actions .btn-simple { background:#fff; color:#1c0d1b; box-shadow:inset 0 0 0 2px #1c0d1b; }
 }
-@media screen and (max-width:900px) and (pointer:coarse) { .reel-board.is-naming { align-content:start; padding-top:78px; } }
 @media screen { .reel-wait .reel-sign, .reel-punch .reel-sign { transition:opacity .4s; } .reel-wait .reel-sign { opacity:0; } }
-@media screen and (max-height:480px) { .reel-board, .reel-board.is-naming { gap:.45rem; padding-block:10px; } .ticket { width:min(400px,96vw,74vh); } .ticket-name input { height:46px; } }
+@media screen and (max-height:480px) { .reel-board { gap:.45rem; padding-block:10px; } .ticket { width:min(400px,96vw,74vh); } }
 @media screen and (max-height:480px) {
   /* Sideways phones: everything on the ticket screen stays clear of Skip intro, even with larger text. */
-  .reel-board, .reel-board.is-naming { gap:6px; padding:8px 12px; } .ticket { width:min(400px,96vw,calc((100vh - 170px)*1.87)); } .ticket-name { margin:0; } .ticket-name label { font-size:18px; } .ticket-name input { width:92px; height:44px; font-size:26px; } .ticket-ask { margin:0; font-size:17px; } .ticket-more { flex-wrap:nowrap; } .ticket-more > * { padding:0 .7rem; font-size:15px; white-space:nowrap; } .reel-skip { right:8px; top:8px; font-size:14px; }
+  .reel-board { gap:6px; padding:8px 12px; } .ticket { width:min(400px,96vw,calc((100vh - 170px)*1.87)); } .ticket-ask { margin:0; font-size:17px; } .ticket-more { flex-wrap:nowrap; } .ticket-more > * { padding:0 .7rem; font-size:15px; white-space:nowrap; } .reel-skip { right:8px; top:8px; font-size:14px; }
 }
-@media screen and (max-height:480px) and (max-width:700px) { .ticket-name { margin-right:110px; } }
 @media screen { .paint-row button[aria-pressed=true] i { box-shadow:0 0 0 1px #1c0d1b; } }
 @media screen and (max-width:760px) {
   /* The train stays in view while its colors are picked. */
@@ -584,7 +580,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   html[data-a11y~="font"] .ticket-ask { font-weight:700; }
   html[data-a11y] body #stop-projects#stop-projects .project-links a { color:#000 !important; }
 }
-@media screen and (max-height:480px) { .reel-board .ticket-ask { min-height:44px; padding:.2rem 1.1rem; } .ticket { width:min(400px,96vw,calc((100vh - 186px)*1.87)); } .ticket-more { margin:0; } .ticket-more > * { font-size:13px; padding:0 .5rem; } }
+@media screen and (max-height:480px) { .reel-board .ticket-ask { min-height:44px; padding:.2rem 1.1rem; } .ticket { width:min(400px,calc(100vw - 300px),calc((100vh - 140px)*1.87)); } .ticket-more { margin:0; } .ticket-more > * { font-size:13px; padding:0 .5rem; } }
 @media screen and (max-width:760px) { html[data-a11y~="large"] body .metro-station[data-station=design] b { font-size:.84em; } }
 @media screen { .ticket-simple { text-wrap:balance; } }
 @media screen and (max-height:480px) and (max-width:640px) { html body .ticket-more { gap:8px; } html body .ticket-more > * { font-size:12px !important; letter-spacing:-.02em; padding:0 .4rem; } }

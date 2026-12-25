@@ -392,6 +392,9 @@
     $('.stop-lines').append(column);
   }
 
+  // Initials saved by an earlier version of the ticket are no longer used.
+  try { localStorage.removeItem('jg_initials'); } catch (e) { /* storage is off */ }
+
   // Stops a visitor has opened are punched on the map, like the ticket.
   const visited = new Set(), count = document.createElement('p'), total = buttons.filter(b => b.dataset.station !== 'next').length;
   count.className = 'metro-count';
@@ -404,9 +407,7 @@
     const box = svg.viewBox.baseVal;
     const near = all('.metro-dot').filter(d => Math.abs(d.cx.baseVal.value - x * box.width) < 6 && Math.abs(d.cy.baseVal.value - y * box.height) < 24);
     if (near.length) near.sort((a, b) => a.r.baseVal.value - b.r.baseVal.value)[0].classList.add('is-punched');
-    let name = '';
-    try { name = (localStorage.getItem('jg_initials') || '').replace(/[^A-Z]/g, '').slice(0, 3); } catch (e) { /* storage is off */ }
-    count.textContent = (name && name + ': ') + (visited.size === total ? `all ${total} stops visited` : `${visited.size} of ${total} stops visited`).replace(/^a/, a => name ? a : 'A');
+    count.textContent = visited.size === total ? `All ${total} stops visited` : `${visited.size} of ${total} stops visited`;
   }
 
   // The phone's Back button closes an open stop instead of leaving the site.
