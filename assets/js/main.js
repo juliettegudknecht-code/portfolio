@@ -328,7 +328,7 @@ var ddDialog = document.getElementById('ddDialog');
 (function () {
   var btn = document.getElementById('musicBtn');
   if (!btn) return;
-  var player = null, ready = false, want = false, fade = null, on = false;
+  var player = null, ready = false, want = false, fade = null, on = false, check = 0;
 
   function makePlayer() {
     if (player) return;
@@ -342,7 +342,7 @@ var ddDialog = document.getElementById('ddDialog');
       height: '0',
       width: '0',
       videoId: '_Z5-P9v3F8w',
-      playerVars: { autoplay: 0, controls: 0, playsinline: 1, rel: 0, loop: 1, playlist: '_Z5-P9v3F8w' },
+      playerVars: { autoplay: want ? 1 : 0, controls: 0, playsinline: 1, rel: 0, loop: 1, playlist: '_Z5-P9v3F8w' },
       events: { onReady: function () { ready = true; if (want) play(); } }
     });
   }
@@ -371,6 +371,8 @@ var ddDialog = document.getElementById('ddDialog');
     } catch (e) {}
   }
 
+  addEventListener('jg:music', function () { if (!on) btn.click(); });
+
   btn.addEventListener('click', function () {
     on = !on;
     btn.classList.toggle('playing', on);
@@ -380,6 +382,13 @@ var ddDialog = document.getElementById('ddDialog');
       want = true;
       ensurePlayer();
       if (ready) play();
+      // If the browser or YouTube refuses to play, show the button as off again.
+      clearTimeout(check);
+      check = setTimeout(function () {
+        var state = -1;
+        try { state = player.getPlayerState(); } catch (e) {}
+        if (on && state !== 1 && state !== 3) btn.click();
+      }, 9000);
       return;
     }
 

@@ -47,7 +47,7 @@ The panel in the corner offers reduced motion, plain language, larger text, high
 
 - [Atkinson Hyperlegible](https://brailleinstitute.org/freefont) by the Braille Institute
 - [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) by Mathieu Triay
-- [Special Gothic](https://github.com/alistairmccready/Special-Gothic), [Martian Mono](https://github.com/evilmartians/mono) and Doto, all under the SIL Open Font License
+- [Special Gothic](https://github.com/alistairmccready/Special-Gothic), [Martian Mono](https://github.com/evilmartians/mono), Doto and Elsie Swash Caps, all under the SIL Open Font License
 - Photos are my own. The nebula background texture was generated with an AI image tool and sits behind a hand-drawn star field.
 
 (c) 2026 Juliette Gudknecht. Views my own.

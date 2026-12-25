@@ -1,3 +1,4 @@
+@font-face { font-family:"Elsie Swash Caps"; src:url("../fonts/elsie-swash-caps-latin-900-normal.woff2") format("woff2"); font-weight:900; font-display:swap; }
 @font-face { font-family:"Special Gothic"; src:url("../fonts/special-gothic-latin-wght-normal.woff2") format("woff2"); font-weight:400 700; font-display:swap; }
 @font-face { font-family:"Special Gothic Expanded"; src:url("../fonts/special-gothic-expanded-one-latin-400-normal.woff2") format("woff2"); font-display:swap; }
 @font-face { font-family:"Martian Mono"; src:url("../fonts/martian-mono-latin-wdth-normal.woff2") format("woff2"); font-weight:400; font-stretch:75% 112.5%; font-display:swap; }
@@ -96,7 +97,7 @@
   .console input::placeholder { color:#a18da3; opacity:1; }
 
   /* Station pop-up */
-  dialog.station { box-sizing:border-box; width:min(900px,100vw - 20px); max-width:none; height:min(860px,100dvh - 24px); max-height:none; padding:0; border:0; background:#fff; color:var(--ink); overflow:hidden; }
+  dialog.station { box-sizing:border-box; width:min(900px,100vw - 20px); max-width:none; height:fit-content; max-height:min(860px,100dvh - 24px); padding:0; border:0; background:#fff; color:var(--ink); overflow:hidden; }
   dialog.station[open] { display:grid; grid-template-rows:minmax(0,1fr) auto; }
   dialog.station::backdrop { background:#24102ccc; }
   .station-stage { overflow:auto; overscroll-behavior:contain; outline:0; }
@@ -123,6 +124,23 @@
   .station-body .shot.photo-link { display:block; width:100%; }
   .station-body .photo-ico { display:none; }
   .station-body .idea-constellation { border-radius:0; }
+  /* One rhythm for every pop-up: one text size, one gap, rules only between separate pieces of work. */
+  .station-body > * { max-width:none !important; min-height:0; }
+  html body .station-body > .announce { max-width:34ch !important; margin:0 0 1.3rem; }
+  html body .station-body > .announce + * { margin-top:0; padding-top:0; border-top:0; }
+  html body .station-body > * + * { margin-top:1.6rem; }
+  html body .station-body :is(.project,.tl-pane,.case-copy,.case-study,.pbody) { min-height:0; }
+  html body .station-body :is(.case-copy,.tl-pane,.pbody,.talk,.talk-note-card,.skill-stop) :is(p,li):not(.plink,.press-label), html body .station-body > p:not(.announce) { font-size:1.03rem; line-height:1.62; }
+  html body .station-body :is(ul,ol) { margin:0; padding-left:1.2rem; } html body .station-body li + li { margin-top:.6rem; }
+  html body .station-body :is(.press-list,.idea-constellation ul) { padding-left:0; }
+  html body .station-body :is(.case-copy,.pbody,.tl-pane) > * { margin-top:0; margin-bottom:0; }
+  html body .station-body :is(.case-copy,.pbody,.tl-pane) > * + * { margin-top:.85rem; }
+  html body .station-body :is(.shots,.shot) { margin-top:0; margin-bottom:0; }
+  html body .station-body .case-study > .case-copy, html body .station-body .pbody > :is(.shots,.shot,figure,button) { margin-top:1.4rem; }
+  html body .station-body .shots + .tl-pane { padding-top:0; border-top:0; }
+  html body .station-body :is(.talk,.talk-note-card) p { font-size:1rem !important; line-height:1.55; }
+  html body .station-body .talk-note-card { align-self:start; }
+  html body .station-body :is(.shot,.talk,.vplay,.vplay img) { border-radius:0; }
   .station-nav { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1px; background:#7b5870; }
   .station-nav button { min-height:54px; }
   .station-nav .dlg-close { background:var(--k); color:#24102c; }
@@ -249,6 +267,30 @@ html[data-a11y~="motion"] .doors { visibility:hidden !important; }
   .reel-edge { position:absolute; inset:auto 0 0; height:92px; border-top:8px solid #efecf3; background:radial-gradient(circle,#fff 0 6px,#d3b2dd 7px 10px,#0000 11px) 0 8px/58px 28px repeat-x,linear-gradient(#967f9b 0 44px,#4e3a4d 44px); }
   .reel-call { position:absolute; left:0; right:0; bottom:14px; margin:0; color:#fff; font:400 1.35rem/1.2 var(--wide); text-align:center; animation:reel-call .3s 2.95s both; }
   .reel-skip { position:absolute; right:16px; top:16px; min-height:44px; padding:0 1rem; border:1px solid #fff; border-radius:0; background:#1c0d1b; color:#fff; font:400 .9rem var(--mono); cursor:pointer; }
+  .reel-wait .reel, .reel-wait .reel *:not(.ticket, .ticket *) { animation-play-state:paused !important; }
+  .reel-punch .reel { animation-delay:6.8s; } .reel-punch .reel-train { animation-delay:1.3s; }
+  .reel-punch .reel-car:nth-child(2) .reel-door b, .reel-punch .reel-call { animation-delay:4.25s !important; }
+  .reel-punch .reel-scene { animation-delay:6.1s; }
+  .reel-board { position:absolute; inset:0; display:grid; place-content:center; justify-items:center; gap:1rem; padding:64px 12px 24px; background:#1c0d1bd9; }
+  .reel-punch .reel-board { pointer-events:none; animation:reel-out .4s 1.05s both; }
+  .ticket { width:min(760px,96vw,125vh); padding:0; border:0; background:none; cursor:pointer; filter:drop-shadow(0 18px 26px #0009); rotate:-2deg; }
+  .ticket svg { display:block; width:100%; height:auto; }
+  .ticket:hover { rotate:0deg; }
+  .ticket:focus-visible, .ticket-quiet:focus-visible { outline:3px solid #fff; outline-offset:6px; }
+  .reel-punch .ticket { animation:ticket-go .75s .7s cubic-bezier(.6,0,.9,.4) both; }
+  .tk-guil path { fill:none; stroke:#b5722f; stroke-opacity:.26; stroke-width:1; }
+  .tk-line { fill:none; stroke:#6b2a62; } .tk-ros path { fill:#ffe9ac; stroke:#6b2a62; stroke-width:1.3; }
+  .tk-big { fill:#6b2a62; stroke:#fff3cf; stroke-width:7px; paint-order:stroke; font:900 116px "Elsie Swash Caps",Georgia,serif; }
+  .tk-sm { fill:#4a1f46; font:700 27px var(--hv); }
+  .tk-band { fill:#6b2a62; } .tk-ban { fill:#ffe9ac; font:700 27px var(--hv); }
+  .tk-side { fill:#4a1f46; font:400 21px var(--hv); } .tk-val { fill:#4a1f46; font:700 27px var(--hv); }
+  .tk-punch circle { fill:#1c0d1b; opacity:0; }
+  .reel-punch .tk-punch circle { animation:tk-hit .06s calc(var(--n)*.021s) both; }
+  .ticket-ask { margin:.4rem 0 0; color:#fff; font:400 1.25rem/1.2 var(--wide); text-align:center; }
+  .ticket-quiet { display:none; min-height:44px; padding:0 1.2rem; border:1px solid #cbb8cc; background:none; color:#fff; font:400 .95rem var(--mono); }
+  .reel-phone .ticket-quiet { display:block; }
+  @keyframes tk-hit { from { opacity:0; } to { opacity:1; } }
+  @keyframes ticket-go { to { transform:translate(30vw,-90vh) rotate(24deg); } }
   @keyframes reel-arrive { from { transform:translateX(calc(var(--car)*-2.2)); } }
   @keyframes reel-l { to { transform:translateX(-96%); } }
   @keyframes reel-r { to { transform:translateX(96%); } }
