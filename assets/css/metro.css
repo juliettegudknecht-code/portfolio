@@ -750,3 +750,20 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   .metro-station[data-station=fastfacts] { margin-left:-6px; } .metro-station[data-station=fastfacts] small { position:relative; left:-9px; }
 }
 @media screen and (min-width:1700px) { html:not([data-a11y~="large"],[data-a11y~="font"]) .is-rest .metro-station:not([data-station=dashboard],[data-station=osep],[data-station=fastfacts]) b { font-size:1.32em; } }
+/* Easier to tap on phones */
+@media screen and (max-width:900px) {
+  html body header #navToggle { min-height:44px; min-width:72px; }
+  .footer-links { gap:4px 8px; } .footer-links a, .footer-links button { display:inline-flex; align-items:center; min-height:44px; padding:0 8px; } .footer-links > :first-child { margin-left:-8px; }
+}
+/* A phone on its side: a stop keeps its sign and bottom bar slim, so there is room to read */
+@media screen and (max-height:480px) and (orientation:landscape) {
+  html body dialog.station .station-sign { position:static; padding-top:12px; padding-bottom:10px; }
+  html body dialog.station .station-body { padding-top:16px; }
+  html body dialog.station .station-nav button { min-height:44px; height:44px; padding:4px 12px; }
+  html body dialog.station .station-nav :is(.dlg-prev,.dlg-next) small { display:none; }
+  html body dialog.station .station-nav .dlg-close :is(small,span) { display:inline; font:700 .95rem/1.2 var(--hv); }
+}
+@media screen and (max-height:480px) and (orientation:landscape) and (max-width:760px) {
+  html body dialog.station .station-nav::before { top:10px; height:5px; } html body dialog.station .station-nav :is(.dlg-prev,.dlg-next)::before { top:4px; width:17px; height:17px; }
+  html body dialog.station .station-nav :is(.dlg-prev,.dlg-next) { height:54px; padding:27px 8px 4px; } html body dialog.station .station-nav .dlg-close { height:44px; margin:5px 0; }
+}

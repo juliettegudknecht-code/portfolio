@@ -848,6 +848,7 @@
   phoneQuery.addEventListener('change', wording);
   fitFrame();
   measure();
+  let wasPhone = phone();
   let frameWidth = scroller.clientWidth;
   // Turning a phone or resizing the window keeps the train in view.
   new ResizeObserver(() => {
@@ -855,7 +856,15 @@
     if (scroller.clientWidth === frameWidth) return;
     frameWidth = scroller.clientWidth;
     measure();
-    if (!moving) { const p = draw(); look(p.x, zoom === 1 ? 0 : p.y, clamp(zoom)); }
+    if (wasPhone !== phone()) {   // a phone turned on its side, or back: start again at the size that suits the screen
+      wasPhone = phone();
+      cancelAnimationFrame(camFrame);
+      glide(false);
+      const p = draw(), z = rest();
+      look(p.x, z === 1 ? 0 : p.y, z);
+      return;
+    }
+    if (!moving) { const p = draw(); look(p.x, zoom === 1 ? 0 : p.y, phone() && zoom < 1 ? whole() : clamp(zoom)); }
   }).observe(scroller);
   // An accessibility setting can resize the map or turn motion off.
   new MutationObserver(() => {
