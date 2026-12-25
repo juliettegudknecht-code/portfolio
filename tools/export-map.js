@@ -18,13 +18,8 @@ const url = process.argv[2] || 'http://localhost:8000/';
     const lines = [...document.querySelectorAll('.pylon .metro-lines button')].map(b => b.innerHTML).join('</span><span class="k">');
     const key = document.querySelector('.dot-key').outerHTML;
     map.removeAttribute('style');
-    // On paper: no paint shop at the end of the Lilac Line, and no "search".
-    const at = id => { const b = map.querySelector(`[data-station=${id}]`); return {b, x:parseFloat(b.style.getPropertyValue('--x')) * 15}; };
-    const shop = at('design'), last = at('skills').x;
-    map.querySelectorAll('circle').forEach(c => { if (Math.abs(c.getAttribute('cx') - shop.x) < 2 && Math.abs(c.getAttribute('cy') - 129) < 2) c.remove(); });
-    shop.b.remove();
-    map.querySelectorAll('path.line-l').forEach(t => t.setAttribute('d', t.getAttribute('d').replace(/H1140$/, 'H' + last)));
-    at('library').b.querySelector('small').textContent = '16 works';
+    // On paper there is nothing to search.
+    map.querySelector('[data-station=library]').querySelector('small').textContent = '16 works';
     document.body.innerHTML = '<main><section class="metro" id="poster"><header><h1></h1><p>Juliette Gudknecht, Federal Data Scientist</p></header><div class="metro-frame"></div><footer><div class="pylon"><div class="ks"><span class="k">' + lines + '</span></div>' + key + '</div><a href="https://juliettegud.com/">juliettegud.com</a></footer></section></main>';
     document.querySelector('#poster h1').textContent = title;
     document.querySelector('#poster .metro-frame').append(map);

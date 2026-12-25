@@ -95,55 +95,49 @@
     return point;
   }
 
-  /* Camera: scale the map inside its fixed frame and scroll to keep a point centred. */
+  /* Camera: scale and slide the map inside its fixed frame to keep a point centred.
+     The map is never scrolled by the browser, because phones can ignore or override that. */
   let zoom = 1, moving = false;
   const hint = document.querySelector('.metro-hint');
   const size = {};
   let follow = true;                         // off while a visitor is moving the map themselves
-  function zoomed(on) { hint.hidden = on; root.classList.toggle('is-zoomed', on); root.classList.toggle('is-far', zoom < .6); }
-  // Safari does not count a zoomed map when it works out how far it can scroll,
-  // so an empty box of the same size holds the space open.
-  const room = document.createElement('div');
-  room.className = 'metro-room';
-  room.setAttribute('aria-hidden', 'true');
-  scroller.append(room);
-  function stretch(z) {
-    room.style.width = z === 1 ? '0' : map.offsetWidth * z + 'px';
-    room.style.height = z === 1 ? '0' : map.offsetHeight * z + 14 + 'px';
-  }
+  let camX = 0, camY = 0;                    // how far the map has slid left and up
+  const far = () => zoom < .6;
+  function zoomed(on) { hint.hidden = on; root.classList.toggle('is-zoomed', on); if (root.classList.toggle('is-far', far()) !== wasFar) { wasFar = far(); if (hintText) hintText(); } }
+  let wasFar = false, hintText = null;
   function measure() { size.w = map.offsetWidth; size.h = map.offsetHeight; size.cw = scroller.clientWidth; size.ch = scroller.clientHeight; }
   function glide(on) {                       // keep the map on its own layer only while it moves
     if (on) measure();
     moving = on;
     map.style.willChange = on ? 'transform' : '';
-    if (!on && zoom === 1) rest();
+    if (!on) put(camX, camY, zoom);
   }
   // Phones can zoom out until the whole map fits across the screen; larger screens show it whole and can go further.
   const whole = () => Math.min(1, scroller.clientWidth / map.offsetWidth), floor = () => phone() ? whole() : Math.min(.65, whole());
   const side = z => Math.max(0, Math.round((scroller.clientWidth - map.offsetWidth * z) / 2));   // centres a map narrower than the screen
-  function rest() { map.style.transform = side(1) ? `translate(${side(1)}px,0)` : ''; }
   const drop = z => z < 1 ? Math.max(0, (scroller.clientHeight - 14 - map.offsetHeight * z) / 2) : 0;   // keeps a small map centred
   const FIT = 1, MAX = 3.2, near = () => phone() ? 1 : 1.1;
   function fitFrame() {
     scroller.style.setProperty('--map-h', map.offsetHeight + 26 + 'px');
-    if (zoom === 1 && !moving) rest();
+    if (!moving) { measure(); put(camX, camY, zoom); }
   }
   function view() {                          // the svg point now at the centre
     const unit = map.offsetWidth / viewWidth * zoom;
-    return {x:(scroller.scrollLeft + scroller.clientWidth / 2 - side(zoom)) / unit, y:zoom < 1 ? svg.viewBox.baseVal.height / 2 : (scroller.scrollTop + scroller.clientHeight / 2) / unit, z:zoom};
+    return {x:(camX + scroller.clientWidth / 2 - side(zoom)) / unit, y:zoom < 1 ? svg.viewBox.baseVal.height / 2 : (camY + scroller.clientHeight / 2) / unit, z:zoom};
+  }
+  // Place the map, never past its own edges. A map that fits is always centred.
+  function put(x, y, z) {
+    zoom = z;
+    camX = Math.max(0, Math.min(size.w * z - size.cw, x));
+    camY = z <= 1 ? 0 : Math.max(0, Math.min(size.h * z + 14 - size.ch, y));
+    if (!moving) { camX = Math.round(camX); camY = Math.round(camY); }
+    const left = side(z) - camX, top = drop(z) - camY;
+    map.style.transform = z === 1 ? (left || top ? `translate(${left}px,${top}px)` : '') : `translate(${left}px,${top}px) scale(${z})`;
+    zoomed(z > 1);
   }
   function look(x, y, z) {
-    zoom = z;
     const unit = size.w / viewWidth * z;
-    const left = Math.max(0, Math.min(size.w * z - size.cw, x * unit - size.cw / 2));
-    const top = z === 1 ? 0 : Math.max(0, Math.min(size.h * z + 14 - size.ch, y * unit - size.ch / 2));
-    // Scrolling lands on whole pixels, so the transform carries the remainder.
-    const wholeLeft = Math.round(left), wholeTop = Math.round(top);
-    if (z === 1 && !moving) rest(); else map.style.transform = `translate(${wholeLeft - left + side(z)}px,${wholeTop - top + drop(z)}px) scale(${z})`;
-    stretch(z);
-    zoomed(z > 1);
-    scroller.scrollLeft = wholeLeft;
-    scroller.scrollTop = wholeTop;
+    put(x * unit - size.cw / 2, y * unit - size.ch / 2, z);
   }
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   let camFrame = 0, coast = 0;
@@ -185,24 +179,10 @@
       const k = Math.min(1, t * 2.2), hold = ease(k);
       if (follow) look(start.x + (p.x - start.x) * hold, start.y + (p.y - start.y) * hold, start.z * Math.pow(close / start.z, ease(t)));
       last = now;
-      if (t < 1) frame = requestAnimationFrame(step); else { glide(false); finish(); settle(); }
+      if (t < 1) frame = requestAnimationFrame(step); else { glide(false); finish(); }
     };
     frame = requestAnimationFrame(step);
   }
-  // A phone can ignore scrolling while the page is still gliding, so check that
-  // the map really reached the train and bring it over if not.
-  let settling = 0;
-  function settle(tries = 0) {
-    clearTimeout(settling);
-    settling = setTimeout(() => {
-      if (!follow || moving || drag) return;
-      const p = draw(), unit = map.offsetWidth / viewWidth * zoom;
-      const want = Math.max(0, Math.min(map.offsetWidth * zoom - scroller.clientWidth, p.x * unit - scroller.clientWidth / 2));
-      if (Math.abs(scroller.scrollLeft - want) < 24) return;
-      zoomTo(p.x, zoom === 1 ? middle() : p.y, zoom, 450, () => { if (tries < 4) settle(tries + 1); });
-    }, 160);
-  }
-
   // Console: the same moves as the buttons, typed.
   const log = $('.console-log'), prompt = $('.console input');
   let logged = null;
@@ -238,7 +218,7 @@
       case 'go': return to(arg);
       case 'next': return step(1);
       case 'prev': return step(-1);
-      case 'paint': return to('design', {close:near(), then:openDoors});
+      case 'paint': return openShop();
       case 'surprise': {
         const others = buttons.filter(b => b !== lines[line].stops[index].button);
         return to(others[Math.floor(Math.random() * others.length)].dataset.station, {close:near(), then:openDoors});
@@ -439,7 +419,7 @@
 
   function openDoors() {
     if (dialog.open) return;
-    punch();
+    if (!shop) punch();
     holdBack();
     dialog.classList.remove('is-opening');
     dialog.showModal();
@@ -449,6 +429,19 @@
     dialog.classList.add('is-opening');
     setTimeout(() => dialog.classList.remove('is-opening'), 1100);
   }
+  // The paint shop opens in the same window as a stop, but it is not a stop on any line.
+  let shop = false;
+  function openShop() {
+    stopRide();
+    busy = shop = true;
+    dialog.classList.add('is-shop');
+    for (const article of articles) article.hidden = article.id !== 'stop-design';
+    dialog.setAttribute('aria-label', 'Personalize your train');
+    label($('.dlg-close'), 'Back to', 'the map');
+    if (dialog.open) toTop(); else openDoors();
+  }
+  $('.paint-open').addEventListener('click', openShop);
+  function closeShop() { shop = false; dialog.classList.remove('is-shop'); show(); }
   // Ride in, zoom to the platform, open the doors.
   const visit = (toLine, toIndex) => go(toLine, toIndex, {close:near(), then:openDoors, quick:true});
   function step(by) {
@@ -464,6 +457,7 @@
     if (history.state && history.state.doors) history.replaceState({used:1}, '');
     // A closed stop leaves the address too, so the next one can use the Back button.
     else if (/^#stop-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    if (shop) { closeShop(); return $('.paint-open').focus({preventScroll:true}); }
     lines[line].stops[index].button.focus({preventScroll:true});
     const p = draw();
     zoomTo(p.x, middle(), FIT, 700);
@@ -491,6 +485,8 @@
     stopRide();
     const to = button.dataset.lines.includes(line) ? line : button.dataset.lines[0];
     if (dragged) return;
+    // On the whole map the stops are too small to pick apart, so a tap comes closer first.
+    if (phone() && far() && !document.documentElement.classList.contains('uses-keys')) return;
     visit(to, lines[to].stops.findIndex(s => s.button === button));
   }));
   map.addEventListener('keydown', e => {
@@ -536,7 +532,7 @@
     busy = true;
     if (dragged) return;                       // a hold already did the zooming
     stopRide();
-    const v = view(), z = {in:snap(clamp(zoom * 1.5)), out:snap(clamp(zoom / 1.5)), all:whole()}[b.dataset.zoom];
+    const v = view(), z = {in:phone() && far() ? 1 : snap(clamp(zoom * 1.5)), out:snap(clamp(zoom / 1.5)), all:whole()}[b.dataset.zoom];
     const p = b.dataset.zoom === 'in' && zoom <= 1 ? draw() : v;
     follow = true;
     zoomTo(p.x, p.y, z, 350);
@@ -544,31 +540,55 @@
   function zoomAt(clientX, clientY, z) {
     glide(false); cancelAnimationFrame(camFrame); cancelAnimationFrame(frame); at = lines[line].stops[index].at; draw();
     const box = scroller.getBoundingClientRect(), px = clientX - box.left, py = clientY - box.top;
-    const mx = (scroller.scrollLeft + px - side(zoom)) / zoom, my = (scroller.scrollTop + py - drop(zoom)) / zoom;
-    zoom = clamp(z);
-    map.style.transform = `translate(${side(zoom)}px,${drop(zoom)}px) scale(${zoom})`;
-    stretch(zoom);
-    zoomed(zoom > 1);
-    scroller.scrollLeft = mx * zoom + side(zoom) - px;
-    scroller.scrollTop = my * zoom - py;
+    measure();
+    const mx = (camX + px - side(zoom)) / zoom, my = (camY + py - drop(zoom)) / zoom, to = clamp(z);
+    put(mx * to + side(to) - px, my * to - py, to);
   }
   scroller.addEventListener('wheel', e => {
-    if (!e.ctrlKey && !e.metaKey) return;
+    if (!e.ctrlKey && !e.metaKey) {
+      // Sideways always slides the map; up and down only while it is zoomed in and has further to go.
+      const across = Math.abs(e.deltaX) > Math.abs(e.deltaY), was = [camX, camY];
+      if (!across && zoom <= 1) return;
+      halt(); measure();
+      follow = false;
+      put(camX + (across ? e.deltaX : 0), camY + (across ? 0 : e.deltaY), zoom);
+      if (across || was[1] !== camY) e.preventDefault();
+      return;
+    }
     e.preventDefault();
     zoomAt(e.clientX, e.clientY, zoom * Math.exp(-e.deltaY * .01));
   }, {passive:false});
   let pinch = null;
+  scroller.addEventListener('click', e => {
+    if (dragged || !phone() || !far() || document.documentElement.classList.contains('uses-keys')) return;
+    busy = true;
+    stopRide();
+    measure();
+    const unit = size.w / viewWidth * zoom, box = scroller.getBoundingClientRect();
+    follow = true;
+    cancelAnimationFrame(frame); at = lines[line].stops[index].at; draw();
+    zoomTo((camX + e.clientX - box.left - side(zoom)) / unit, middle(), 1, 450);
+  });
   // Once a finger has been held down it drags the map, like the mouse does.
   scroller.addEventListener('touchmove', e => { if (drag && drag.held && e.touches.length === 1 && e.cancelable) e.preventDefault(); }, {passive:false});
   const spread = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
-  scroller.addEventListener('touchstart', e => { if (e.touches.length === 2) { stopRide(); pinch = {d:spread(e.touches), z:zoom}; } }, {passive:true});
+  scroller.addEventListener('touchstart', e => { if (e.touches.length === 2) { halt(); drag = null; dragged = true; busy = true; stopRide(); pinch = {d:spread(e.touches), z:zoom}; } }, {passive:true});
   scroller.addEventListener('touchmove', e => {
     if (!pinch || e.touches.length !== 2) return;
-    e.preventDefault();
+    if (e.cancelable) e.preventDefault();
     const [a, b] = e.touches;
     zoomAt((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2, pinch.z * spread(e.touches) / pinch.d);
   }, {passive:false});
-  scroller.addEventListener('touchend', () => { pinch = null; });
+  scroller.addEventListener('touchend', e => { if (!pinch) return; pinch = null; if (!e.touches.length) setTimeout(() => { dragged = false; }); });
+  scroller.addEventListener('touchcancel', () => { pinch = null; });
+  scroller.addEventListener('gesturestart', e => e.preventDefault());        // Safari would zoom the whole page
+  scroller.addEventListener('scroll', () => { scroller.scrollLeft = scroller.scrollTop = 0; });
+  // A keyboard visitor always sees the stop they are on.
+  map.addEventListener('focusin', e => {
+    if (moving || !document.documentElement.classList.contains('uses-keys')) return;
+    const b = e.target.getBoundingClientRect(), box = scroller.getBoundingClientRect();
+    if (b.left < box.left || b.right > box.right) { measure(); put(camX + b.left + b.width / 2 - box.left - box.width / 2, camY, zoom); }
+  });
   // Hold on the map to zoom in on that spot, drag to move. Hold + or - to keep zooming.
   let drag = null, dragged = false, holdTimer = 0, holdFrame = 0;
   function halt() { clearTimeout(holdTimer); cancelAnimationFrame(coast); if (holdFrame) { cancelAnimationFrame(holdFrame); holdFrame = 0; glide(false); } }
@@ -579,7 +599,7 @@
     draw();
     glide(true);
     const top = 14, from = map.offsetWidth / viewWidth * zoom;
-    const ax = (scroller.scrollLeft + px - side(zoom)) / from, ay = (scroller.scrollTop + py - top - drop(zoom)) / from;
+    const ax = (camX + px - side(zoom)) / from, ay = (camY + py - top - drop(zoom)) / from;
     let last = 0, speed = 0;
     const step = now => {
       const dt = last ? Math.min(40, now - last) : 0;
@@ -598,47 +618,58 @@
     if (e.pointerType === 'mouse') follow = false;     // a finger may only be scrolling the page past the map
     if (e.button !== 0 || !e.isPrimary) return;
     const mouse = e.pointerType === 'mouse', box = scroller.getBoundingClientRect();
-    drag = {x:e.clientX, y:e.clientY, l:scroller.scrollLeft, t:scroller.scrollTop, mouse, vx:0, vy:0, px:e.clientX, py:e.clientY, time:e.timeStamp};
-    holdTimer = setTimeout(() => { dragged = true; drag.held = true; holdZoom(e.clientX - box.left, e.clientY - box.top, 1); }, mouse ? 260 : 380);   // a slow tap still opens the stop
+    drag = {x:e.clientX, y:e.clientY, mouse, vx:0, vy:0, px:e.clientX, py:e.clientY, time:e.timeStamp};
+    holdTimer = setTimeout(() => { if (!drag) return; dragged = busy = true; drag.held = true; holdZoom(e.clientX - box.left, e.clientY - box.top, 1); }, mouse ? 260 : 340);   // a slow tap still opens the stop
   });
   scroller.addEventListener('dragstart', e => e.preventDefault());
   scroller.addEventListener('contextmenu', e => { if (drag && !drag.mouse) e.preventDefault(); });
+  // Slide the map under a finger or the mouse. What the map cannot use scrolls the page instead.
+  function slide(dx, dy, touch) {
+    const was = camY;
+    put(camX - dx, camY - dy, zoom);
+    const left = -dy - (camY - was);
+    if (touch && Math.abs(left) > .5) scrollBy({top:left, behavior:'instant'});
+  }
   addEventListener('pointermove', e => {
-    if (!drag) return;
+    if (!drag || pinch || !e.isPrimary) return;
     if (!drag.moving) {
-      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+      const dx = Math.abs(e.clientX - drag.x), dy = Math.abs(e.clientY - drag.y);
+      // A resting finger is never quite still, so it may wander a little before the hold ends.
+      if (Math.hypot(dx, dy) < (drag.mouse ? 6 : drag.held ? 16 : 10)) return;
       halt();
-      if (!drag.mouse && !drag.held) {                               // touch already scrolls the map
-        if (Math.abs(e.clientX - drag.x) > Math.abs(e.clientY - drag.y)) follow = false;
-        return;
-      }
-      cancelAnimationFrame(camFrame);
-      glide(false);
-      Object.assign(drag, {moving:true, x:e.clientX, y:e.clientY, l:scroller.scrollLeft, t:scroller.scrollTop});
+      if (!drag.mouse && !drag.held && zoom <= 1 && dy > dx) { drag = null; return; }      // scrolling the page past the map
+      if (drag.held || drag.mouse) { cancelAnimationFrame(camFrame); glide(false); }
+      else { cancelAnimationFrame(camFrame); if (camFrame) glide(false); }
+      measure();
+      follow = false;
+      busy = true;
+      Object.assign(drag, {moving:true, px:e.clientX, py:e.clientY});
       dragged = true;
       scroller.classList.add('is-dragging');
+      return;
     }
-    const dt = Math.max(1, e.timeStamp - drag.time);
-    drag.vx = drag.vx * .6 + (e.clientX - drag.px) / dt * .4;
-    drag.vy = drag.vy * .6 + (e.clientY - drag.py) / dt * .4;
+    const dt = Math.max(1, e.timeStamp - drag.time), dx = e.clientX - drag.px, dy = e.clientY - drag.py;
+    drag.vx = drag.vx * .6 + dx / dt * .4;
+    drag.vy = drag.vy * .6 + dy / dt * .4;
     Object.assign(drag, {px:e.clientX, py:e.clientY, time:e.timeStamp});
-    scroller.scrollLeft = drag.l - e.clientX + drag.x;
-    scroller.scrollTop = drag.t - e.clientY + drag.y;
+    slide(dx, zoom > 1 || drag.held ? dy : 0, !drag.mouse && zoom > 1);
   });
   function release(e) {
+    if (!e.isPrimary) return;
     halt();
     const d = drag;
     drag = null;
     scroller.classList.remove('is-dragging');
-    setTimeout(() => { dragged = false; });            // the click that follows still sees it
-    if (!d || !d.moving || still() || e.timeStamp - d.time > 60) return;
-    let {vx, vy} = d, x = scroller.scrollLeft, y = scroller.scrollTop, last = 0;
+    if (!pinch) setTimeout(() => { dragged = false; });            // the click that follows still sees it
+    if (!d || !d.moving || still() || e.timeStamp - d.time > 80) return;
+    let {vx, vy} = d, last = 0;
+    if (zoom <= 1) vy = 0;
+    const slow = d.mouse ? 220 : 325;
     const step = now => {
       const dt = last ? Math.min(40, now - last) : 16;
       last = now;
-      scroller.scrollLeft = x -= vx * dt;
-      scroller.scrollTop = y -= vy * dt;
-      vx *= Math.exp(-dt / 220); vy *= Math.exp(-dt / 220);
+      slide(vx * dt, vy * dt, !d.mouse);
+      vx *= Math.exp(-dt / slow); vy *= Math.exp(-dt / slow);
       if (Math.hypot(vx, vy) > .03) coast = requestAnimationFrame(step);
     };
     coast = requestAnimationFrame(step);
@@ -653,7 +684,7 @@
       holdTimer = setTimeout(() => {
         dragged = true;
         const p = draw(), unit = map.offsetWidth / viewWidth * zoom, train = zoom === 1 && b.dataset.zoom === 'in';
-        holdZoom(train ? p.x * unit - scroller.scrollLeft + side(zoom) : scroller.clientWidth / 2, train ? p.y * unit + 14 : scroller.clientHeight / 2, b.dataset.zoom === 'in' ? 1 : -1);
+        holdZoom(train ? p.x * unit - camX + side(zoom) : scroller.clientWidth / 2, train ? p.y * unit + 14 : scroller.clientHeight / 2, b.dataset.zoom === 'in' ? 1 : -1);
       }, 260);
     });
     b.addEventListener('pointerleave', halt);
@@ -666,7 +697,12 @@
     const hash = location.hash.slice(1);
     const id = hash.startsWith('stop-') ? hash.slice(5) : hash.startsWith('cite-') ? 'library' : MOVED[hash];
     const button = buttons.find(b => b.dataset.station === id);
+    if (id === 'design') {
+      if (!dialog.open) root.querySelector('.metro-frame').scrollIntoView({block:'center', behavior:'instant'});
+      return openShop();
+    }
     if (!button) return;
+    if (shop) closeShop();
     document.documentElement.classList.remove('show-intro');
     stopRide();
     const to = button.dataset.lines[0], i = lines[to].stops.findIndex(s => s.button === button);
@@ -767,10 +803,11 @@
 
   const mapHint = hint.textContent;
   function wording() {
-    hint.textContent = phone() ? 'Hold to zoom, drag to move. Tap a stop to open it.' : mapHint;
+    hint.textContent = !phone() ? mapHint : far() ? 'Tap the map to come closer.' : 'Swipe to move, hold to zoom. Tap a stop to open it.';
     $('[data-zoom=all]').textContent = 'Whole map';
   }
   wording();
+  hintText = wording;
   phoneQuery.addEventListener('change', wording);
   fitFrame();
   measure();
@@ -789,7 +826,6 @@
     if (moving) return;
     zoomed(false);
     zoom = 1;
-    stretch(1);
     fitFrame();
     measure();
     look(draw().x, 0, 1);
@@ -832,7 +868,11 @@
       at = -260;
       draw();
       // Hold on the whole map for a moment, then follow the train in.
-      setTimeout(() => { if (!moved && !dialog.open) travel(target, {express:true, close:FIT, then:arrive}); }, 900);
+      setTimeout(() => {
+        if (moved || dialog.open) return;
+        if (busy) { at = target; draw(); return; }       // someone is already using the map: no opening ride
+        travel(target, {express:true, close:FIT, then:arrive});
+      }, 900);
     }, {threshold:[0, .5, .75]}).observe(scroller);
   } else visible = true;
 })();
