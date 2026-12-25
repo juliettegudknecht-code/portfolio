@@ -122,10 +122,12 @@
     if (!on) put(camX, camY, zoom);
   }
   // Phones can zoom out until the whole map fits across the screen; larger screens show it whole and can go further.
-  const whole = () => Math.min(1, scroller.clientWidth / map.offsetWidth), floor = () => phone() ? whole() : Math.min(.65, whole());
+  const whole = () => Math.min(1, scroller.clientWidth / map.offsetWidth), floor = () => phone() ? whole() : Math.min(.6, whole());
   const side = z => Math.max(0, Math.round((scroller.clientWidth - map.offsetWidth * z) / 2));   // centres a map narrower than the screen
   const drop = z => z < 1 ? Math.max(0, (scroller.clientHeight - 14 - map.offsetHeight * z) / 2) : 0;   // keeps a small map centred
-  const FIT = 1, MAX = 3.2, near = () => phone() ? 1 : 1.1;
+  // Where the map rests. Larger screens show all of it with room around it, unless larger or clearer text was chosen.
+  const rest = () => phone() || /large|font/.test(document.documentElement.getAttribute('data-a11y') || '') ? 1 : Math.min(2 / 3, whole());
+  const MAX = 3.2, near = () => phone() ? 1 : Math.max(rest(), zoom);
   function fitFrame() {
     scroller.style.setProperty('--map-h', map.offsetHeight + 26 + 'px');
     if (!moving) { measure(); put(camX, camY, zoom); }
@@ -232,7 +234,7 @@
         const others = buttons.filter(b => b !== lines[line].stops[index].button);
         return to(others[Math.floor(Math.random() * others.length)].dataset.station, {close:near(), then:openDoors});
       }
-      case 'map': { const p = draw(); return zoomTo(p.x, middle(), FIT); }
+      case 'map': { const p = draw(); return zoomTo(p.x, middle(), rest()); }
       case 'zoom': { const p = draw(), z = parseFloat(arg); return z ? zoomTo(p.x, p.y, clamp(z), 600) : print('zoom(1) to zoom(3.2)'); }
       case 'ride': {
         const l = arg ? LINE_WORDS[arg.toLowerCase()] : line;
@@ -488,14 +490,14 @@
     if (shop) { closeShop(); return $('.paint-open').focus({preventScroll:true}); }
     lines[line].stops[index].button.focus({preventScroll:true});
     const p = draw();
-    zoomTo(p.x, middle(), FIT, 700);
+    zoomTo(p.x, middle(), rest(), 700);
   });
   $('.dlg-close').addEventListener('click', () => dialog.close());
   $('.dlg-prev').addEventListener('click', () => step(-1));
   $('.dlg-next').addEventListener('click', () => step(1));
 
   function stopRide(settle) {
-    if (riding && settle) { const p = draw(); zoomTo(p.x, middle(), FIT, 700); }
+    if (riding && settle) { const p = draw(); zoomTo(p.x, middle(), rest(), 700); }
     riding = false;
     clearTimeout(timer);
     ride.textContent = 'Ride this line';
@@ -560,7 +562,7 @@
     busy = true;
     if (dragged) return;                       // a hold already did the zooming
     stopRide();
-    const v = view(), z = {in:phone() && far() ? 1 : snap(clamp(zoom * 1.5)), out:snap(clamp(zoom / 1.5)), all:whole()}[b.dataset.zoom];
+    const v = view(), z = {in:phone() && far() ? 1 : snap(clamp(zoom * 1.5)), out:snap(clamp(zoom / 1.5)), all:phone() ? whole() : Math.min(rest(), whole())}[b.dataset.zoom];
     const p = b.dataset.zoom === 'in' && zoom <= 1 ? draw() : v;
     follow = true;
     zoomTo(p.x, p.y, z, 350);
@@ -877,7 +879,7 @@
   if ('IntersectionObserver' in window) {
     let arrived = false;
     // The opening express run: end to end on the Plum Line, once. It starts from the whole map.
-    if (!still()) { measure(); look(viewWidth / 2, middle(), phone() ? whole() : Math.min(.86, whole())); }
+    if (!still() || !phone()) { measure(); look(viewWidth / 2, middle(), phone() ? whole() : rest()); }
     new IntersectionObserver(entries => {
       visible = entries[entries.length - 1].isIntersecting;
       if (!visible || arrived || !entries.some(e => e.intersectionRatio >= .5) || document.documentElement.classList.contains('show-intro')) return;
@@ -896,7 +898,7 @@
       setTimeout(() => {
         if (moved || dialog.open) return;
         if (busy) { at = target; draw(); return; }       // someone is already using the map: no opening ride
-        travel(target, {express:true, close:FIT, then:arrive});
+        travel(target, {express:true, close:rest(), then:arrive});
       }, 900);
     }, {threshold:[0, .5, .75]}).observe(scroller);
   } else visible = true;
