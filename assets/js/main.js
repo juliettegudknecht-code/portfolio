@@ -328,38 +328,71 @@ var ddDialog = document.getElementById('ddDialog');
 (function () {
   var btn = document.getElementById('musicBtn');
   if (!btn) return;
-  var player = null, ready = false, want = false, fade = null, on = false, check = 0;
+  var player = null, ready = false, want = false, fade = null, on = false, check = 0, card = null;
+
+  function show(playing) {
+    on = playing;
+    btn.classList.toggle('playing', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? 'Pause Never Say Never' : 'Play Never Say Never');
+  }
+
+  // The card stays invisible unless the browser refuses to start the song.
+  // Then the visitor can press play in the YouTube player itself.
+  function ask(open) {
+    if (!card) return;
+    card.classList.toggle('is-open', open);
+    card.inert = !open;
+  }
+
+  function makeCard() {
+    card = document.createElement('div');
+    card.className = 'music-card';
+    card.setAttribute('role', 'group');
+    card.setAttribute('aria-label', 'Music player');
+    card.innerHTML = '<div class="music-card-top"><p>Tap play for music</p><button type="button" aria-label="Close music player">&times;</button></div><div id="ytm"></div>';
+    card.querySelector('button').addEventListener('click', function () {
+      want = false;
+      ask(false);
+      try { player.pauseVideo(); } catch (e) {}
+      show(false);
+      btn.focus();
+    });
+    document.body.appendChild(card);
+    ask(false);
+  }
 
   function makePlayer() {
     if (player) return;
-    if (!document.getElementById('ytm')) {
-      var host = document.createElement('div');
-      host.id = 'ytm';
-      host.style.cssText = 'position:fixed;left:-9999px;width:0;height:0;overflow:hidden;';
-      document.body.appendChild(host);
-    }
+    makeCard();
     player = new YT.Player('ytm', {
-      height: '0',
-      width: '0',
+      height: '200',
+      width: '240',
       videoId: '_Z5-P9v3F8w',
-      playerVars: { autoplay: want ? 1 : 0, controls: 0, playsinline: 1, rel: 0, loop: 1, playlist: '_Z5-P9v3F8w' },
-      events: { onReady: function () { ready = true; if (want) play(); } }
+      playerVars: { autoplay: want ? 1 : 0, controls: 1, playsinline: 1, rel: 0, loop: 1, playlist: '_Z5-P9v3F8w' },
+      events: {
+        onReady: function () { ready = true; if (want) { play(); watch(); } },
+        onStateChange: function (e) {
+          if (e.data === 1) { clearTimeout(check); want = true; show(true); ask(false); }
+          else if (e.data === 2 && !fade) { show(false); }
+        },
+        onError: function () { clearTimeout(check); want = false; ask(false); show(false); }
+      }
     });
   }
 
   function ensurePlayer() {
     if (window.YT && window.YT.Player) { makePlayer(); return; }
     var previousReady = window.onYouTubeIframeAPIReady;
+    if (document.getElementById('ytapi')) return;
     window.onYouTubeIframeAPIReady = function () {
       if (previousReady) previousReady();
       makePlayer();
     };
-    if (!document.getElementById('ytapi')) {
-      var script = document.createElement('script');
-      script.id = 'ytapi';
-      script.src = 'https://www.youtube.com/iframe_api';
-      document.head.appendChild(script);
-    }
+    var script = document.createElement('script');
+    script.id = 'ytapi';
+    script.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(script);
   }
 
   function play() {
@@ -371,48 +404,48 @@ var ddDialog = document.getElementById('ddDialog');
     } catch (e) {}
   }
 
+  // Did it start? If not, turn the button off and offer the player.
+  function watch() {
+    clearTimeout(check);
+    check = setTimeout(function () {
+      var state = -1;
+      try { state = player.getPlayerState(); } catch (e) {}
+      if (!want || state === 1) return;
+      show(false);
+      if (ready) ask(true); else want = false;
+    }, ready ? 3500 : 9000);
+  }
+
+  // Phones only allow sound in the instant of a tap, so have the player ready before the ticket is punched.
+  if (document.documentElement.classList.contains('reel-phone')) ensurePlayer();
+
   addEventListener('jg:music', function () { if (!on) btn.click(); });
 
   btn.addEventListener('click', function () {
-    on = !on;
-    btn.classList.toggle('playing', on);
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.setAttribute('aria-label', on ? 'Pause Never Say Never' : 'Play Never Say Never');
-    if (on) {
+    if (!on) {
       want = true;
-      ensurePlayer();
-      if (ready) play();
-      // If the browser or YouTube refuses to play, show the button as off again.
-      clearTimeout(check);
-      check = setTimeout(function () {
-        var state = -1;
-        try { state = player.getPlayerState(); } catch (e) {}
-        if (on && state !== 1 && state !== 3) btn.click();
-      }, 9000);
+      show(true);
+      ask(false);
+      if (ready) play(); else ensurePlayer();
+      watch();
       return;
     }
 
     want = false;
-    try {
-      if (player && ready) {
-        var volume = 60;
-        if (fade) clearInterval(fade);
-        fade = setInterval(function () {
-          volume -= 7;
-          try {
-            if (volume > 0) player.setVolume(volume);
-            else {
-              clearInterval(fade);
-              fade = null;
-              player.pauseVideo();
-              player.setVolume(60);
-            }
-          } catch (e) {
-            clearInterval(fade);
-            fade = null;
-          }
-        }, 80);
-      }
-    } catch (e) {}
+    clearTimeout(check);
+    show(false);
+    if (!player || !ready) return;
+    var volume = 60;
+    if (fade) clearInterval(fade);
+    fade = setInterval(function () {
+      volume -= 7;
+      try {
+        if (volume > 0) { player.setVolume(volume); return; }
+        player.pauseVideo();
+        player.setVolume(60);
+      } catch (e) {}
+      clearInterval(fade);
+      fade = null;
+    }, 80);
   });
 })();
