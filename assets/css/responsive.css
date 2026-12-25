@@ -31,41 +31,41 @@
   .hero-shuttle { left: -22px; bottom: 34px; width: 185px; height: 205px; }
   .hero-shuttle-art { width: 238px; }
   .hero-photo { width: 82%; }
-  .hero-visual-caption { width: 82%; font-size: 9.5px; }
+  .hero-visual-caption { width: 82%; font-size: 0.5938rem; }
   .hero-sig { width: 64px; margin-bottom: 20px; }
   .plane { display: none; }
   section { padding: 64px 0 0; }
   .stats { margin-top: 48px; }
   .stat { flex: 1 1 40%; padding: 16px; }
-  .stat b { font-size: 32px; }
+  .stat b { font-size: 2rem; }
   .job, .skills .row { grid-template-columns: 1fr; }
   .jobfold summary { grid-template-columns: 1fr; }
   .jobfold .jbody { margin-left: 0; }
-  .job .years { padding-top: 0; font-size: 14px; }
+  .job .years { padding-top: 0; font-size: 0.875rem; }
   .talks { grid-template-columns: 1fr; gap: 30px; }
   .folder-body { padding: 4px 18px 10px; }
   .folder-pubs .folder-body { padding: 4px 16px 10px; }
-  .folder-pubs .pub .pub-title { font-size: 16.5px; }
+  .folder-pubs .pub .pub-title { font-size: 1.0312rem; }
   .folder-edu .folder-body { padding: 14px 16px; }
   .diplomas { grid-template-columns: 1fr; gap: 16px; }
   .folder-speaking .folder-body { padding: 14px 16px; }
   .pencils { gap: 5px; padding: 0 6px; }
   .pencil { width: 30px; --ph: 150px; }
   .pencil::before { border-left-width: 14px; border-right-width: 14px; }
-  .pencil-name { font-size: 10.5px; letter-spacing: 0.03em; padding: 9px 0 0; }
+  .pencil-name { font-size: 0.6562rem; letter-spacing: 0.03em; padding: 9px 0 0; }
   .pencils .pencil:nth-child(1){--ph:152px} .pencils .pencil:nth-child(2){--ph:148px} .pencils .pencil:nth-child(3){--ph:144px} .pencils .pencil:nth-child(4){--ph:172px}
   .pencils .pencil:nth-child(5){--ph:146px} .pencils .pencil:nth-child(6){--ph:142px} .pencils .pencil:nth-child(7){--ph:162px} .pencils .pencil:nth-child(8){--ph:146px}
   .case { height: 68px; margin-top: -22px; border-radius: 15px 13px 12px 14px; }
   .tl-node { flex-basis: 150px; width: 150px; padding-right: 14px; }
   .tl-track::before { top: 50px; }
-  .tl-pane h3 { font-size: 18px; }
+  .tl-pane h3 { font-size: 1.125rem; }
   .folder-tabs { gap: 2px; padding: 0 5px; row-gap: 6px; }
   .project { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; }
   .shots { grid-template-columns: 1fr; }
   .pv { width: 64px; height: 64px; }
   .pv .doodle { width: 34px; height: 34px; }
   .pv .pv-inf { width: 42px; }
-  .ftab { font-size: 12px; padding: 6px 7px 9px; }
+  .ftab { font-size: 0.75rem; padding: 6px 7px 9px; }
   .ftab[aria-selected="true"] { padding-bottom: 12px; }
   .space-dust { display: none; }
   .contact { padding-bottom: 72px; }
@@ -79,7 +79,7 @@
   .idea-constellation { min-height: 270px; }
   .idea-star { width: 23px; height: 23px; }
   .idea-star.is-lead { width: 31px; height: 31px; }
-  .idea-star-label { max-width: 150px; font-size: 10.5px; }
+  .idea-star-label { max-width: 150px; font-size: 0.6562rem; }
   .case-study:hover { transform: none; }
   .skill-path { display: block; padding-left: 38px; }
   .skill-route { left: 13px; width: 34px; transform: none; }
@@ -94,9 +94,9 @@
 @media (max-width: 720px) {
   header { position: static; }
   header .wrap { padding: 13px 20px; }
-  .brand { font-size: 16px; }
+  .brand { font-size: 1rem; }
   .header-right { gap: 10px; }
-  nav.site { font-size: 13px; gap: 2px 15px; }
+  nav.site { font-size: 0.8125rem; gap: 2px 15px; }
   .music-btn { width: 40px; height: 40px; bottom: 64px; left: 14px; }
   .music-btn svg { width: 18px; height: 18px; }
   .to-top { width: 40px; height: 40px; left: 14px; bottom: 14px; }

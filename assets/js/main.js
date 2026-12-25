@@ -328,6 +328,7 @@ var ddDialog = document.getElementById('ddDialog');
 (function () {
   var btn = document.getElementById('musicBtn');
   if (!btn) return;
+  var SONGS = ['v2ttAph6PhM', '_Z5-P9v3F8w'], song = 0;
   var player = null, ready = false, want = false, fade = null, on = false, check = 0, card = null;
 
   function show(playing) {
@@ -368,15 +369,18 @@ var ddDialog = document.getElementById('ddDialog');
     player = new YT.Player('ytm', {
       height: '200',
       width: '240',
-      videoId: 'v2ttAph6PhM',
-      playerVars: { autoplay: want ? 1 : 0, controls: 1, playsinline: 1, rel: 0, loop: 1, playlist: '_Z5-P9v3F8w' },
+      videoId: SONGS[0],
+      playerVars: { autoplay: want ? 1 : 0, controls: 1, playsinline: 1, rel: 0 },
       events: {
         onReady: function () { ready = true; if (want) { play(); watch(); } },
         onStateChange: function (e) {
           if (e.data === 1) { clearTimeout(check); want = true; show(true); ask(false); }
+          else if (e.data === 0) { song = (song + 1) % SONGS.length; player.loadVideoById(SONGS[song]); }
           else if (e.data === 2 && !fade) { show(false); }
         },
-        onError: function () { clearTimeout(check); want = false; ask(false); show(false); }
+        onError: function () {
+          if (want && !song) { song = 1; player.loadVideoById(SONGS[1]); return; } // first song unavailable here
+          clearTimeout(check); want = false; ask(false); show(false); }
       }
     });
   }

@@ -168,9 +168,22 @@
       const k = Math.min(1, t * 2.2), hold = ease(k);
       if (follow) look(start.x + (p.x - start.x) * hold, start.y + (p.y - start.y) * hold, start.z * Math.pow(close / start.z, ease(t)));
       last = now;
-      if (t < 1) frame = requestAnimationFrame(step); else { glide(false); finish(); }
+      if (t < 1) frame = requestAnimationFrame(step); else { glide(false); finish(); settle(); }
     };
     frame = requestAnimationFrame(step);
+  }
+  // A phone can ignore scrolling while the page is still gliding, so check that
+  // the map really reached the train and bring it over if not.
+  let settling = 0;
+  function settle(tries = 0) {
+    clearTimeout(settling);
+    settling = setTimeout(() => {
+      if (!follow || moving || drag) return;
+      const p = draw(), unit = map.offsetWidth / viewWidth * zoom;
+      const want = Math.max(0, Math.min(map.offsetWidth * zoom - scroller.clientWidth, p.x * unit - scroller.clientWidth / 2));
+      if (Math.abs(scroller.scrollLeft - want) < 24) return;
+      zoomTo(p.x, zoom === 1 ? middle() : p.y, zoom, 450, () => { if (tries < 4) settle(tries + 1); });
+    }, 160);
   }
 
   // Console: the same moves as the buttons, typed.
@@ -232,13 +245,15 @@
     clearTimeout(typing);
     ready(false);
     prompt.value = '';
-    const done = () => { if (focus && phone()) return $('.console').requestSubmit(); ready(true); if (focus) enter.focus({preventScroll:true}); };
+    const done = () => { if (focus && phone()) { typing = setTimeout(() => $('.console').requestSubmit(), still() ? 0 : 1100); return; } ready(true); if (focus) enter.focus({preventScroll:true}); };
     if (still()) { prompt.value = code; return done(); }
     const key = () => {
       prompt.value = code.slice(0, prompt.value.length + 1);
-      if (prompt.value.length < code.length) typing = setTimeout(key, 55 + Math.random() * 60); else done();
+      if (prompt.value.length < code.length) typing = setTimeout(key, phone() ? 130 + Math.random() * 70 : 80 + Math.random() * 60); else done();
     };
-    typing = setTimeout(key, 120);
+    // On a phone, bring the line being typed into view first.
+    if (focus && phone()) { $('.console-enter').scrollIntoView({block:'center', behavior:'smooth'}); typing = setTimeout(key, 550); }
+    else typing = setTimeout(key, 120);
   }
   all('.console-picks button').forEach(b => b.addEventListener('click', () => type(b.dataset.code, true)));
   prompt.addEventListener('input', () => { clearTimeout(typing); ready(prompt.value.trim() !== ''); });
@@ -458,7 +473,7 @@
   scroller.addEventListener('pointerdown', e => {
     halt();
     dragged = false;
-    follow = false;
+    if (e.pointerType === 'mouse') follow = false;     // a finger may only be scrolling the page past the map
     if (e.button !== 0 || !e.isPrimary) return;
     const mouse = e.pointerType === 'mouse', box = scroller.getBoundingClientRect();
     drag = {x:e.clientX, y:e.clientY, l:scroller.scrollLeft, t:scroller.scrollTop, mouse, vx:0, vy:0, px:e.clientX, py:e.clientY, time:e.timeStamp};
@@ -471,7 +486,10 @@
     if (!drag.moving) {
       if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
       halt();
-      if (!drag.mouse) return;                         // touch already scrolls the map
+      if (!drag.mouse) {                               // touch already scrolls the map
+        if (Math.abs(e.clientX - drag.x) > Math.abs(e.clientY - drag.y)) follow = false;
+        return;
+      }
       cancelAnimationFrame(camFrame);
       glide(false);
       Object.assign(drag, {moving:true, x:e.clientX, y:e.clientY, l:scroller.scrollLeft, t:scroller.scrollTop});
@@ -564,6 +582,16 @@
     measure();
     if (!moving) { const p = draw(); look(p.x, zoom === 1 ? 0 : p.y, zoom); }
   }).observe(scroller);
+  // An accessibility setting can resize the map or turn motion off.
+  new MutationObserver(() => {
+    if (still()) stopRide();
+    if (moving) return;
+    zoomed(false);
+    zoom = 1;
+    fitFrame();
+    measure();
+    look(draw().x, 0, 1);
+  }).observe(document.documentElement, {attributes:true, attributeFilter:['data-a11y']});
   show();
   look(draw().x, 0, 1);
   route();

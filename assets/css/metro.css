@@ -148,7 +148,7 @@
   /* Pictures sit beside the words they belong to */
   .with-photo { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,42%); gap:clamp(1.2rem,3vw,2rem); align-items:start; }
   html body .station-body .with-photo > * { margin:0; }
-  .station-body .with-photo > img, html body .station-body .with-photo .shot img { display:block; width:100%; max-width:none; height:auto; border-radius:0; }
+  .station-body .with-photo img, html body .station-body .with-photo .shot img { display:block; width:100%; max-width:none; height:auto; border-radius:0; }
   html body .station-body .with-photo .shot { width:100%; padding:0; border:0; background:none; text-align:left; }
   html body .station-body .shot .shot-cap { padding:.45rem 0 0; color:#4e3c4c; font:400 .95rem/1.4 var(--hv); }
   .with-photo .project { display:block; padding:0; border:0; } .with-photo .announce + .talk-note-card { margin-top:1.3rem; }
@@ -414,4 +414,52 @@ html[data-a11y~="motion"] .doors { visibility:hidden !important; }
 @media screen and (max-width:900px) {
   html body header nav.site a:last-child { padding-inline:.7rem !important; }
   html body footer .foot-thanks { text-align:left; }
+}
+
+/* Grouped stops */
+@media screen {
+  html body .station-body .tl-pane > h3 { margin:0 0 .8rem; font-size:1.3rem; line-height:1.25; }
+  html body .station-body > .stop-group { margin-top:0; border-top:4px solid #e6d9ea; } html body .station-body > .with-photo + .stop-group { margin-top:1.6rem; }
+  .stop-group summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:60px; list-style:none; cursor:pointer; }
+  .stop-group summary::-webkit-details-marker { display:none; }
+  html body .station-body .stop-group h3 { margin:0; font-size:1.3rem; line-height:1.25; } .stop-group summary:hover h3 { text-decoration:underline; text-underline-offset:4px; }
+  .stop-group summary::after { content:"+"; display:grid; place-items:center; flex:none; width:32px; height:32px; background:#f06fae; color:#1c0d1b; font:700 1.4rem/1 var(--hv); } .stop-group[open] summary::after { content:"\2212"; }
+  .stop-group > .tl-pane { padding:.5rem 0 1.5rem; }
+}
+/* Accessibility panel and what each switch changes */
+@media screen {
+  html body .a11y-panel { width:min(300px,calc(100vw - 24px)); max-height:calc(100dvh - 90px); overflow:auto; box-sizing:border-box; border:0; border-top:6px solid #f06fae; border-radius:0; }
+  html body .a11y-panel :is(.a11y-tog,.a11y-head button) { min-height:44px; border-radius:0; font-size:1rem; } html body .a11y-head span { font-size:1.1rem; } html body .a11y-note { font-size:.9rem; }
+  html body .a11y-tog { border-color:#8d7c96; } html body .a11y-knob { background:#6b5a6c; } html body .a11y-tog[aria-pressed=true] { border-color:#93478a; background:#f7dcea; } html body .a11y-tog[aria-pressed=true] .a11y-knob { background:#93478a; }
+  .plain-sum { padding:1.1rem clamp(1.1rem,4vw,2.4rem); background:#f7dcea; color:#1c0d1b; } .plain-sum b { font:700 1rem/1.3 var(--hv); } .plain-sum p { max-width:60ch; margin:.25rem 0 0; color:#1c0d1b; font:400 1.2rem/1.5 var(--hv); }
+  html[data-a11y~="large"] .metro-map { width:max(100%,1960px); } html[data-a11y~="large"] .metro-station { width:6.6rem; }
+  html[data-a11y~="links"] a, html[data-a11y~="links"] .btn { text-decoration:underline 2px !important; text-underline-offset:4px !important; }
+  html[data-a11y~="contrast"] { --ink:#000 !important; --muted:#000 !important; --faint:#1a1a1a !important; --pink:#6b0f3f !important; --pink-deep:#6b0f3f !important; --border:#000 !important; }
+  html[data-a11y~="contrast"] .metro { --p:#d58acb; --l:#cdb4ff; --k:#ff8fc4; --sign:#000; } html[data-a11y~="contrast"] .metro .line-p { --on:#000; }
+  html[data-a11y~="contrast"] body :is(header,.metro-frame,.strip,.strip-tabs,.pylon,.console,.board,.station-sign) { background:#000; }
+  html[data-a11y~="contrast"] body :is(.metro-station small,.metro-station b,.metro-hint,.console-how,.console label,.console-log,.sign-where,.board th,.board td,.pylon p):not(.metro-station[aria-current] b) { color:#fff; opacity:1; }
+  html[data-a11y~="contrast"] body .metro-station[aria-current] b { color:#000; }
+  html[data-a11y~="contrast"] body :is(.lede,.byline,.station-body p,.station-body li,.station-body span:not(.roundel):not(.skill-dot),.station-body .org,.station-body .desc,#about p,.contact-box p,footer,footer *) { color:#000 !important; }
+  html[data-a11y~="contrast"] body :is(.station-body a,#about p a,footer a) { color:#6b0f3f !important; font-weight:700; text-decoration:underline; }
+  html[data-a11y~="contrast"] body :is(.btn,.metro-controls button,.metro-zoom button,.console-picks button,.strip-tabs button,.story summary,.station-nav button,.a11y-tog) { outline:2px solid #000; outline-offset:-2px; }
+  html[data-a11y~="contrast"] body :is(.metro-zoom button,.console-picks button,.station-nav button:not(.dlg-close),.metro-controls button:not(.metro-open)) { background:#000; color:#fff; outline-color:#fff; opacity:1; }
+  html[data-a11y~="contrast"] body .hero .stats { background:linear-gradient(90deg,#0000 1.4rem,#000 1.4rem 3.7rem,#0000 3.7rem),#fff; } html[data-a11y~="contrast"] .platform { background:#fff; } html[data-a11y~="contrast"] .plain-sum { background:#fff; border-bottom:3px solid #000; }
+  html[data-a11y~="contrast"] body :focus-visible { outline:4px solid #ffb000 !important; outline-offset:2px; }
+}
+@media screen and (max-width:760px) { html[data-a11y~="large"] .metro-map { width:2380px; } html[data-a11y~="large"] .metro-station { width:8rem; font-size:1.12rem; } }
+
+@media screen {
+  html:not([data-a11y~="captions"]) body .a11y-cap { display:none !important; } html body .hero-visual-caption .a11y-cap { max-width:34ch; }
+  html[data-a11y~="contrast"] body :is(.btn.primary,.story summary,.metro-open,.dlg-close,nav.site a:last-child) { background:#ff9fcd !important; color:#000 !important; } html[data-a11y~="contrast"] .station-nav small { opacity:1; }
+  html[data-a11y~="motion"] .metro-open { grid-column:1/-1; }
+}
+@media screen and (prefers-reduced-motion:reduce) { .metro-open { grid-column:1/-1; } }
+@media screen and (max-width:760px) {
+  .metro dialog.station .station-sign h2 { flex-wrap:nowrap; }
+  /* The page behind an open stop stays put */
+  html:has(dialog[open]), html:has(dialog[open]) body { overflow:hidden; }
+}
+@media screen {
+  html[data-a11y~="plain"] .station-body:not(.show-all):not(.is-plain) > :not(.plain-sum) { display:none !important; }
+  .plain-more { min-height:44px; margin-top:.9rem; padding:0 1rem; border:0; background:#1c0d1b; color:#fff; font:700 1rem/1.2 var(--hv); cursor:pointer; }
 }

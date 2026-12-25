@@ -12,6 +12,9 @@
     try { localStorage.setItem('jg_a11y', JSON.stringify(state)); } catch (e) {}
   }
   function apply(state) {
+    // The plain version of About sits behind its button, so open it.
+    var story = document.querySelector('.story');
+    if (story && state.plain) { story.open = true; }
     var on = KEYS.filter(function (k) { return state[k]; });
     if (on.length) { root.setAttribute('data-a11y', on.join(' ')); }
     else { root.removeAttribute('data-a11y'); }
@@ -38,12 +41,29 @@
     apply(state);
   });
 
+  // In plain language a stop shows its short version, with the rest one tap away.
+  document.querySelectorAll('.plain-more').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = b.closest('article').querySelector('.station-body').classList.toggle('show-all');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      b.textContent = open ? 'Hide the full details' : 'Show the full details';
+    });
+  });
+
   var fab = document.getElementById('a11yFab');
   var panel = document.getElementById('a11yPanel');
   fab.addEventListener('click', function () {
     var open = panel.classList.toggle('open');
     fab.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
+  function closePanel(refocus) {
+    if (!panel.classList.contains('open')) { return; }
+    panel.classList.remove('open');
+    fab.setAttribute('aria-expanded', 'false');
+    if (refocus) { fab.focus(); }
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closePanel(true); } });
+  document.addEventListener('click', function (e) { if (!panel.contains(e.target) && !fab.contains(e.target)) { closePanel(false); } });
 
   var dialog = document.getElementById('privacyDialog');
   document.getElementById('privacyOpen').addEventListener('click', function () { dialog.showModal(); });
