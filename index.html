@@ -274,6 +274,20 @@
   .hero .lede {max-width:50ch}
   .hero .byline {max-width:58ch}
 </style>
+<style>
+  .keynote-quote { margin: 1rem 0; line-height: 1.5; text-wrap: balance; }
+  .keynote-quote a { display: block; width: fit-content; padding: .35rem 0; font-size: .9rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+  #intro .keynote-quote { margin-bottom: 0; opacity: 0; animation: introIn .5s ease 3.9s forwards; }
+  #intro .keynote-quote a { margin-inline: auto; color: var(--pink-deep); }
+  #intro .intro-stage { max-width: 100%; box-sizing: border-box; }
+  #intro .intro-art { max-width: 100%; max-height: max(0px, calc(100dvh - 330px)); }
+  @media (max-height: 480px) {
+    #intro .intro-stage { padding: 0 12px 48px; }
+    #intro .intro-name { font-size: 24px; margin-top: 0; }
+    #intro .keynote-quote { margin-top: 6px; }
+    #intro .intro-skip { bottom: 6px; }
+  }
+</style>
 </head>
 <body>
 <div id="hf-atmos" aria-hidden="true"><div class="hf-neb"></div><div class="hf-scrim"></div></div>
@@ -499,6 +513,10 @@
     </svg>
     <div class="intro-name">Juliette Gudknecht</div>
     <div class="intro-line">Data that counts <em>everyone</em>.</div>
+    <div class="keynote-quote">
+      <em>“The best outcomes happen when systems adapt.”</em>
+      <a href="https://www.youtube.com/watch?v=OBq8oy7y6fg&amp;t=789s">Watch my 2025 OSEP keynote</a>
+    </div>
   </div>
   <button class="intro-skip" id="introSkip" type="button">Skip intro</button>
 </div>
@@ -1459,6 +1477,10 @@
       <p class="plain-text">In my <a href="#speaking">OSEP talk</a>, I told the audience about my school days. I turned in my homework. I ate lunch alone in the library. It was hard to tell how much I was struggling. I found out I was autistic at 19.</p>
       <p class="plain-text">That experience taught me to ask what the numbers leave out. Now I write code to help my team at HUD figure out how much grant money each community may get. If a town’s population goes up, I ask why. Did more people move there? Or did the town’s borders change?</p>
       <p>That’s what <em>Data that counts everyone</em> means to me. <span class="views-note">(Views are my own.)</span></p>
+      <div class="keynote-quote">
+        <em>“The best outcomes happen when systems adapt.”</em>
+        <a href="https://www.youtube.com/watch?v=OBq8oy7y6fg&amp;t=789s">Watch my 2025 OSEP keynote</a>
+      </div>
       <div class="shots shots-one photo-in"><button class="shot photo photo-link" type="button" aria-label="View photo: At the U.S. Department of Education."><svg class="photo-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-camera"></use></svg><img src="assets/images/juliette-gudknecht-at-the-u-s-department-of-educ.jpg" alt="Juliette Gudknecht at the U.S. Department of Education seal." width="720" height="720"><span class="shot-cap">At the U.S. Department of Education.</span></button></div>
       </div>
     </div>
