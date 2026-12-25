@@ -62,7 +62,7 @@
     tab.dataset.line = id;
     tab.innerHTML = `<span class="roundel line-${id}" aria-hidden="true">${CODE[id]}</span><span></span>`;
     tab.lastChild.textContent = $(`.metro-lines [data-line=${id}] span + span`).lastChild.textContent.trim();
-    tab.addEventListener('click', () => { stopRide(); go(id, lines[id].stops.length - (id === 'p' ? 2 : 1), {close:FIT}); });
+    tab.addEventListener('click', () => { stopRide(); visit(id, 0); });
     $('.strip-tabs').append(tab);
   }
 
@@ -215,7 +215,7 @@
     };
     stopRide();
     switch ((name || '').toLowerCase()) {
-      case 'help': return print('open("hud")   ride to a station and open the doors\ngo("unesco")  ride there, doors closed\nride("pink")  ride a whole line: plum, lilac or pink\nnext()  prev()  zoom(2)  map()  stations()');
+      case 'help': return print('open("hud")   ride to a station and open the doors\ngo("unesco")  ride there, doors closed\nride("pink")  board a line at its first stop: plum, lilac or pink\nnext()  prev()  zoom(2)  map()  stations()');
       case 'stations': return print(ORDER.map(l => CODE[l] + '  ' + lines[l].stops.map(s => s.button.dataset.station).join(', ')).join('\n'));
       case 'open': return to(arg, {close:near(), then:openDoors});
       case 'go': return to(arg);
@@ -230,9 +230,7 @@
       case 'ride': {
         const l = arg ? LINE_WORDS[arg.toLowerCase()] : line;
         if (!l) return print(`LineNotFound: "${arg}". Try plum, lilac or pink`);
-        if (still()) return print('Reduced motion is on, so rides are off. Try next()');
-        go(l, 0, {close:near()});
-        return startRide();
+        return go(l, 0, {close:near(), then:openDoors});
       }
       default: return print(`NameError: "${source.trim()}" is not a command. Try help()`);
     }
@@ -397,7 +395,7 @@
     go(toLine, toIndex);
     lines[line].stops[index].button.focus({preventScroll:true});
   });
-  all('.metro-lines button').forEach(b => b.addEventListener('click', () => { stopRide(); go(b.dataset.line, 0); }));
+  all('.metro-lines button').forEach(b => b.addEventListener('click', () => { stopRide(); visit(b.dataset.line, 0); }));
   prev.addEventListener('click', () => step(-1));
   next.addEventListener('click', () => step(1));
   $('.metro-open').addEventListener('click', () => { stopRide(); visit(line, index); });
@@ -565,6 +563,34 @@
     if (dialog.open && !/^#(stop|cite)-/.test(a.hash)) dialog.close();
     if (a.hash === location.hash) setTimeout(route);
   });
+
+  // Outlines show for keyboard visitors only.
+  addEventListener('keydown', () => document.documentElement.classList.add('uses-keys'), true);
+  addEventListener('pointerdown', () => document.documentElement.classList.remove('uses-keys'), true);
+
+  // On a phone the section title fills the screen, so map links go to the map itself.
+  function toMap(smooth) {
+    const place = $('.strip');
+    place.scrollIntoView({block:'start', behavior:smooth && !still() ? 'smooth' : 'instant'});
+    let touched = false;
+    addEventListener('touchstart', () => { touched = true; }, {once:true, passive:true});
+    setTimeout(() => { if (!touched && Math.abs(place.getBoundingClientRect().top - parseFloat(getComputedStyle(place).scrollMarginTop)) > 12) place.scrollIntoView({block:'start', behavior:'instant'}); }, 1100);
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href="#metro"]');
+    if (!a || !phone()) return;
+    e.preventDefault();
+    history.pushState(null, '', '#metro');
+    setTimeout(() => toMap(true));                     // after the menu has closed
+  });
+  if (location.hash === '#metro' && phone()) addEventListener('load', () => toMap(false));
+
+  // Web and design: paint the train.
+  all('[data-paint]').forEach(b => b.addEventListener('click', () => {
+    b.closest('.paint').style.setProperty('--paint', b.dataset.paint);
+    train.style.setProperty('--train-paint', b.dataset.paint);
+    all('[data-paint]').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+  }));
 
   const mapHint = hint.textContent;
   function wording() {
