@@ -57,7 +57,8 @@
         if (track.getPointAtLength(mid).x < x) lo = mid; else hi = mid;
       }
       // The next stop sits past the end of the finished track.
-      return {button, at:Math.max(lo, length + x - track.getPointAtLength(length).x)};
+      const end = track.getPointAtLength(length).x;
+      return {button, at:x > end ? length + x - end : lo};
     }).sort((a, b) => a.at - b.at);
     lines[id] = {track, length, stops, point};
   }
@@ -111,7 +112,7 @@
   let follow = true;                         // off while a visitor is moving the map themselves
   let camX = 0, camY = 0;                    // how far the map has slid left and up
   const far = () => zoom < .6;
-  function zoomed(on) { hint.hidden = on; root.classList.toggle('is-zoomed', on); if (root.classList.toggle('is-far', far()) !== wasFar) { wasFar = far(); if (hintText) hintText(); } }
+  function zoomed(on) { hint.hidden = on; root.classList.toggle('is-zoomed', on); if (root.classList.toggle('is-far', far()) !== wasFar) { wasFar = far(); if (hintText) { hintText(); hug(); } } }
   let wasFar = false, hintText = null;
   function measure() { size.w = map.offsetWidth; size.h = map.offsetHeight; size.cw = scroller.clientWidth; size.ch = scroller.clientHeight; }
   function glide(on) {                       // keep the map on its own layer only while it moves
@@ -279,12 +280,25 @@
     b.textContent = big;
     button.replaceChildren(a, b);
   }
+  // A name on two lines leaves its white box too wide, so the box is drawn in to the words.
+  function hug() {
+    const name = $('.metro-station[aria-current] b'), words = document.createRange();
+    name.style.width = '';
+    if (far()) return;
+    words.selectNodeContents(name);
+    const lines = [...words.getClientRects()], scale = name.getBoundingClientRect().width / name.offsetWidth;
+    if (new Set(lines.map(r => Math.round(r.top))).size < 2) return;
+    const css = getComputedStyle(name), wide = Math.max(...lines.map(r => r.right)) - Math.min(...lines.map(r => r.left));
+    name.style.width = Math.ceil(wide / scale + 1 + (css.boxSizing === 'border-box' ? parseFloat(css.paddingLeft) + parseFloat(css.paddingRight) : 0)) + 'px';
+  }
   function show() {
     const {stops} = lines[line], current = stops[index].button;
     for (const b of buttons) {
       b.tabIndex = b === current ? 0 : -1;
       if (b === current) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      b.querySelector('b').style.width = '';
     }
+    hug();
     for (const article of articles) article.hidden = article.id !== 'stop-' + current.dataset.station;
     dialog.setAttribute('aria-label', current.querySelector('b').textContent + ' station');
     const rows = stops.slice(index, index + 3).map((s, i) => {
