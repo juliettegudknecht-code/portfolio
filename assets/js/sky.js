@@ -14,39 +14,6 @@
   dock();
   mobile.addEventListener('change', dock);
 
-  const stops = all('.career-flight button');
-  function highlight() {
-    const selected = $('.tl-node[aria-selected=true]').id;
-    stops.forEach(btn => btn.setAttribute('aria-pressed', String(selected === 'tln-'+btn.dataset.stop)));
-  }
-  const observer = new MutationObserver(highlight);
-  observer.observe($('.tl-track'), {subtree:true, attributes:true, attributeFilter:['aria-selected']});
-  highlight();
-  all('[data-stop]').forEach(btn => btn.addEventListener('click', e => {
-    e.preventDefault();
-    const id = btn.dataset.stop;
-    $('.tl-filter[data-cat=all]').click();
-    $('#tln-'+id).click();
-    const pane = $('#tld-'+id);
-    pane.tabIndex = -1;
-    pane.focus({preventScroll:true});
-    const target = btn.tagName === 'A' ? $('#work') : $('.career-flight');
-    (innerHeight < 690 ? pane : target).scrollIntoView({block:'start'});
-  }));
-  if ('IntersectionObserver' in window) {
-    const fly = new IntersectionObserver(entries => {
-      if (!entries[0].isIntersecting) return;
-      fly.disconnect();
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches || $('html[data-a11y~=motion]')) return;
-      const motion = $('.traveler animateMotion');
-      if (motion.beginElement) {
-        $('.traveler').style.visibility='visible';
-        motion.beginElement();
-      }
-    });
-    fly.observe($('.career-flight'));
-  }
-
   const normalize = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'');
   const inputs = [$('#query'), $('#topic'), $('#kind')];
   const records = all('.library .pub').map(article => {

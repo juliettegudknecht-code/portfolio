@@ -17,10 +17,12 @@ assets/
   css/
     base.css                        fonts, color variables, resets, typography
     components.css                  hero, case studies, sections, folders, timeline, dark starfield theme
+    metro.css                       station vault, system map, arrival board, station pop-ups
     responsive.css                  tablet and mobile adjustments (loads last)
   js/
-    main.js                         tabs, career timeline, dialogs, scrollspy, and music
+    main.js                         dialogs, scrollspy, and music
     accessibility.js                accessibility panel, settings persisted to localStorage
+    metro.js                        train, map zoom, console, station pop-ups and links
     animations.js                   scroll reveal and starfield
   images/                           photos and the nebula background
   fonts/                            Atkinson Hyperlegible and Bricolage Grotesque (woff2)
@@ -45,6 +47,7 @@ The panel in the corner offers reduced motion, plain language, larger text, high
 
 - [Atkinson Hyperlegible](https://brailleinstitute.org/freefont) by the Braille Institute
 - [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) by Mathieu Triay
+- [Special Gothic](https://github.com/alistairmccready/Special-Gothic), [Martian Mono](https://github.com/evilmartians/mono) and Doto, all under the SIL Open Font License
 - Photos are my own. The nebula background texture was generated with an AI image tool and sits behind a hand-drawn star field.
 
 (c) 2026 Juliette Gudknecht. Views my own.

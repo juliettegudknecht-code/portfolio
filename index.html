@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" class="show-intro">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juliette Gudknecht · Federal Data Scientist</title>
 <meta name="description" content="Juliette Gudknecht is a federal data scientist on the HUD team that calculates about $5 billion in annual grant allocations under formulas set by Congress. At the U.S. Department of Education, she co-managed 12 national data collections and oversaw more than $20 million a year in grants.">
-<meta name="theme-color" content="#fafaf8">
+<meta name="theme-color" content="#1c0d1b">
 <link rel="canonical" href="https://juliettegud.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23ec5fa8'/%3E%3Cstop offset='0.55' stop-color='%239b6bd8'/%3E%3Cstop offset='1' stop-color='%234f92c4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M6 34 C 10 31 12.5 30 15.5 28 C 19 25.5 22 23 25 20.5' fill='none' stroke='url(%23g)' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='6' cy='34' r='3' fill='%23ec5fa8'/%3E%3Ccircle cx='15.5' cy='28' r='2.8' fill='%239b6bd8'/%3E%3Cg transform='translate(28 15) rotate(45)'%3E%3Cpath d='M-1.6 5.5 C -1.1 9 1.1 9 1.6 5.5 Z' fill='%23ec5fa8'/%3E%3Cpath d='M-3.4 1.8 L-5.7 6.3 L-3.1 5.3 Z M3.4 1.8 L5.7 6.3 L3.1 5.3 Z' fill='none' stroke='%2324252b' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M0 -9 C 2.5 -6.8 3.6 -2.2 3.4 3 C 3.3 4.6 2.2 5.7 0 5.7 C -2.2 5.7 -3.3 4.6 -3.4 3 C -3.6 -2.2 -2.5 -6.8 0 -9 Z' fill='%23fff' stroke='%2324252b' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='0' cy='-2.2' r='1.8' fill='none' stroke='%2324252b' stroke-width='1.7'/%3E%3C/g%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -95,10 +95,6 @@
   main .tl-arrow { background:#24497e; color:white; }
   main .contact-box .btn.primary {background:#24497e; color:white;}
   main section :focus-visible {outline:3px solid #9f4266; outline-offset:3px;}
-  main .sec-label::after, .featured-heading h2::after {
-    content:""; display:inline-block; width:36px; height:30px; margin-left:.22em;
-    background:center/contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2030%22%3E%3Cpath%20transform%3D%22translate(11%2017)%20scale(1)%22%20fill%3D%22%23d79b37%22%20d%3D%22M0-12Q1-1%2010%200Q1%201%200%2012Q-1%201-10%200Q-1-1%200-12Z%22%2F%3E%3Cpath%20transform%3D%22translate(26%207)%20scale(0.5)%22%20fill%3D%22%234773a3%22%20d%3D%22M0-12Q1-1%2010%200Q1%201%200%2012Q-1%201-10%200Q-1-1%200-12Z%22%2F%3E%3Cpath%20transform%3D%22translate(29%2023)%20scale(0.3)%22%20fill%3D%22%23cf795f%22%20d%3D%22M0-12Q1-1%2010%200Q1%201%200%2012Q-1%201-10%200Q-1-1%200-12Z%22%2F%3E%3C%2Fsvg%3E");
-  }
   .launchpad { display:flex; align-items:end; justify-content:space-between; margin-top:2rem; }
   .launchpad .neighborhood {margin:0 0 -1px; width:min(46%,270px);}
   .launch { width:min(52%,300px); min-height:44px; padding:0; background:none; border:none; cursor:pointer; }
@@ -162,7 +158,8 @@
 </style>
 <style media="print">.launchpad,.sky-map,.neighborhood,.cassiopeia {display:none}</style>
 <link rel="stylesheet" href="assets/css/sky.css?v=20261224">
-<script defer src="assets/js/sky.js"></script>
+<script defer src="assets/js/sky.js?v=20261225"></script>
+<script defer src="assets/js/metro.js?v=20261225"></script>
 <style media="screen">
   .hero h1 {font-weight:490;letter-spacing:-.043em;line-height:1.01}
   .hero .lede {font-size:clamp(1.03rem,1.4vw,1.16rem);line-height:1.57;max-width:50ch;text-wrap:pretty}
@@ -172,7 +169,6 @@
   .hero .stats .stat span {line-height:1.42;display:block;margin-top:.4rem;text-wrap:pretty}
   .hero .stats {align-items:start}
   .wrap h2.sec-label,.wrap .featured-heading h2 {font-weight:500;letter-spacing:-.032em;line-height:1.12;text-wrap:balance}
-  main .sec-label::after,.featured-heading h2::after {width:.6em;height:.6em;margin-left:.15em;vertical-align:middle}
   .case-grid .case-copy h3,.case-grid .case-dashboard-title {font:500 clamp(1.55rem,2.5vw,2.2rem)/1.15 var(--display);letter-spacing:-.025em;text-wrap:balance;margin:0 0 .85rem}
   .case-grid .case-copy p,.case-grid .case-highlights li,.library .pub .authors {font-size:1rem;line-height:1.6;text-wrap:pretty}
   .case-grid .case-study.case-primary {align-items:center}
@@ -288,6 +284,7 @@
     #intro .intro-skip { bottom: 6px; }
   }
 </style>
+<link rel="stylesheet" href="assets/css/metro.css?v=20261225">
 </head>
 <body>
 <div id="hf-atmos" aria-hidden="true"><div class="hf-neb"></div><div class="hf-scrim"></div></div>
@@ -453,73 +450,6 @@
   </defs>
 </svg>
 
-<div id="intro" role="presentation">
-  <svg class="intro-bg" viewBox="0 0 100 52" aria-hidden="true" focusable="false"><path d="M10 44 C 34 36 44 17 60 21 C 78 25.5 82 8 92 6" fill="none" stroke="url(#introGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-  <div class="intro-stage">
-    <svg class="intro-art" viewBox="-4 0 340 190" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="introGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#9c3352"></stop>
-          <stop offset="0.35" stop-color="#4f7fb3"></stop>
-          <stop offset="0.7" stop-color="#6fa8dc"></stop>
-          <stop offset="1" stop-color="#7d8df0"></stop>
-        </linearGradient>
-        <clipPath id="igclip"><rect class="ig-cliprect" x="38" y="10" width="0" height="116"></rect></clipPath>
-      </defs>
-      <g class="ig-axes" fill="none" stroke="#8a8c92" stroke-width="2.5" stroke-linecap="round">
-        <path pathLength="1" d="M33 22 C30.5 58 32 94 29.8 128 C29.2 143 30.6 158 30 167.2 C29.8 169.2 30.6 169 32.2 168.4 C70 166.6 108 169 148 167.4 C192 165.8 238 168.6 276 167 C288 166.4 298 167.2 305 166.5"></path>
-      </g>
-      <g fill="none" stroke="#8a8c92" stroke-width="2" stroke-linecap="round">
-        <path class="ig-tick ig-tick1" pathLength="1" d="M25.5 63 L34 62.2"></path>
-        <path class="ig-tick ig-tick2" pathLength="1" d="M25 100.4 L33.6 99.8"></path>
-        <path class="ig-tick ig-tick3" pathLength="1" d="M25.8 136.2 L34.2 135.8"></path>
-      </g>
-      <g transform="translate(16 0)">
-      <g class="ig-bar ig-bar1">
-        <path d="M54 166.5 C53.5 153 53.9 141 54.8 128 C62 124.4 94.7 124.5 103.1 127.9 C103.9 142 104.5 154 104 166 C94.2 167.4 61.5 167.2 54 166.5 Z" fill="rgba(138, 40, 70,0.16)"></path>
-        <path d="M51 168 L50.4 132 C50.2 128 52.7 125.7 56.2 125.9 L98.4 125.1 C101.9 124.9 104.6 127.4 104.2 130.9 L105.6 168" fill="none" stroke="#8a2846" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
-      </g>
-      <g class="ig-bar ig-bar2">
-        <path d="M124 166.5 C123.5 153 123.9 141 124.8 95 C132 91.4 164.7 91.5 173.1 94.9 C173.9 142 174.5 154 174 166 C164.2 167.4 131.5 167.2 124 166.5 Z" fill="rgba(61, 104, 150,0.16)"></path>
-        <path d="M121 168 L120.4 99 C120.2 95 122.7 92.7 126.2 92.9 L168.4 92.1 C171.9 91.9 174.6 94.4 174.2 97.9 L175.6 168" fill="none" stroke="#3d6896" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
-      </g>
-      <g class="ig-bar ig-bar3">
-        <path d="M194 166.5 C193.5 153 193.9 141 194.8 57 C202 53.4 234.7 53.5 243.1 56.9 C243.9 142 244.5 154 244 166 C234.2 167.4 201.5 167.2 194 166.5 Z" fill="rgba(63,122,176,0.16)"></path>
-        <path d="M191 168 L190.4 61 C190.2 57 192.7 54.7 196.2 54.9 L238.4 54.1 C241.9 53.9 244.6 56.4 244.2 59.9 L245.6 168" fill="none" stroke="#3f7ab0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
-      </g>
-      <text class="ig-num ig-num1" x="79" y="147" text-anchor="middle" fill="#8a2846">12</text>
-      <text class="ig-num ig-num2" x="149" y="113" text-anchor="middle" fill="#3d6896">79</text>
-      <text class="ig-num ig-num3" x="219" y="76" text-anchor="middle" fill="#3f7ab0">1,200</text>
-      <text class="ig-lab ig-lab1" x="79" y="178" text-anchor="middle"><tspan x="79" y="178">academic </tspan><tspan x="79" dy="1.08em">publications</tspan></text>
-      <text class="ig-lab ig-lab2" x="149" y="178" text-anchor="middle">citations</text>
-      <text class="ig-lab ig-lab3" x="219" y="178" text-anchor="middle"><tspan x="219" y="178">keynote </tspan><tspan x="219" dy="1.08em">audience</tspan></text>
-      </g>
-      <path class="ig-trail" clip-path="url(#igclip)" d="M45 109 C 72 99 98 90 124 81.5 C 142 75.5 154 65 171 55.5 C 187 46.5 205 39.5 223 31.5 C 235 26.5 245 23.5 253 21.8" fill="none" stroke="#4a76a8" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round"></path>
-      <g class="ig-dots" aria-hidden="true">
-        <circle class="ig-dot ig-d1" cx="56" cy="109" r="2.4" fill="#8a2846"></circle>
-        <circle class="ig-dot ig-d2" cx="77" cy="94" r="2.8" fill="#3d6896"></circle>
-        <circle class="ig-dot ig-d3" cx="99" cy="93" r="2.4" fill="#3f7ab0"></circle>
-        <circle class="ig-dot ig-d4" cx="122" cy="77" r="3.0" fill="#8a2846"></circle>
-        <circle class="ig-dot ig-d5" cx="146" cy="75" r="2.5" fill="#3d6896"></circle>
-        <circle class="ig-dot ig-d6" cx="168" cy="52" r="2.9" fill="#3f7ab0"></circle>
-        <circle class="ig-dot ig-d7" cx="193" cy="49" r="2.4" fill="#8a2846"></circle>
-        <circle class="ig-dot ig-d8" cx="214" cy="31" r="2.8" fill="#3d6896"></circle>
-        <circle class="ig-dot ig-d9" cx="238" cy="28" r="2.5" fill="#3f7ab0"></circle>
-        <circle class="ig-dot ig-dlast" cx="131" cy="49" r="3.4" fill="#8a2846"></circle>
-      </g>
-      <g transform="translate(258 6) scale(0.75)"><g class="ig-markwrap"><g transform="translate(19 13) rotate(45) scale(1.5)"><g class="ig-rocket"><path d="M-1.4 5 C -1 8 1 8 1.4 5 Z" fill="#9c3352"></path><path d="M-3 1.6 L-5 5.6 L-2.8 4.7 Z M3 1.6 L5 5.6 L2.8 4.7 Z" fill="none" stroke="#b5546d" stroke-width="1.6" stroke-linejoin="round"></path><path d="M0 -8 C 2.2 -6 3.2 -2 3 2.6 C 2.9 4 2 5 0 5 C -2 5 -2.9 4 -3 2.6 C -3.2 -2 -2.2 -6 0 -8 Z" fill="#1a2142" stroke="#24252b" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="0" cy="-2" r="1.6" fill="none" stroke="#8fb0d3" stroke-width="1.5"></circle></g></g></g></g>
-      <g class="ig-plane"><path d="M0 0 L20 -8 L10 7 L7 1 Z M20 -8 L7 1" fill="#fff" stroke="#54565e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path></g>
-      <g class="ig-pencil"><g transform="scale(0.82)"><path d="M0 0 L20 -8 L10 7 L7 1 Z M20 -8 L7 1" fill="#fff" stroke="#54565e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path></g></g>
-    </svg>
-    <div class="intro-name">Juliette Gudknecht</div>
-    <div class="intro-line">Data that counts <em>everyone</em>.</div>
-    <div class="keynote-quote">
-      <em>“The best outcomes happen when systems adapt.”</em>
-      <a href="https://www.youtube.com/watch?v=OBq8oy7y6fg&amp;t=232s">Watch my 2025 OSEP keynote</a>
-    </div>
-  </div>
-  <button class="intro-skip" id="introSkip" type="button">Skip intro</button>
-</div>
 
 <header>
   <div class="wrap header-inner">
@@ -533,11 +463,11 @@
     <button type="button" id="navToggle" aria-controls="navigation" aria-expanded="false">Menu</button>
     <div class="header-right" id="navigation">
       <nav class="site" aria-label="Site">
-        <a href="#featured-work">Highlights</a>
+        <a href="#metro">Map</a>
         <a href="#about">About</a>
-        <a href="#work">Experience</a>
-        <a href="#publications">Research</a>
-        <a href="#speaking">Speaking</a>
+        <a href="#stop-skills">Skills</a>
+        <a href="#stop-library">Research</a>
+        <a href="#stop-keynote">Speaking</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -553,30 +483,16 @@
         <div class="hero-copy">
           <h1>Juliette <br>Gudknecht</h1>
           <p class="role-line">Federal data scientist</p>
-      <p class="lede">I help federal agencies allocate billions of dollars in grant funding accurately. At HUD, I am part of the team that calculates about $5 billion in annual grants under formulas set by Congress. At the U.S. Department of Education, I co-managed 12 national data collections and oversaw more than $20 million a year in grants.</p>
+      <p class="lede">Welcome aboard. I help federal agencies allocate billions of dollars in grant funding accurately. At HUD, I am part of the team that calculates about $5 billion in annual grants under formulas set by Congress. At the U.S. Department of Education, I co-managed 12 national data collections and oversaw more than $20 million a year in grants.</p>
       <p class="byline">MS in Applied Statistics, Columbia University · 12 academic publications</p>
       <div class="actions">
-        <a class="btn primary" href="#featured-work">See highlights</a>
+        <a class="btn primary" href="#metro">Board the train</a>
         <a class="btn" href="https://www.linkedin.com/in/juliettegudknecht/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="https://scholar.google.com/citations?user=ddCdV7wAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
         <a class="btn" href="Juliette-Gudknecht-Resume.pdf?v=20261224c" download>Résumé (PDF)</a>
       </div>
         </div>
         <div class="hero-visual">
-          <svg class="sky-map" viewBox="0 0 600 490" fill="none" aria-hidden="true">
-            <g stroke="currentColor" opacity=".48">
-              <circle cx="300" cy="245" r="239" stroke-dasharray="2 6"/>
-              <ellipse cx="300" cy="245" rx="314" ry="104" transform="rotate(-26 300 245)"/>
-              <ellipse cx="300" cy="245" rx="272" ry="157" transform="rotate(37 300 245)" opacity=".6"/>
-            </g>
-            <g fill="currentColor">
-              <path transform="translate(45 115) scale(1.2)" fill="#d79b37" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z"/><path transform="translate(80 84) scale(0.7)" fill="#4773a3" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z"/><path transform="translate(27 214) scale(0.6)" fill="#cf795f" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z"/><path transform="translate(72 324) scale(1.3)" fill="#d79b37" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z"/><path transform="translate(48 396) scale(0.7)" fill="#4773a3" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z"/><path transform="translate(542 387) scale(1)" fill="#cf795f" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z"/><path transform="translate(534 70) scale(1.4)" fill="#d79b37" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z"/><path transform="translate(510 116) scale(0.6)" fill="#4773a3" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z"/><path transform="translate(571 311) scale(0.7)" fill="#cf795f" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z"/><path transform="translate(105 20) scale(0.9)" fill="#d79b37" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z"/><path transform="translate(480 39) scale(0.9)" fill="#4773a3" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12Z"/><circle cx="61" cy="245" r="3"/><circle cx="539" cy="245" r="3"/>
-              <circle cx="36" cy="295" r="2"/><circle cx="570" cy="202" r="2"/>
-              <circle cx="73" cy="138" r="2"/><circle cx="550" cy="343" r="2"/>
-              <path d="M55 160q1 13 11 14-10 1-11 14-1-13-11-14 10-1 11-14M563 271q1 10 9 11-8 1-9 11-1-10-9-11 8-1 9-11"/>
-              <circle cx="568" cy="98" r="9"/><circle cx="568" cy="98" r="14" fill="none" stroke="currentColor" opacity=".5"/>
-            </g>
-          </svg>
           <figure class="hero-photo">
             <img src="assets/images/juliette-gudknecht-delivering-the-osep-leadershi.jpg" alt="Juliette Gudknecht delivering the OSEP Leadership Conference keynote" width="500" height="625">
           </figure>
@@ -619,121 +535,967 @@
     </div>
   </div>
 
-  <section id="featured-work" class="featured-work reveal">
-    <div class="wrap">
-      <div class="featured-heading">
-        <div>
-          <h2>Highlights</h2>
+  <section id="metro" class="metro" aria-labelledby="metroTitle">
+    <div class="vault">
+      <div class="wrap">
+        <div class="pylon">
+          <h2 id="metroTitle">System map</h2>
+          <p>Three lines and 25 stations cover my work so far. Choose a station and step off when the doors open.</p>
+          <p class="pylon-note">About 7 years in service: 8 internships, 2 full-time federal roles, 2 research roles, 2 leadership roles.</p>
+          <div class="metro-lines" role="group" aria-label="Choose a line" hidden>
+            <button type="button" data-line="p" aria-pressed="false"><span class="roundel line-p" aria-hidden="true">PL</span><span><b>Plum Line</b> Federal service</span></button>
+            <button type="button" data-line="l" aria-pressed="false"><span class="roundel line-l" aria-hidden="true">LC</span><span><b>Lilac Line</b> Research</span></button>
+            <button type="button" data-line="k" aria-pressed="false"><span class="roundel line-k" aria-hidden="true">PK</span><span><b>Pink Line</b> Advocacy</span></button>
+          </div>
         </div>
-        <p>Selected results from my federal work. At HUD, I support housing and community development grant programs. At the Department of Education, I co-managed the special education data that states report each year.</p>
-      </div>
-
-      <div class="case-grid">
-        <article class="case-study case-primary housing">
-          <div class="case-copy"><h3>Months of lead time on $5 billion in HUD grants</h3>
-            <p>Our team applies formulas set by Congress to calculate about $5 billion in annual grants across six programs. Our preliminary estimates gave HUD leaders months to review potential funding changes before allocation deadlines.</p>
-          </div>
-          <div class="case-copy">
-            <ul class="case-highlights">
-              <li>Developed and implemented Python code that produced preliminary estimates for all six programs.</li>
-              <li>Develop a Python model that estimates annual allocations in minutes for grantees across all 50 states, D.C., and U.S. territories.</li>
-              <li>Automated monthly reports for field office leaders, replacing manual compilation of about 200 data points from 10 sources.</li>
-              <li>Design accessible dashboards and apps so regional and field offices can track program performance independently.</li>
-              <li>Developing, with HUD senior leaders, a machine learning model that flags grant spending delays a quarter in advance so communities can use funds before they expire.</li>
-            </ul>
-            <a class="case-link" href="#work" data-stop="13">Explore my work at HUD</a>
-          </div>
-        </article>
-        <article class="case-study case-primary">
-          <div class="case-visual case-photo">
-            <img src="assets/images/juliette-gudknecht-outside-the-u-s-department-of.jpg" alt="Juliette Gudknecht outside the U.S. Department of Education" width="720" height="720">
-          </div>
-          <div class="case-copy">
-            <h3 class="case-visual-title">Automated Excel output for 77 national data products</h3>
-            <p>As the IDEA Section 618 data steward, I co-managed 12 national data collections covering more than 8 million children and students with disabilities. I led two of them, Discipline and Personnel.</p>
-            <p>Each year, I validated state submissions and prepared the published tables on school discipline and special education staffing.</p>
-            <ul class="case-highlights">
-              <li>Automated the Excel output and data checks in Python for about 400 tabs across 77 national data products.</li>
-              <li>Built reusable data checks and Section 508 reporting templates adopted across OSEP.</li>
-              <li>Calculated the IDEA GPRA performance measures the Department used in its Congressional Justification.</li>
-              <li>Oversaw 15 grants totaling more than $20 million a year, including as lead project officer for the Weiss Center.</li>
-              <li>Rated Exceptional Results Achieved, the highest of four levels, in both of my annual reviews.</li>
-            </ul>
-            <a class="case-link" href="https://data.ed.gov/dataset/idea-section-618-data-products-state-level-data-files" target="_blank" rel="noopener">See the public data files</a>
-          </div>
-        </article>
-
-        <article class="case-study case-primary housing">
-          <div class="case-copy"><h3>Leadership</h3>
-            <p>I have led national data collections, overseen more than $20 million a year in grants, founded a nonprofit, and co‑chaired an international youth network.</p>
-          </div>
-          <div class="case-copy">
-            <ul class="case-highlights">
-              <li>Led national Discipline and Personnel reporting, two collections where the role required one. Set reporting requirements, validated state submissions, and documented the tables.</li>
-              <li>Managed a national grant competition that awarded $20 million for a special education fiscal data center. Led the review panel for a second competition.</li>
-              <li>Oversaw 15 grants totaling more than $20 million a year. Served as lead project officer for the Weiss Center.</li>
-              <li>Founded and lead a 501(c)(3), the Autism &amp; Neurodivergency Advocacy Association. Co-organized Neurodiversity Awareness Day with Columbia University for more than 300 attendees.</li>
-              <li>Earned the Inclusive Education Co-Chair role in UNESCO’s SDG 4 Youth &amp; Student Network from more than 1,500 applicants. Led training sessions on disability inclusion.</li>
-              <li>Delivered the OSEP Leadership Conference keynote to 1,200 people alongside the Assistant Secretary at her invitation, and the keynote at the City University of New York’s 2026 Neurodiversity Conference.</li>
-            </ul>
-            <a class="case-link" href="#work">See every role</a>
-          </div>
-        </article>
-
-        <article class="case-study case-fastfacts">
-          <div class="case-copy">
-            <h3>OSEP Fast Facts</h3>
-            <p>I co-authored four issues of OSEP Fast Facts.</p>
-            <p>Each issue addressed one question about special education with charts and a brief explanation.</p>
-            <p>Topics included IDEA’s 50th anniversary, the Annual Report to Congress, and disability categories.</p>
-            <a class="case-link" href="https://sites.ed.gov/idea/osep-fast-facts/" target="_blank" rel="noopener">Read the Fast Facts</a>
-          </div>
-        </article>
-
-        <article class="case-study case-dashboard">
-          <h3 class="case-dashboard-title">One dashboard for all 12 IDEA Section 618 collections</h3>
-          <div class="idea-constellation" role="group" aria-label="The 12 IDEA Section 618 data collections">
-            <span class="constellation-part part-b" aria-hidden="true">Part B</span>
-            <span class="constellation-part part-c" aria-hidden="true">Part C</span>
-            <svg class="constellation-lines" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <path d="M58 78 L150 48 L248 75 L360 43 L470 83 L538 145 L420 170 L300 150 L248 75 M300 150 L350 230 L500 255 M300 150 L220 255 L100 230 M100 230 L220 255 L350 230 L500 255"></path>
-            </svg>
-            <button class="idea-star" type="button" data-collection="b-child-count" style="--x:10%;--y:26%;--delay:.2s" aria-label="Part B Child Count" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-star2"></use></svg><span class="idea-star-label">B Child Count</span></button>
-            <button class="idea-star" type="button" data-collection="b-environments" style="--x:25%;--y:16%;--delay:1.1s" aria-label="Part B Educational Environments" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-star2"></use></svg><span class="idea-star-label">B Educational Environments</span></button>
-            <button class="idea-star is-lead" type="button" data-collection="b-personnel" style="--x:41.5%;--y:25%;--delay:.5s" aria-label="Part B Personnel, a collection Juliette led" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-star2"></use></svg><span class="idea-star-label">B Personnel · led</span></button>
-            <button class="idea-star" type="button" data-collection="b-exiting" style="--x:60%;--y:14%;--delay:1.8s" aria-label="Part B Exiting" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-star2"></use></svg><span class="idea-star-label">B Exiting</span></button>
-            <button class="idea-star is-lead" type="button" data-collection="b-discipline" style="--x:78%;--y:28%;--delay:.9s" aria-label="Part B Discipline, a collection Juliette led" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-star2"></use></svg><span class="idea-star-label">B Discipline · led</span></button>
-            <button class="idea-star" type="button" data-collection="b-assessment" style="--x:89.5%;--y:48%;--delay:2.2s" aria-label="Part B Assessment" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-star2"></use></svg><span class="idea-star-label label-left">B Assessment</span></button>
-            <button class="idea-star" type="button" data-collection="b-disputes" style="--x:70%;--y:57%;--delay:1.4s" aria-label="Part B Dispute Resolution" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-star2"></use></svg><span class="idea-star-label">B Dispute Resolution</span></button>
-            <button class="idea-star" type="button" data-collection="b-moe-ceis" style="--x:50%;--y:50%;--delay:2.7s" aria-label="Part B Maintenance of Effort Reduction and Coordinated Early Intervening Services" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-star2"></use></svg><span class="idea-star-label">B MOE Reduction &amp; CEIS</span></button>
-            <button class="idea-star" type="button" data-collection="c-child-count" style="--x:17%;--y:77%;--delay:1.7s" aria-label="Part C Child Count" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-star2"></use></svg><span class="idea-star-label">C Child Count</span></button>
-            <button class="idea-star" type="button" data-collection="c-settings" style="--x:37%;--y:85%;--delay:.7s" aria-label="Part C Settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-star2"></use></svg><span class="idea-star-label">C Settings</span></button>
-            <button class="idea-star" type="button" data-collection="c-exiting" style="--x:58%;--y:77%;--delay:2.5s" aria-label="Part C Exiting" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-star2"></use></svg><span class="idea-star-label">C Exiting</span></button>
-            <button class="idea-star" type="button" data-collection="c-disputes" style="--x:83%;--y:85%;--delay:1.2s" aria-label="Part C Dispute Resolution" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-star2"></use></svg><span class="idea-star-label label-left">C Dispute Resolution</span></button>
-            <span class="constellation-note">12 public collections · Discipline and Personnel highlighted</span>
-          </div>
-          <div class="case-copy">
-            <p>I integrated more than 700 source files into one dashboard covering 16,742 districts.</p>
-            <p>I presented the prototype to the Acting Assistant Secretary for Special Education and Rehabilitative Services.</p>
-            <p>Users can start with national trends, then look up a state, county, or school district.</p>
-          </div>
-        </article>
       </div>
     </div>
+    <div class="metro-ui" hidden>
+      <div class="metro-frame">
+        <div class="metro-scroll">
+          <div class="metro-map" role="toolbar" aria-label="Stations. Use the arrow keys to move along a line and Enter to open a station.">
+            <svg viewBox="0 0 1320 375" aria-hidden="true" focusable="false">
+              <path class="metro-future" d="M1180 198H1280"/>
+              <path class="metro-track line-l" id="track-l" d="M55 97H261Q281 97 295 111L350 166Q364 180 384 180H386Q406 180 420 166L475 111Q489 97 509 97H945"/>
+              <path class="metro-track line-k" id="track-k" d="M150 299H936Q956 299 970 285L1025 230Q1039 216 1059 216H1061Q1081 216 1095 230L1150 285Q1164 299 1184 299H1230"/>
+              <path class="metro-track line-p" id="track-p" d="M55 198H1180"/>
+              <path class="metro-streak"/>
+              <circle class="metro-dot" cx="55" cy="198" r="9.5"/>
+              <circle class="metro-dot" cx="158" cy="198" r="9.5"/>
+              <circle class="metro-dot" cx="263" cy="198" r="9.5"/>
+              <circle class="metro-dot" cx="385" cy="189" r="18"/><circle class="metro-dot" cx="385" cy="189" r="9"/>
+              <circle class="metro-dot" cx="505" cy="198" r="9.5"/>
+              <circle class="metro-dot" cx="612" cy="198" r="9.5"/>
+              <circle class="metro-dot" cx="720" cy="198" r="9.5"/>
+              <circle class="metro-dot" cx="828" cy="198" r="9.5"/>
+              <circle class="metro-dot" cx="930" cy="198" r="9.5"/>
+              <circle class="metro-dot" cx="1060" cy="207" r="18"/><circle class="metro-dot" cx="1060" cy="207" r="9"/>
+              <circle class="metro-dot" cx="1180" cy="198" r="9.5"/>
+              <circle class="metro-dot" cx="55" cy="97" r="9.5"/>
+              <circle class="metro-dot" cx="152" cy="97" r="9.5"/>
+              <circle class="metro-dot" cx="245" cy="97" r="9.5"/>
+              <circle class="metro-dot" cx="575" cy="97" r="9.5"/>
+              <circle class="metro-dot" cx="695" cy="97" r="9.5"/>
+              <circle class="metro-dot" cx="810" cy="97" r="9.5"/>
+              <circle class="metro-dot" cx="945" cy="97" r="9.5"/>
+              <circle class="metro-dot" cx="150" cy="299" r="9.5"/>
+              <circle class="metro-dot" cx="280" cy="299" r="9.5"/>
+              <circle class="metro-dot" cx="410" cy="299" r="9.5"/>
+              <circle class="metro-dot" cx="540" cy="299" r="9.5"/>
+              <circle class="metro-dot" cx="670" cy="299" r="9.5"/>
+              <circle class="metro-dot" cx="800" cy="299" r="9.5"/>
+              <circle class="metro-dot" cx="1230" cy="299" r="9.5"/>
+              <circle class="metro-dot is-future" cx="1280" cy="198" r="9.5"/>
+            <g class="metro-train">
+              <g class="car"><path class="body" d="M-22 9Q-22-12-6-12H20V12H-19Q-22 12-22 9Z"/><path class="stripe" d="M-21 4H20V8.5H-21Z"/><path class="glass" d="M-18-1Q-17-8-9-8H-7V-1ZM-3-8H5V-1H-3ZM9-8H16V-1H9Z"/></g>
+              <g class="car"><path class="body" d="M-20-12H20V12H-20Z"/><path class="stripe" d="M-20 4H20V8.5H-20Z"/><path class="glass" d="M-16-8H-8V-1H-16ZM-4-8H4V-1H-4ZM8-8H16V-1H8Z"/></g>
+              <g class="car"><path class="body" d="M22 9Q22-12 6-12H-20V12H19Q22 12 22 9Z"/><path class="stripe" d="M21 4H-20V8.5H21Z"/><path class="glass" d="M18-1Q17-8 9-8H7V-1ZM3-8H-5V-1H3ZM-9-8H-16V-1H-9Z"/></g>
+            </g>
+            </svg>
+            <button type="button" class="metro-station below" data-station="visa" data-lines="p" data-year="2020–21" style="--x:4.17%;--y:52.80%" tabindex="-1" aria-haspopup="dialog"><b>U.S. Embassy Singapore</b><small>2020–21</small></button>
+            <button type="button" class="metro-station below" data-station="odni" data-lines="p" data-year="2021–22" style="--x:11.97%;--y:52.80%" tabindex="-1" aria-haspopup="dialog"><b>National Intelligence</b><small>2021–22</small></button>
+            <button type="button" class="metro-station below" data-station="goddard" data-lines="p" data-year="2022" style="--x:19.92%;--y:52.80%" tabindex="-1" aria-haspopup="dialog"><b>NASA Goddard</b><small>2022</small></button>
+            <button type="button" class="metro-station below is-transfer" data-station="ies" data-lines="pl" data-year="2022–24" style="--x:29.17%;--y:52.80%" tabindex="-1" aria-haspopup="dialog"><b>Education · IES</b><small>2022–24</small></button>
+            <button type="button" class="metro-station below" data-station="state" data-lines="p" data-year="2023–24" style="--x:38.26%;--y:52.80%" tabindex="-1" aria-haspopup="dialog"><b>State Dept.</b><small>2023–24</small></button>
+            <button type="button" class="metro-station below" data-station="osep" data-lines="p" data-year="2025–26" style="--x:46.36%;--y:52.80%" tabindex="-1" aria-haspopup="dialog"><b>Education · OSEP</b><small>2025–26</small></button>
+            <button type="button" class="metro-station below" data-station="dashboard" data-lines="p" data-year="2025–26" style="--x:54.55%;--y:52.80%" tabindex="-1" aria-haspopup="dialog"><b>IDEA dashboard</b><small>2025–26</small></button>
+            <button type="button" class="metro-station below" data-station="fastfacts" data-lines="p" data-year="2025–26" style="--x:62.73%;--y:52.80%" tabindex="-1" aria-haspopup="dialog"><b>Fast Facts</b><small>2025–26</small></button>
+            <button type="button" class="metro-station below" data-station="leadership" data-lines="p" data-year="2021–now" style="--x:70.45%;--y:52.80%" tabindex="-1" aria-haspopup="dialog"><b>Leadership</b><small>2021–now</small></button>
+            <button type="button" class="metro-station above is-transfer" data-station="keynote" data-lines="pk" data-year="2025" style="--x:80.30%;--y:52.80%" tabindex="-1" aria-haspopup="dialog"><b>OSEP keynote</b><small>2025</small></button>
+            <button type="button" class="metro-station above" data-station="hud" data-lines="p" data-year="2026–now" style="--x:89.39%;--y:52.80%" tabindex="-1" aria-haspopup="dialog"><b>HUD</b><small>2026–now</small></button>
+            <button type="button" class="metro-station above" data-station="kepler" data-lines="l" data-year="2019–20" style="--x:4.17%;--y:25.87%" tabindex="-1" aria-haspopup="dialog"><b>NASA Kepler</b><small>2019–20</small></button>
+            <button type="button" class="metro-station above" data-station="leda" data-lines="l" data-year="2020–21" style="--x:11.52%;--y:25.87%" tabindex="-1" aria-haspopup="dialog"><b>Leda Health</b><small>2020–21</small></button>
+            <button type="button" class="metro-station above" data-station="geisinger" data-lines="l" data-year="2021" style="--x:18.56%;--y:25.87%" tabindex="-1" aria-haspopup="dialog"><b>Geisinger</b><small>2021</small></button>
+            <button type="button" class="metro-station above" data-station="columbia" data-lines="l" data-year="2021–24" style="--x:43.56%;--y:25.87%" tabindex="-1" aria-haspopup="dialog"><b>Columbia research</b><small>2021–24</small></button>
+            <button type="button" class="metro-station above" data-station="education" data-lines="l" data-year="2018–23" style="--x:52.65%;--y:25.87%" tabindex="-1" aria-haspopup="dialog"><b>Education</b><small>2018–23</small></button>
+            <button type="button" class="metro-station above" data-station="skills" data-lines="l" data-year="Tools and methods" style="--x:61.36%;--y:25.87%" tabindex="-1" aria-haspopup="dialog"><b>Skills</b><small>Tools and methods</small></button>
+            <button type="button" class="metro-station above" data-station="library" data-lines="l" data-year="Search all 16 works" style="--x:71.59%;--y:25.87%" tabindex="-1" aria-haspopup="dialog"><b>Research library</b><small>Search all 16 works</small></button>
+            <button type="button" class="metro-station below" data-station="authentic" data-lines="k" data-year="2020–24" style="--x:11.36%;--y:79.73%" tabindex="-1" aria-haspopup="dialog"><b>Authentic Social</b><small>2020–24</small></button>
+            <button type="button" class="metro-station below" data-station="nonprofit" data-lines="k" data-year="2021–now" style="--x:21.21%;--y:79.73%" tabindex="-1" aria-haspopup="dialog"><b>Autism advocacy</b><small>2021–now</small></button>
+            <button type="button" class="metro-station below" data-station="unesco" data-lines="k" data-year="2023–25" style="--x:31.06%;--y:79.73%" tabindex="-1" aria-haspopup="dialog"><b>UNESCO</b><small>2023–25</small></button>
+            <button type="button" class="metro-station below" data-station="un" data-lines="k" data-year="2024" style="--x:40.91%;--y:79.73%" tabindex="-1" aria-haspopup="dialog"><b>United Nations</b><small>2024</small></button>
+            <button type="button" class="metro-station below" data-station="books" data-lines="k" data-year="2024" style="--x:50.76%;--y:79.73%" tabindex="-1" aria-haspopup="dialog"><b>Picture books</b><small>2024</small></button>
+            <button type="button" class="metro-station below" data-station="awards" data-lines="k" data-year="2021–24" style="--x:60.61%;--y:79.73%" tabindex="-1" aria-haspopup="dialog"><b>Awards &amp; press</b><small>2021–24</small></button>
+            <button type="button" class="metro-station below" data-station="campus" data-lines="k" data-year="2023–26" style="--x:93.18%;--y:79.73%" tabindex="-1" aria-haspopup="dialog"><b>Campus talks</b><small>2023–26</small></button>
+            <span class="metro-station above is-future" style="--x:96.36%;--y:52.80%"><b>Next stop</b><small>Under construction</small></span>
+          </div>
+        </div>
+        <div class="metro-zoom" role="group" aria-label="Map zoom">
+          <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+          <button type="button" data-zoom="out" aria-label="Zoom out">&minus;</button>
+          <button type="button" data-zoom="all">Whole map</button>
+        </div>
+      </div>
+      <div class="platform">
+        <div class="edge-lights" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="board">
+            <table><thead><tr><th scope="col">Line</th><th scope="col">Station</th><th scope="col">Years</th><th scope="col">Stops</th></tr></thead><tbody></tbody></table>
+          </div>
+          <div class="metro-controls">
+            <button type="button" class="metro-open">Open the doors</button>
+            <button type="button" class="metro-ride">Ride this line</button>
+            <button type="button" class="metro-prev">Previous stop</button>
+            <button type="button" class="metro-next">Next stop</button>
+          </div>
+          <form class="console" autocomplete="off">
+            <p class="console-ask" id="consoleAsk">Where would you like to go? Choose a destination, then press Enter.</p>
+            <div class="console-picks" role="group" aria-labelledby="consoleAsk">
+              <button type="button" data-code='open("hud")'>See my current job</button>
+              <button type="button" data-code='ride("plum")'>Ride my federal career</button>
+              <button type="button" data-code='ride("lilac")'>Ride my research</button>
+              <button type="button" data-code='ride("pink")'>Ride my advocacy</button>
+              <button type="button" data-code="surprise()">Surprise me</button>
+            </div>
+            <div class="console-log" role="log" aria-label="Console output"></div>
+            <label><span aria-hidden="true">&gt;&gt;&gt;</span><input type="text" aria-label="Type a command to drive the train" spellcheck="false" autocapitalize="none" enterkeyhint="go"><button type="submit" class="console-enter" disabled>Enter &#8629;</button></label>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="metro-stops">
+      <article id="stop-visa">
+        <header class="station-sign">
+          <h2><span class="roundel line-p" aria-hidden="true">PL</span><span>U.S. Embassy Singapore</span></h2>
+<pre class="record"><b>visa</b> = Station(
+    <i>line</i>=<q>Plum</q>,
+    <i>role</i>=<q>Data Science Intern</q>,
+    <i>agency</i>=<q>U.S. Department of State · Singapore Embassy</q>,
+    <i>dates</i>=<q>2020 to 2021</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">The Plum Line starts here, with an internship at the U.S. Embassy in Singapore.</p>
+<div class="tl-pane">
+
+
+
+<ul><li>Automated data collection with a web scraper and coded a neural network to predict visa application outcomes.</li></ul>
+</div><p>After building the data scraper and the model that predicted visa application outcomes, I led the intern team that validated the model.</p>
+        </div>
+      </article>
+      <article id="stop-odni">
+        <header class="station-sign">
+          <h2><span class="roundel line-p" aria-hidden="true">PL</span><span>National Intelligence</span></h2>
+<pre class="record"><b>odni</b> = Station(
+    <i>line</i>=<q>Plum</q>,
+    <i>role</i>=<q>Intern</q>,
+    <i>agency</i>=<q>Office of the Director of National Intelligence</q>,
+    <i>dates</i>=<q>2021 to 2022</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">Next stop: helping the intelligence community recruit and support autistic professionals.</p>
+<div class="tl-pane">
+
+
+
+<ul><li>Co-designed Autism at Work to help the intelligence community recruit autistic professionals and support them as they started their new roles.</li></ul>
+</div>
+        </div>
+      </article>
+      <article id="stop-goddard">
+        <header class="station-sign">
+          <h2><span class="roundel line-p" aria-hidden="true">PL</span><span>NASA Goddard</span></h2>
+<pre class="record"><b>goddard</b> = Station(
+    <i>line</i>=<q>Plum</q>,
+    <i>role</i>=<q>Data Science / Analytics Intern</q>,
+    <i>agency</i>=<q>NASA · Goddard Space Flight Center</q>,
+    <i>dates</i>=<q>2022</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">Doors open at Goddard, where I built dashboards for Hubble and a NASA podcast.</p>
+<div class="shots shots-one photo-in"><button aria-label="View photo: At NASA's Goddard Space Flight Center." class="shot photo photo-link" type="button"><svg aria-hidden="true" class="photo-ico" focusable="false" viewbox="0 0 24 24"><use href="#d-camera"></use></svg><img alt="Juliette Gudknecht at the NASA Goddard Space Flight Center." height="720" src="assets/images/juliette-gudknecht-at-the-nasa-goddard-space-fli.jpg" width="720"/><span class="shot-cap">At NASA's Goddard Space Flight Center.</span></button></div><div class="tl-pane">
+
+
+
+<ul><li>Built dashboards for the Hubble team, including a social media dashboard in R and Google Data Studio. Used ARIMA models to forecast social media trends.</li><li>Developed a dashboard so NASA’s <em>Curious Universe</em> team could compare episode performance and track audience growth. My name appears in the episode credits.</li></ul>
+</div><div class="project">
+
+<div class="pbody">
+<h3>Curious Universe Podcast Analytics</h3>
+<div class="org">NASA · Goddard</div>
+<p>I built a dashboard for NASA’s <em>Curious Universe</em> podcast so the team could see how each episode performed and track audience growth. I am named in the episode credits.</p>
+<div class="plink plink-multi"><span class="plink-label">Episodes that credit me:</span> <a href="https://www.nasa.gov/podcasts/curious-universe/the-search-for-life-are-we-alone/" rel="noopener" target="_blank">The Search for Life: Are We Alone?</a> · <a href="https://www.nasa.gov/podcasts/curious-universe/mysteries-of-the-moon/" rel="noopener" target="_blank">Mysteries of the Moon</a> · <a href="https://www.nasa.gov/podcasts/curious-universe/how-to-grow-plants-in-space/" rel="noopener" target="_blank">How to Grow Plants in Space</a> · <a href="https://www.nasa.gov/podcasts/curious-universe/up-and-away-with-sounding-rockets/" rel="noopener" target="_blank">Up &amp; Away with Sounding Rockets</a></div>
+</div>
+</div><div class="project">
+
+<div class="pbody">
+<h3>Hubble Social Analytics</h3>
+<div class="org">NASA</div>
+<p>I built the Hubble team’s social media dashboard in R and Google Data Studio. I used ARIMA models to forecast trends.</p>
+</div>
+</div>
+        </div>
+      </article>
+      <article id="stop-ies">
+        <header class="station-sign">
+          <h2><span class="roundel line-p" aria-hidden="true">PL</span><span class="roundel line-l" aria-hidden="true">LC</span><span>Education · IES</span></h2>
+<pre class="record"><b>ies</b> = Station(
+    <i>line</i>=<q>Plum + Lilac</q>,
+    <i>role</i>=<q>Intern</q>,
+    <i>agency</i>=<q>U.S. Department of Education, Institute of Education Sciences</q>,
+    <i>dates</i>=<q>2022 to 2024</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">Transfer here between federal service and research. My work at IES was both.</p>
+<div class="tl-pane">
+
+
+
+<ul><li>Analyzed restricted-use NAEP data at IES to study students’ reading habits.</li><li>Completed the final six months of my two-year ED internship at OSEP, where I later returned full time.</li></ul>
+<div class="plink"><a href="https://ies.ed.gov/learn/blog/grateful-our-interns-2022-23-data-science-interns-ncer-and-ncser" rel="noopener" target="_blank">Read the IES intern spotlight</a></div>
+</div><div class="project">
+
+<div class="pbody">
+<h3>Out-of-School Reading Habits of Autistic Students</h3>
+<div class="org">Poster at the Institute of Education Sciences (IES) · with Matthew Zajic</div>
+<p>I used latent profile analysis to identify patterns in how autistic eighth graders spent their reading time outside school, drawing on restricted-use NAEP data from 810 students.</p>
+<div class="shots shots-one">
+<button aria-label="View larger: the IES poster" class="shot" type="button"><img alt="Poster: Examining Out-of-School Reading Habits Among Autistic 8th-Grade Students, a latent profile analysis of NAEP data" height="720" loading="lazy" src="assets/images/poster-examining-out-of-school-reading-habits-am.jpg" width="960"/><span class="shot-cap">The poster</span></button>
+</div>
+</div>
+</div>
+        </div>
+      </article>
+      <article id="stop-state">
+        <header class="station-sign">
+          <h2><span class="roundel line-p" aria-hidden="true">PL</span><span>State Dept.</span></h2>
+<pre class="record"><b>state</b> = Station(
+    <i>line</i>=<q>Plum</q>,
+    <i>role</i>=<q>International Disability Rights Intern</q>,
+    <i>agency</i>=<q>U.S. Department of State</q>,
+    <i>dates</i>=<q>2023 to 2024</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">Step off here for international disability rights.</p>
+<div class="tl-pane">
+
+
+
+<ul><li>Partnered with diplomats and public affairs staff to explain the work of the Office of International Disability Rights to the public.</li></ul>
+</div>
+        </div>
+      </article>
+      <article id="stop-osep">
+        <header class="station-sign">
+          <h2><span class="roundel line-p" aria-hidden="true">PL</span><span>Education · OSEP</span></h2>
+<pre class="record"><b>osep</b> = Station(
+    <i>line</i>=<q>Plum</q>,
+    <i>role</i>=<q>Data Analyst (Education Program Specialist)</q>,
+    <i>agency</i>=<q>U.S. Department of Education, Office of Special Education Programs</q>,
+    <i>dates</i>=<q>January 2025 to October 2026</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">This is a major station. I co-managed 12 national data collections here.</p>
+<article class="case-study case-primary">
+<div class="case-visual case-photo">
+<img alt="Juliette Gudknecht outside the U.S. Department of Education" height="720" src="assets/images/juliette-gudknecht-outside-the-u-s-department-of.jpg" width="720"/>
+</div>
+<div class="case-copy">
+<h3 class="case-visual-title">Automated Excel output for 77 national data products</h3>
+<p>As the IDEA Section 618 data steward, I co-managed 12 national data collections covering more than 8 million children and students with disabilities. I led two of them, Discipline and Personnel.</p>
+<p>Each year, I validated state submissions and prepared the published tables on school discipline and special education staffing.</p>
+
+
+</div>
+</article><div class="tl-pane">
+
+
+
+<p class="desc">As the IDEA Section 618 data steward, I co-managed 12 national data collections covering more than 8 million children and students with disabilities. Those data helped inform roughly $15 billion a year in IDEA formula funding. I was rated Exceptional Results Achieved, the highest of four levels, in both of my annual reviews.</p>
+<ul>
+<li>Led national Discipline reporting for 2023–24 and 2024–25 and Personnel reporting for 2024–25. Set reporting requirements, validated state submissions, reviewed which values to suppress, and documented the tables. Published the 2023–24 Discipline data on ED’s Open Data Platform.</li>
+<li>Automated the Excel output and data checks for about 400 tabs across 77 national data products using Python. Built Section 508 reporting templates that colleagues across OSEP adopted.</li>
+<li>Integrated more than 700 source files into one IDEA dashboard covering 16,742 districts. Presented the prototype to the Acting Assistant Secretary for Special Education and Rehabilitative Services.</li>
+<li>Managed a national grant competition that awarded $20 million for a special education fiscal data center, and proposed statistical checks to make reviewers’ scores easier to defend. Led the review panel for a second competition.</li>
+<li>Oversaw 15 grants totaling more than $20 million a year: 13 personnel development grants and two national data centers. Served as co-project officer for the Center for IDEA Fiscal Reporting and lead project officer for the Weiss Center, where I reviewed the center’s accessibility work.</li>
+<li>Built OSEP’s first national dataset of monitoring findings by extracting 327 findings from 79 reports across 28 states and reporting entities.</li>
+</ul>
+<div class="plink">National data centers I worked with: <a href="https://cifr.wested.org/partners/" rel="noopener" target="_blank">CIFR</a> and the <a href="https://www.weissta.org" rel="noopener" target="_blank">Weiss Center</a></div>
+<details>
+<summary>More highlights</summary>
+<ul>
+<li>Co-authored four OSEP Fast Facts releases, including the IDEA 50th anniversary edition. Supplied Section 618 data for the IDEA Annual Report to Congress.</li>
+<li>Supported the Assessment and MOE/CEIS collections and contributed to Exiting, Child Count, and Educational Environments.</li>
+<li>Represented OSEP on the EDFacts Data Governance Board and the Office of Planning, Evaluation and Policy Development’s Data Literacy Workgroup.</li>
+<li>Helped states prepare their submissions by holding office hours with the IDC and DaSy technical assistance centers and making 15 follow-up calls with states before the collections closed.</li>
+<li>Calculated IDEA GPRA performance measures in Python for ED’s Congressional Justification.</li>
+<li>Delivered the OSEP Leadership Conference keynote to 1,200 people alongside the Assistant Secretary at her invitation. Also spoke at DaSy and the Center for IDEA Fiscal Reporting.</li>
+<li>Served on the Federal Interagency Working Group on Autism. Started an autism workgroup with a colleague at the National Center for Special Education Research.</li>
+<li>Wrote a review template and an AI-assisted review prompt that project officers used for annual grant performance reports.</li>
+</ul>
+</details>
+</div><div class="project">
+
+<div class="pbody">
+<h3>IDEA Section 618 Data Collections</h3>
+<div class="org">U.S. Department of Education, Office of Special Education Programs</div>
+<p>I validated state-submitted data and published tables on school discipline and special education staffing. I also reviewed MOE/CEIS, Assessment, and Part C Child Count data for accuracy and accessibility.</p>
+<div class="plink"><a href="https://data.ed.gov/dataset/idea-section-618-data-products-state-level-data-files" rel="noopener" target="_blank">See the collections on ED’s Open Data Platform</a></div>
+</div>
+</div><div class="project">
+
+<div class="pbody">
+<h3>Python QC &amp; Automation Toolkit</h3>
+<div class="org">U.S. Department of Education, Office of Special Education Programs</div>
+<p>I wrote Python scripts that read scoring reports and flagged errors for review. The division also adopted the Section 508 reporting templates I developed.</p>
+</div>
+</div>
+        </div>
+      </article>
+      <article id="stop-dashboard">
+        <header class="station-sign">
+          <h2><span class="roundel line-p" aria-hidden="true">PL</span><span>IDEA dashboard</span></h2>
+<pre class="record"><b>dashboard</b> = Station(
+    <i>line</i>=<q>Plum</q>,
+    <i>years</i>=<q>2025–26</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">All 12 collections arrive at this platform.</p>
+<article class="case-study case-dashboard">
+<h3 class="case-dashboard-title">One dashboard for all 12 IDEA Section 618 collections</h3>
+<div aria-label="The 12 IDEA Section 618 data collections" class="idea-constellation" role="group">
+<span aria-hidden="true" class="constellation-part part-b">Part B</span>
+<span aria-hidden="true" class="constellation-part part-c">Part C</span>
+<svg aria-hidden="true" class="constellation-lines" focusable="false" preserveaspectratio="none" viewbox="0 0 600 300">
+<path d="M58 78 L150 48 L248 75 L360 43 L470 83 L538 145 L420 170 L300 150 L248 75 M300 150 L350 230 L500 255 M300 150 L220 255 L100 230 M100 230 L220 255 L350 230 L500 255"></path>
+</svg>
+<button aria-haspopup="dialog" aria-label="Part B Child Count" class="idea-star" data-collection="b-child-count" style="--x:10%;--y:26%;--delay:.2s" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><use href="#d-star2"></use></svg><span class="idea-star-label">B Child Count</span></button>
+<button aria-haspopup="dialog" aria-label="Part B Educational Environments" class="idea-star" data-collection="b-environments" style="--x:25%;--y:16%;--delay:1.1s" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><use href="#d-star2"></use></svg><span class="idea-star-label">B Educational Environments</span></button>
+<button aria-haspopup="dialog" aria-label="Part B Personnel, a collection Juliette led" class="idea-star is-lead" data-collection="b-personnel" style="--x:41.5%;--y:25%;--delay:.5s" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><use href="#d-star2"></use></svg><span class="idea-star-label">B Personnel · led</span></button>
+<button aria-haspopup="dialog" aria-label="Part B Exiting" class="idea-star" data-collection="b-exiting" style="--x:60%;--y:14%;--delay:1.8s" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><use href="#d-star2"></use></svg><span class="idea-star-label">B Exiting</span></button>
+<button aria-haspopup="dialog" aria-label="Part B Discipline, a collection Juliette led" class="idea-star is-lead" data-collection="b-discipline" style="--x:78%;--y:28%;--delay:.9s" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><use href="#d-star2"></use></svg><span class="idea-star-label">B Discipline · led</span></button>
+<button aria-haspopup="dialog" aria-label="Part B Assessment" class="idea-star" data-collection="b-assessment" style="--x:89.5%;--y:48%;--delay:2.2s" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><use href="#d-star2"></use></svg><span class="idea-star-label label-left">B Assessment</span></button>
+<button aria-haspopup="dialog" aria-label="Part B Dispute Resolution" class="idea-star" data-collection="b-disputes" style="--x:70%;--y:57%;--delay:1.4s" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><use href="#d-star2"></use></svg><span class="idea-star-label">B Dispute Resolution</span></button>
+<button aria-haspopup="dialog" aria-label="Part B Maintenance of Effort Reduction and Coordinated Early Intervening Services" class="idea-star" data-collection="b-moe-ceis" style="--x:50%;--y:50%;--delay:2.7s" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><use href="#d-star2"></use></svg><span class="idea-star-label">B MOE Reduction &amp; CEIS</span></button>
+<button aria-haspopup="dialog" aria-label="Part C Child Count" class="idea-star" data-collection="c-child-count" style="--x:17%;--y:77%;--delay:1.7s" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><use href="#d-star2"></use></svg><span class="idea-star-label">C Child Count</span></button>
+<button aria-haspopup="dialog" aria-label="Part C Settings" class="idea-star" data-collection="c-settings" style="--x:37%;--y:85%;--delay:.7s" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><use href="#d-star2"></use></svg><span class="idea-star-label">C Settings</span></button>
+<button aria-haspopup="dialog" aria-label="Part C Exiting" class="idea-star" data-collection="c-exiting" style="--x:58%;--y:77%;--delay:2.5s" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><use href="#d-star2"></use></svg><span class="idea-star-label">C Exiting</span></button>
+<button aria-haspopup="dialog" aria-label="Part C Dispute Resolution" class="idea-star" data-collection="c-disputes" style="--x:83%;--y:85%;--delay:1.2s" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><use href="#d-star2"></use></svg><span class="idea-star-label label-left">C Dispute Resolution</span></button>
+<span class="constellation-note">12 public collections · Discipline and Personnel highlighted</span>
+</div>
+<div class="case-copy">
+<p>I integrated more than 700 source files into one dashboard covering 16,742 districts.</p>
+<p>I presented the prototype to the Acting Assistant Secretary for Special Education and Rehabilitative Services.</p>
+<p>Users can start with national trends, then look up a state, county, or school district.</p>
+</div>
+</article><p>I built this dashboard so users can compare years, look up a district’s NCES locale, and trace each figure to its source. It covers all 12 collections and 16,742 districts.</p><div class="project">
+
+<div class="pbody">
+<h3>Disability Dots</h3>
+<div class="org">Personal project · public IDEA Section 618 data</div>
+<p>I used animated dots to show how many students with disabilities the national IDEA figures represent.</p>
+<div class="plink"><button class="pw-open" id="ddOpen" type="button">View the live project</button></div>
+</div>
+</div>
+        </div>
+      </article>
+      <article id="stop-fastfacts">
+        <header class="station-sign">
+          <h2><span class="roundel line-p" aria-hidden="true">PL</span><span>Fast Facts</span></h2>
+<pre class="record"><b>fastfacts</b> = Station(
+    <i>line</i>=<q>Plum</q>,
+    <i>years</i>=<q>2025–26</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">A short stop: one question per issue, answered with charts.</p>
+<article class="case-study case-fastfacts">
+<div class="case-copy">
+
+<p>I co-authored four issues of OSEP Fast Facts.</p>
+<p>Each issue addressed one question about special education with charts and a brief explanation.</p>
+<p>Topics included IDEA’s 50th anniversary, the Annual Report to Congress, and disability categories.</p>
+<a class="case-link" href="https://sites.ed.gov/idea/osep-fast-facts/" rel="noopener" target="_blank">Read the Fast Facts</a>
+</div>
+</article><div class="project">
+
+<div class="pbody">
+<h3>IDEA Annual Report to Congress</h3>
+<div class="org">U.S. Department of Education, Office of Special Education Programs</div>
+<p>As part of the team that prepared the report, I supplied the Section 618 data Congress uses to track special education nationwide.</p>
+<div class="plink"><a href="https://sites.ed.gov/idea/files/47th-ARC-for-IDEA.pdf" rel="noopener" target="_blank">Read the 47th Annual Report to Congress (PDF)</a></div>
+</div>
+</div>
+        </div>
+      </article>
+      <article id="stop-leadership">
+        <header class="station-sign">
+          <h2><span class="roundel line-p" aria-hidden="true">PL</span><span>Leadership</span></h2>
+<pre class="record"><b>leadership</b> = Station(
+    <i>line</i>=<q>Plum</q>,
+    <i>years</i>=<q>2021–now</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">Step off here for the work I have led, in government and beyond it.</p>
+<article class="case-study case-primary housing">
+<div class="case-copy">
+<p>I have led national data collections, overseen more than $20 million a year in grants, founded a nonprofit, and co‑chaired an international youth network.</p>
+</div>
+<div class="case-copy">
+<ul class="case-highlights">
+<li>Led national Discipline and Personnel reporting, two collections where the role required one. Set reporting requirements, validated state submissions, and documented the tables.</li>
+<li>Managed a national grant competition that awarded $20 million for a special education fiscal data center. Led the review panel for a second competition.</li>
+<li>Oversaw 15 grants totaling more than $20 million a year. Served as lead project officer for the Weiss Center.</li>
+<li>Founded and lead a 501(c)(3), the Autism &amp; Neurodivergency Advocacy Association. Co-organized Neurodiversity Awareness Day with Columbia University for more than 300 attendees.</li>
+<li>Earned the Inclusive Education Co-Chair role in UNESCO’s SDG 4 Youth &amp; Student Network from more than 1,500 applicants. Led training sessions on disability inclusion.</li>
+<li>Delivered the OSEP Leadership Conference keynote to 1,200 people alongside the Assistant Secretary at her invitation, and the keynote at the City University of New York’s 2026 Neurodiversity Conference.</li>
+</ul>
+
+</div>
+</article>
+        </div>
+      </article>
+      <article id="stop-keynote">
+        <header class="station-sign">
+          <h2><span class="roundel line-p" aria-hidden="true">PL</span><span class="roundel line-k" aria-hidden="true">PK</span><span>OSEP keynote</span></h2>
+<pre class="record"><b>keynote</b> = Station(
+    <i>line</i>=<q>Plum + Pink</q>,
+    <i>years</i>=<q>2025</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">Transfer here between federal service and advocacy. This keynote was both.</p>
+<p class="section-note">I speak on public data, accessibility, and neurodiversity.</p><div class="talks">
+<div class="talk talk-video" data-start="232" data-yt="OBq8oy7y6fg">
+<button aria-label="Play video: OSEP Leadership Conference keynote" class="vplay" type="button"><img alt="Juliette Gudknecht co-delivering the OSEP Leadership Conference keynote" loading="lazy" src="assets/images/juliette-gudknecht-co-delivering-the-osep-leader.jpg"/><svg aria-hidden="true" class="playmark" focusable="false" viewbox="0 0 48 48"><path d="M24 4.6 C13.5 4.8 4.9 13.4 5.1 24.2 C5.3 34.8 13.9 43.3 24.3 43.1 C34.8 42.9 43.3 34.3 43.1 23.8 C42.9 13.2 34.4 4.4 24 4.6 Z" fill="rgba(24, 20, 24, 0.55)" stroke="#fff" stroke-width="2.2"></path><path d="M19.6 15.8 L33.4 24 L19.6 32.2 Z" fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-width="1.5"></path></svg></button>
+<span class="talk-title">OSEP Leadership Conference keynote</span>
+<span class="talk-desc">The Assistant Secretary invited me to give the keynote alongside her.</span>
+<span class="a11y-cap">Image: Juliette Gudknecht co-delivering the OSEP Leadership Conference keynote.</span>
+</div>
+<div class="talk-note-card"><b>More recent federal talks</b>An autism awareness presentation to the full Office of Special Education Programs, a fiscal-data event with 11 states for the Center for IDEA Fiscal Reporting, the DaSy Institute, and an AI session for my division.</div>
+</div><div class="project">
+
+<div class="pbody">
+<h3>Accessibility at a National Conference</h3>
+<div class="org">U.S. Department of Education, Office of Special Education Programs</div>
+<p>I helped design the autism-friendly accessibility guide, the sensory guide, and the on-site sensory room. I also reviewed about 45 session proposals for accessibility.</p>
+</div>
+</div><p class="invite"><a href="mailto:juliettegudknecht14@gmail.com?subject=Speaking%20invitation">Email me</a> about a keynote, panel, or workshop.</p>
+        </div>
+      </article>
+      <article id="stop-hud">
+        <header class="station-sign">
+          <h2><span class="roundel line-p" aria-hidden="true">PL</span><span>HUD</span></h2>
+<pre class="record"><b>hud</b> = Station(
+    <i>line</i>=<q>Plum</q>,
+    <i>role</i>=<q>Data Scientist</q>,
+    <i>agency</i>=<q>U.S. Department of Housing and Urban Development</q>,
+    <i>dates</i>=<q>November 2026 to present</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">Now arriving at my current station.</p>
+<h3>Months of lead time on $5 billion in HUD grants</h3><p>Our team applies formulas set by Congress to calculate about $5 billion in annual grants across six programs. Our preliminary estimates gave HUD leaders months to review potential funding changes before allocation deadlines.</p><div class="tl-pane">
+
+
+
+<p class="desc">At HUD’s Office of Community Planning and Development (CPD), our team applies the funding formulas Congress sets to calculate about $5 billion in annual grant allocations across six programs (CDBG, HOME, ESG, HOPWA, HTF, and RHP). I work in the Evaluation and Analytics Division of CPD’s Office of Technology, Innovation, and Evaluation. The role combines analysis, advising CPD leadership and program offices, and leading data projects.</p>
+<ul>
+<li>Developed and implemented Python code to generate preliminary funding estimates for all six CPD formula programs. I substantially expanded the existing code while my teammates ran parallel calculations and performed quality checks. Months before allocation deadlines, our preliminary results showed program offices and HUD leaders which grantees might enter or leave the programs and where funding could rise or fall. The estimates were subject to change pending congressional appropriations.</li>
+<li>Develop a Python model that estimates annual allocations in minutes for grantees across all 50 states, D.C., and U.S. territories.</li>
+<li>Update statistical methods and check source data and calculations for inconsistencies. Identify ways to simplify the team’s review process.</li>
+<li>Design accessible Power BI dashboards and build apps in Power Apps so regional and field office staff can explore their own data and track program performance independently.</li>
+<li>Automated monthly email reports for field office leaders using Power Automate. The workflow combines about 200 data points from 10 sources, replacing manual compilation.</li>
+<li>Developing, with HUD senior leaders, a machine learning model that flags grant spending delays a quarter in advance. Early warnings could help communities use their funds before grants expire.</li>
+</ul>
+</div>
+        </div>
+      </article>
+      <article id="stop-kepler">
+        <header class="station-sign">
+          <h2><span class="roundel line-l" aria-hidden="true">LC</span><span>NASA Kepler</span></h2>
+<pre class="record"><b>kepler</b> = Station(
+    <i>line</i>=<q>Lilac</q>,
+    <i>role</i>=<q>Computational Astrophysics Researcher</q>,
+    <i>agency</i>=<q>NASA Kepler · Bloomsburg University</q>,
+    <i>dates</i>=<q>2019 to 2020</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">The Lilac Line starts with starlight.</p>
+<div class="tl-pane">
+
+
+
+<ul><li>Filled gaps in NASA’s Kepler light curves and applied Fourier transforms to search for repeating changes in stellar brightness.</li><li>Presented the findings at four conferences.</li></ul>
+</div><p>I filled gaps in Kepler’s stellar observations and applied Fourier transforms to detect repeating signals.</p>
+        </div>
+      </article>
+      <article id="stop-leda">
+        <header class="station-sign">
+          <h2><span class="roundel line-l" aria-hidden="true">LC</span><span>Leda Health</span></h2>
+<pre class="record"><b>leda</b> = Station(
+    <i>line</i>=<q>Lilac</q>,
+    <i>role</i>=<q>Data Science Intern</q>,
+    <i>agency</i>=<q>Leda Health (startup)</q>,
+    <i>dates</i>=<q>2020 to 2021</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">Next stop: a startup, and what its survey data could show.</p>
+<div class="tl-pane">
+
+
+
+<ul><li>Analyzed survey responses about sexual assault and presented findings to company leaders.</li><li>Helped build the company’s analytics system.</li></ul>
+</div>
+        </div>
+      </article>
+      <article id="stop-geisinger">
+        <header class="station-sign">
+          <h2><span class="roundel line-l" aria-hidden="true">LC</span><span>Geisinger</span></h2>
+<pre class="record"><b>geisinger</b> = Station(
+    <i>line</i>=<q>Lilac</q>,
+    <i>role</i>=<q>Data Science Intern</q>,
+    <i>agency</i>=<q>Geisinger</q>,
+    <i>dates</i>=<q>2021</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">Next stop: 90,000 patient records.</p>
+<div class="tl-pane">
+
+
+
+<ul><li>Analyzed 90,000 patient records to investigate which genetic disorders co-occur with autism.</li><li>Forecast COVID-19 trends and projected supply needs.</li></ul>
+</div><p>I ran regressions on 90,000 patient records to examine which genetic disorders co-occur with autism. I also forecast COVID-19 trends and supply needs.</p>
+        </div>
+      </article>
+      <article id="stop-columbia">
+        <header class="station-sign">
+          <h2><span class="roundel line-l" aria-hidden="true">LC</span><span>Columbia research</span></h2>
+<pre class="record"><b>columbia</b> = Station(
+    <i>line</i>=<q>Lilac</q>,
+    <i>role</i>=<q>Graduate Research Fellow</q>,
+    <i>agency</i>=<q>Teachers College, Columbia University</q>,
+    <i>dates</i>=<q>2021 to 2024</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">Step off here for my research on autism and special education.</p>
+<div class="tl-pane">
+
+
+
+<ul><li>Applied quantitative and qualitative methods to study autism and special education at Teachers College.</li><li>Co-authored a study in <em>Autism</em> comparing person-first and identity-first language in abstracts from 11 autism journals.</li><li>Co-authored a study in <em>Exceptional Children</em> that used latent class analysis to identify patterns in autistic students’ special education goals and examine how they varied with demographic and developmental factors.</li></ul>
+</div>
+        </div>
+      </article>
+      <article id="stop-education">
+        <header class="station-sign">
+          <h2><span class="roundel line-l" aria-hidden="true">LC</span><span>Education</span></h2>
+<pre class="record"><b>education</b> = Station(
+    <i>line</i>=<q>Lilac</q>,
+    <i>years</i>=<q>2018–23</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">Every line needs a training yard. These were mine.</p>
+<div class="folder folder-edu">
+<div class="folder-body">
+<div class="diplomas">
+<div class="dip">
+<span aria-hidden="true" class="pv pv-violet dip-v"><svg class="doodle" focusable="false" viewbox="0 0 24 24"><use href="#d-diploma"></use></svg></span>
+<div class="dip-body">
+<b>MS, Applied Statistics</b>
+<span>Columbia University · 2021–2023</span>
+<div class="plink edu-plink"><a href="https://www.tc.columbia.edu/human-development/news/stories/hud-student-spotlight-juliette-gudknecht-/" rel="noopener" target="_blank">Read the Teachers College student spotlight</a></div>
+</div>
+</div>
+<div class="dip">
+<span aria-hidden="true" class="pv pv-blue dip-v"><svg class="doodle" focusable="false" viewbox="0 0 24 24"><use href="#d-diploma"></use></svg></span>
+<div class="dip-body">
+<b>BA, Physics &amp; Data Science</b>
+<span>Bloomsburg University · 2018–2021</span>
+<div class="plink edu-plink"><a href="https://www.commonwealthu.edu/news/data-science-opening-doors-real-world-impact" rel="noopener" target="_blank">Read the Commonwealth University news feature</a></div>
+</div>
+</div>
+<div class="dip">
+<span aria-hidden="true" class="pv pv-amber dip-v"><svg class="doodle" focusable="false" viewbox="0 0 24 24"><use href="#d-cap"></use></svg></span>
+<div class="dip-body">
+<b>Summer Program, Physics</b>
+<span>Princeton University</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+        </div>
+      </article>
+      <article id="stop-skills">
+        <header class="station-sign">
+          <h2><span class="roundel line-l" aria-hidden="true">LC</span><span>Skills</span></h2>
+<pre class="record"><b>skills</b> = Station(
+    <i>line</i>=<q>Lilac</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">The equipment I run on, from Python to Power BI.</p>
+<div class="skill-path">
+<svg aria-hidden="true" class="skill-route" focusable="false" preserveaspectratio="none" viewbox="0 0 120 760">
+<path d="M60 8 C 25 92, 93 150, 60 226 C 27 302, 92 375, 59 452 C 29 525, 90 620, 60 750" pathlength="1"></path>
+<g class="skill-rocket-traveler">
+<circle class="skill-rocket-glow" cx="0" cy="0" r="17"></circle>
+<g transform="translate(-12 -12)"><use href="#d-rocket"></use></g>
+</g>
+</svg>
+<article class="skill-stop stop-meaning">
+<span aria-hidden="true" class="skill-dot"></span>
+<svg aria-hidden="true" class="doodle skill-mark c-berry" focusable="false" viewbox="0 0 24 24"><use href="#d-glass"></use></svg>
+<h3>Keep the meaning intact.</h3>
+<p>I write data dictionaries, validate submissions, and document suppression decisions.</p>
+</article>
+<article class="skill-stop stop-repeat">
+<span aria-hidden="true" class="skill-dot"></span>
+<svg aria-hidden="true" class="doodle skill-mark c-violet" focusable="false" viewbox="0 0 24 24"><use href="#d-snake"></use></svg>
+<h3>Automate what repeats.</h3>
+<p>I use Python, R, SQL, SAS, and SPSS for statistical modeling, time series forecasting, machine learning, and automated data checks, and Power Automate for scheduled reporting.</p>
+<div aria-hidden="true" class="skill-toolmarks">
+<img alt="" class="skill-toolmark logo-python" height="33" src="assets/images/python-logo.svg" width="110"/>
+<img alt="" class="skill-toolmark logo-r" height="33" src="assets/images/r-logo.svg" width="43"/>
+</div>
+</article>
+<article class="skill-stop stop-clear">
+<span aria-hidden="true" class="skill-dot"></span>
+<svg aria-hidden="true" class="doodle skill-mark c-blue" focusable="false" viewbox="0 0 24 24"><use href="#d-chart"></use></svg>
+<h3>Show the data clearly.</h3>
+<p>I build dashboards in Power BI, Looker, and Excel and apps in Power Apps, and I present the findings to the people who rely on them.</p>
+<div aria-hidden="true" class="skill-toolmarks">
+<img alt="" class="skill-toolmark logo-powerbi" height="35" src="assets/images/powerbi-logo.svg" width="26"/>
+<img alt="" class="skill-toolmark logo-excel" height="31" src="assets/images/excel-logo.svg" width="35"/>
+<img alt="" class="skill-toolmark logo-looker" height="32" src="assets/images/looker-logo.svg" width="32"/>
+</div>
+</article>
+<article class="skill-stop stop-access">
+<span aria-hidden="true" class="skill-dot"></span>
+<svg aria-hidden="true" class="doodle skill-mark c-amber" focusable="false" viewbox="0 0 24 24"><use href="#d-person"></use></svg>
+<h3>Build access in.</h3>
+<p>I use HTML, CSS, and JavaScript to build accessible public reports and apply Section 508 requirements.</p>
+<div aria-hidden="true" class="skill-toolmarks">
+<img alt="" class="skill-toolmark logo-html" height="33" src="assets/images/html5-logo.svg" width="33"/>
+<img alt="" class="skill-toolmark logo-css" height="33" src="assets/images/css-logo.svg" width="33"/>
+<img alt="" class="skill-toolmark logo-javascript" height="33" src="assets/images/javascript-logo.svg" width="33"/>
+</div>
+</article>
+<article class="skill-stop stop-lead">
+<span aria-hidden="true" class="skill-dot"></span>
+<svg aria-hidden="true" class="doodle skill-mark c-berry" focusable="false" viewbox="0 0 24 24"><use href="#d-flag"></use></svg>
+<h3>Lead the work.</h3>
+<p>I have led two national data collections, managed a national grant competition, and founded a nonprofit. I set requirements, coordinate across offices, and keep work on schedule.</p>
+</article>
+</div>
+        </div>
+      </article>
+      <article id="stop-library">
+        <header class="station-sign">
+          <h2><span class="roundel line-l" aria-hidden="true">LC</span><span>Research library</span></h2>
+<pre class="record"><b>library</b> = Station(
+    <i>line</i>=<q>Lilac</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">End of the Lilac Line. All 16 works are here, and you can search them.</p>
+<div class="folder-pubs library">
+<div class="library-tools" hidden="">
+<label>Search the library<input id="query" placeholder="Title, author, journal or year" type="search"/></label>
+<label>Topic<select id="topic"><option value="">All topics</option><option>Education</option><option>Genetics</option><option>Language</option><option>Mental health</option><option>Neurodiversity</option></select></label>
+<label>Type<select id="kind"><option value="">All types</option><option>Journal articles</option><option>Books &amp; chapters</option><option>Public writing</option><option>Conference talks &amp; posters</option></select></label>
+<span id="matches" role="status"></span><button id="clearSearch" type="button">Clear filters</button>
+</div>
+<article class="pub" data-kind="Journal articles" data-topic="Mental health" id="cite-mental-health">
+<a class="pub-title" href="https://doi.org/10.1089/aut.2023.0167" rel="noopener" target="_blank">Meta-synthesis of autistic adults’ first-person perspectives about mental health-related services</a>
+<span class="authors">Andoni, Eisenhower, Gudknecht &amp; Levitt · <em>Autism in Adulthood</em> · 2026</span>
+<div class="links"><a href="#cite-mental-health">Citation link</a> <button hidden="" type="button">Copy citation</button></div>
+</article>
+<article class="pub" data-kind="Journal articles" data-topic="Education" id="cite-special-education">
+<a class="pub-title" href="https://doi.org/10.1177/00144029251331861" rel="noopener" target="_blank">Characterizing the special education goals of autistic students: Latent class analysis with demographic and developmental covariates</a>
+<span class="authors">Zajic, Gudknecht &amp; McIntyre · <em>Exceptional Children</em> · 2025</span>
+<div class="links"><a href="#cite-special-education">Citation link</a> <button hidden="" type="button">Copy citation</button></div>
+</article>
+<article class="pub" data-kind="Journal articles" data-topic="Language" id="cite-speech-divergence">
+<a class="pub-title" href="https://doi.org/10.1002/icd.70017" rel="noopener" target="_blank">The strengths of speech divergence in autistic people: Implications for assessment and support</a>
+<span class="authors">Kapp &amp; Gudknecht · <em>Infant and Child Development</em> · 2025</span>
+<div class="links"><a href="#cite-speech-divergence">Citation link</a> <button hidden="" type="button">Copy citation</button></div>
+</article>
+<article class="pub" data-kind="Journal articles" data-topic="Language" id="cite-identity-language">
+<a class="pub-title" href="https://doi.org/10.1177/13623613241241202" rel="noopener" target="_blank">Person- and identity-first language in autism research: A systematic analysis of abstracts from 11 autism journals</a>
+<span class="authors">Zajic &amp; Gudknecht · <em>Autism</em> · 2024</span>
+<div class="links"><a href="#cite-identity-language">Citation link</a> <button hidden="" type="button">Copy citation</button></div>
+</article>
+<article class="pub" data-kind="Books &amp; chapters" data-topic="Education" id="cite-equitable-education">
+<a class="pub-title" href="https://doi.org/10.4337/9781035315673.00062" rel="noopener" target="_blank">Neurodiversity movement, autistic people, and equitable education for all</a>
+<span class="authors">Kapp &amp; Gudknecht · <em>Elgar Encyclopedia of the Sociology of Education</em> · 2025</span>
+<div class="links"><a href="#cite-equitable-education">Citation link</a> <button hidden="" type="button">Copy citation</button></div>
+</article>
+<article class="pub" data-kind="Books &amp; chapters" data-topic="Neurodiversity" id="cite-together-we-roar">
+<a class="pub-title" href="https://www.amazon.com/Together-We-Roar-Short-Autism/dp/B0CX34Y9WK" rel="noopener" target="_blank">Together We Roar: A Short Story About Autism</a>
+<span class="authors">Children’s picture book · 2024</span>
+<div class="links"><a href="#cite-together-we-roar">Citation link</a> <button hidden="" type="button">Copy citation</button></div>
+</article>
+<article class="pub" data-kind="Books &amp; chapters" data-topic="Neurodiversity" id="cite-sensory-city">
+<a class="pub-title" href="https://www.amazon.com/Juliettes-Sensory-City-Processing-Differences/dp/B0D5CKL2Q4" rel="noopener" target="_blank">Juliette’s Sensory City: A Short Story About Sensory Processing Differences</a>
+<span class="authors">Children’s picture book · 2024</span>
+<div class="links"><a href="#cite-sensory-city">Citation link</a> <button hidden="" type="button">Copy citation</button></div>
+</article>
+<article class="pub" data-kind="Public writing" data-topic="Neurodiversity" id="cite-hari-srinivasan">
+<a class="pub-title" href="https://www.unesco.org/sdg4education2030/en/articles/meet-hari-autistic-minimally-speaking-multilingual-phd-student-changing-landscape-disability" rel="noopener" target="_blank">Meet Hari: an autistic, minimally-speaking multilingual PhD student changing the landscape of disability research and advocacy</a>
+<span class="authors">UNESCO Education 2030 · 2024 · an interview with Hari Srinivasan</span>
+<div class="links"><a href="#cite-hari-srinivasan">Citation link</a> <button hidden="" type="button">Copy citation</button></div>
+</article>
+<article class="pub" data-kind="Public writing" data-topic="Education" id="cite-pact-for-the-future">
+<a class="pub-title" href="https://gcedclearinghouse.org/en/node/147978" rel="noopener" target="_blank">Including Education in the Pact for the Future: An SDG 4 Youth &amp; Student Network Contribution</a>
+<span class="authors">Siddiqui, Gudknecht, Moreno Farfán &amp; Mikdhar · UNESCO · 2024</span>
+<div class="links"><a href="#cite-pact-for-the-future">Citation link</a> <button hidden="" type="button">Copy citation</button></div>
+</article>
+<article class="pub" data-kind="Public writing" data-topic="Education" id="cite-smooth-sailing">
+<a class="pub-title" href="https://ies.ed.gov/learn/blog/smooth-sailing-using-neurodiversity-paradigm-developing-positive-classrooms-experiences-autistic" rel="noopener" target="_blank">Smooth sailing using the neurodiversity paradigm: Developing positive classroom experiences for autistic students</a>
+<span class="authors">With Emily Weaver · Institute of Education Sciences blog, from my ED internship · 2023</span>
+<div class="links"><a href="#cite-smooth-sailing">Citation link</a> <button hidden="" type="button">Copy citation</button></div>
+</article>
+<article class="pub" data-kind="Conference talks &amp; posters" data-topic="Neurodiversity" id="cite-engagement">
+<span class="pub-title">Unpacking engagement in the neurodiversity movement: A latent class analysis of involvement, strengths-based perceptions, and self-advocacy</span>
+<span class="authors">Gudknecht, Mair, Gillespie-Lynch, Gurba, Rivera, Kapp &amp; Dwyer · INSAR, Seattle · 2025 · oral panel</span>
+<div class="links"><a href="#cite-engagement">Citation link</a> <button hidden="" type="button">Copy citation</button></div>
+</article>
+<article class="pub" data-kind="Conference talks &amp; posters" data-topic="Neurodiversity" id="cite-columbia-advocacy">
+<span class="pub-title">Neurodivergent at Columbia: Lessons learned from a student self-advocacy club</span>
+<span class="authors">Gudknecht, Bakhteyar &amp; Zajic · CUNY Neurodiversity Conference · 2024 · oral presentation</span>
+<div class="links"><a href="#cite-columbia-advocacy">Citation link</a> <button hidden="" type="button">Copy citation</button></div>
+</article>
+<article class="pub" data-kind="Conference talks &amp; posters" data-topic="Education" id="cite-educational-goals">
+<span class="pub-title">Characterizing the educational goals of autistic students: Latent class analysis with demographic and developmental covariates</span>
+<span class="authors">Zajic, Gudknecht &amp; McIntyre · AERA, Philadelphia · 2024 · symposium</span>
+<div class="links"><a href="#cite-educational-goals">Citation link</a> <button hidden="" type="button">Copy citation</button></div>
+</article>
+<article class="pub" data-kind="Conference talks &amp; posters" data-topic="Neurodiversity" id="cite-actuallyautistic">
+<span class="pub-title">#ActuallyAutistic: Examining autistic representation on TikTok</span>
+<span class="authors">Gudknecht, Pattammaddy &amp; Zajic · INSAR, Melbourne · 2024 · poster</span>
+<div class="links"><a href="#cite-actuallyautistic">Citation link</a> <button hidden="" type="button">Copy citation</button></div>
+</article>
+<article class="pub" data-kind="Conference talks &amp; posters" data-topic="Language" id="cite-abstracts">
+<span class="pub-title">Identity-first versus person-first language: An examination of abstracts from 11 autism research journals</span>
+<span class="authors">Gudknecht &amp; Zajic · INSAR, Stockholm · 2023 · poster</span>
+<div class="links"><a href="#cite-abstracts">Citation link</a> <button hidden="" type="button">Copy citation</button></div>
+</article>
+<article class="pub" data-kind="Conference talks &amp; posters" data-topic="Genetics" id="cite-genetics">
+<span class="pub-title">Large-scale cross-disorder study on penetrance and comorbidity of neuropsychiatric copy-number variants</span>
+<span class="authors">Linner, Oetjens, Gudknecht et al. · Behavior Genetics · 2021 · poster</span>
+<div class="links"><a href="#cite-genetics">Citation link</a> <button hidden="" type="button">Copy citation</button></div>
+</article><div class="plink panel-note"><a href="https://scholar.google.com/citations?user=ddCdV7wAAAAJ&amp;hl=en" rel="noopener" target="_blank">Google Scholar · 79 citations · h-index 4</a></div>
+<div class="plink panel-note">Both books are listed on the <a href="https://autismbooksbyautisticauthors.com/picture-books/" rel="noopener" target="_blank">Autism Books by Autistic Authors Project</a>.</div></div>
+        </div>
+      </article>
+      <article id="stop-authentic">
+        <header class="station-sign">
+          <h2><span class="roundel line-k" aria-hidden="true">PK</span><span>Authentic Social</span></h2>
+<pre class="record"><b>authentic</b> = Station(
+    <i>line</i>=<q>Pink</q>,
+    <i>role</i>=<q>Data Science Intern &amp; Neurodiversity Advisor</q>,
+    <i>agency</i>=<q>Authentic Social (startup)</q>,
+    <i>dates</i>=<q>2020 to 2024</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">The Pink Line starts at a startup.</p>
+<div class="tl-pane">
+
+
+
+<ul><li>Forecast sales growth for the startup. Later advised the team on workplace inclusion for neurodivergent employees.</li></ul>
+</div>
+        </div>
+      </article>
+      <article id="stop-nonprofit">
+        <header class="station-sign">
+          <h2><span class="roundel line-k" aria-hidden="true">PK</span><span>Autism advocacy</span></h2>
+<pre class="record"><b>nonprofit</b> = Station(
+    <i>line</i>=<q>Pink</q>,
+    <i>role</i>=<q>Founder &amp; CEO</q>,
+    <i>agency</i>=<q>Autism &amp; Neurodivergency Advocacy Association</q>,
+    <i>dates</i>=<q>2021 to present</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">Step off here for the nonprofit I founded and still lead.</p>
+<div class="tl-pane">
+
+
+
+<ul><li>Founded and lead a 501(c)(3) that advocates for neurodivergent people.</li><li>Co-organized Neurodiversity Awareness Day with Columbia University, which drew more than 300 attendees.</li></ul>
+</div>
+        </div>
+      </article>
+      <article id="stop-unesco">
+        <header class="station-sign">
+          <h2><span class="roundel line-k" aria-hidden="true">PK</span><span>UNESCO</span></h2>
+<pre class="record"><b>unesco</b> = Station(
+    <i>line</i>=<q>Pink</q>,
+    <i>role</i>=<q>Inclusive Education Co-Chair</q>,
+    <i>agency</i>=<q>UNESCO · Sustainable Development Goal 4 Youth &amp; Student Network</q>,
+    <i>dates</i>=<q>2023 to 2025</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">International service: youth policy and inclusive education.</p>
+<div class="tl-pane">
+
+
+
+<ul><li>Earned a co-chair role from a pool of more than 1,500 applicants. Wrote policy briefs and led training sessions on disability inclusion.</li><li>Co-moderated the network’s higher education panel for the International Day of Persons with Disabilities in 2024.</li></ul>
+<div class="plink plink-multi"><a href="https://www.unesco.org/sdg4education2030/en/sdg4-youth-network/member-list-2024-2025" rel="noopener" target="_blank">See the UNESCO member roster</a> · <a href="https://docs.google.com/document/d/e/2PACX-1vQu2qu_MzJG_-6jYbJB6cKIr4PQ7PNgaAa_bVV96UINyCp4IKlrCo4N5G6NTa7QVA/pub" rel="noopener" target="_blank">Read the 2024 panel concept note</a> · <a href="https://www.facebook.com/apt.org.af/photos/on-the-occasion-of-the-international-day-of-persons-with-disabilities-the-sdg4-y/987001296788163/" rel="noopener" target="_blank">See the panel recap</a> · <a href="https://x.com/UoP_CIDD/status/1867307519267184660" rel="noopener" target="_blank">Watch the That’s TV clip</a></div>
+</div>
+        </div>
+      </article>
+      <article id="stop-un">
+        <header class="station-sign">
+          <h2><span class="roundel line-k" aria-hidden="true">PK</span><span>United Nations</span></h2>
+<pre class="record"><b>un</b> = Station(
+    <i>line</i>=<q>Pink</q>,
+    <i>years</i>=<q>2024</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">Step off here for my talks at the United Nations and with global education groups.</p>
+<div class="shots shots-one photo-in"><button aria-label="View photo: At the International Day of Education, United Nations Headquarters." class="shot photo photo-link" type="button"><svg aria-hidden="true" class="photo-ico" focusable="false" viewbox="0 0 24 24"><use href="#d-camera"></use></svg><img alt="Juliette Gudknecht at the International Day of Education, United Nations Headquarters." height="720" src="assets/images/juliette-gudknecht-at-the-international-day-of-e.jpg" width="720"/><span class="shot-cap">At the International Day of Education, United Nations Headquarters.</span></button></div><div class="talks">
+<div class="talk featured talk-video" data-yt="bdNBnRp6l0M">
+<button aria-label="Play video: The Right to Higher Education" class="vplay" type="button"><img alt="Juliette Gudknecht on a United Nations panel about the right to higher education for students with disabilities" loading="lazy" src="assets/images/juliette-gudknecht-on-a-united-nations-panel-abo.jpg"/><svg aria-hidden="true" class="playmark" focusable="false" viewbox="0 0 48 48"><path d="M24 4.6 C13.5 4.8 4.9 13.4 5.1 24.2 C5.3 34.8 13.9 43.3 24.3 43.1 C34.8 42.9 43.3 34.3 43.1 23.8 C42.9 13.2 34.4 4.4 24 4.6 Z" fill="rgba(24, 20, 24, 0.55)" stroke="#fff" stroke-width="2.2"></path><path d="M19.6 15.8 L33.4 24 L19.6 32.2 Z" fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-width="1.5"></path></svg></button>
+<span class="talk-copy">
+<span class="talk-title">The Right to Higher Education</span>
+<span class="talk-desc">A panel on higher education for students with disabilities at United Nations Headquarters.</span>
+<span class="talk-desc">UNESCO covered the panel in its <a href="https://www.unesco.org/en/articles/breaking-barriers-higher-education-and-students-disabilities" rel="noopener" target="_blank">event recap</a> and its <a href="https://www.unesco.org/sdg4education2030/en/articles/meaningful-youth-engagement-2024-ecosoc-youth-forum-path-towards-summit-future" rel="noopener" target="_blank">ECOSOC Youth Forum report</a>.</span>
+<span class="a11y-cap">Image: Juliette Gudknecht on a United Nations panel about the right to higher education for students with disabilities.</span>
+</span>
+</div>
+<div class="talk talk-video" data-yt="Pl1tAu6ME3o">
+<button aria-label="Play video: International Day of Education" class="vplay" type="button"><img alt="Juliette Gudknecht at the International Day of Education at United Nations Headquarters" loading="lazy" src="assets/images/juliette-gudknecht-at-the-international-day-of-e-9.jpg"/><svg aria-hidden="true" class="playmark" focusable="false" viewbox="0 0 48 48"><path d="M24 4.6 C13.5 4.8 4.9 13.4 5.1 24.2 C5.3 34.8 13.9 43.3 24.3 43.1 C34.8 42.9 43.3 34.3 43.1 23.8 C42.9 13.2 34.4 4.4 24 4.6 Z" fill="rgba(24, 20, 24, 0.55)" stroke="#fff" stroke-width="2.2"></path><path d="M19.6 15.8 L33.4 24 L19.6 32.2 Z" fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-width="1.5"></path></svg></button>
+<span class="talk-title">International Day of Education</span>
+<span class="talk-desc">Posed autism-advocacy questions to international leaders at United Nations Headquarters.</span>
+<span class="a11y-cap">Image: Juliette Gudknecht at the International Day of Education at United Nations Headquarters.</span>
+</div>
+<div class="talk talk-video" data-yt="pIr_NRm82Z8">
+<button aria-label="Play video: Safe spaces for autistic students" class="vplay" type="button"><img alt="Juliette Gudknecht speaking at the Global Campaign for Education" loading="lazy" src="assets/images/juliette-gudknecht-speaking-at-the-global-campai.jpg"/><svg aria-hidden="true" class="playmark" focusable="false" viewbox="0 0 48 48"><path d="M24 4.6 C13.5 4.8 4.9 13.4 5.1 24.2 C5.3 34.8 13.9 43.3 24.3 43.1 C34.8 42.9 43.3 34.3 43.1 23.8 C42.9 13.2 34.4 4.4 24 4.6 Z" fill="rgba(24, 20, 24, 0.55)" stroke="#fff" stroke-width="2.2"></path><path d="M19.6 15.8 L33.4 24 L19.6 32.2 Z" fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-width="1.5"></path></svg></button>
+<span class="talk-title">Safe spaces for autistic students</span>
+<span class="talk-desc">A talk for the Global Campaign for Education, a worldwide coalition of education-advocacy groups.</span>
+<span class="a11y-cap">Image: Juliette Gudknecht speaking at the Global Campaign for Education.</span>
+</div>
+</div>
+        </div>
+      </article>
+      <article id="stop-books">
+        <header class="station-sign">
+          <h2><span class="roundel line-k" aria-hidden="true">PK</span><span>Picture books</span></h2>
+<pre class="record"><b>books</b> = Station(
+    <i>line</i>=<q>Pink</q>,
+    <i>years</i>=<q>2024</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">A quieter stop, for younger riders.</p>
+<ul><li><a href="#cite-together-we-roar">Together We Roar: A Short Story About Autism</a><br>Children’s picture book · 2024</li><li><a href="#cite-sensory-city">Juliette’s Sensory City: A Short Story About Sensory Processing Differences</a><br>Children’s picture book · 2024</li></ul><div class="plink panel-note">Both books are listed on the <a href="https://autismbooksbyautisticauthors.com/picture-books/" rel="noopener" target="_blank">Autism Books by Autistic Authors Project</a>.</div>
+        </div>
+      </article>
+      <article id="stop-awards">
+        <header class="station-sign">
+          <h2><span class="roundel line-k" aria-hidden="true">PK</span><span>Awards &amp; press</span></h2>
+<pre class="record"><b>awards</b> = Station(
+    <i>line</i>=<q>Pink</q>,
+    <i>years</i>=<q>2021–24</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">Step off here for fellowships, scholarships and press.</p>
+<div class="edu-row">
+<div class="edu"><b>Public Humanities Graduate Fellowship</b><span>Society of Fellows &amp; Heyman Center, Columbia University · 2023–24</span>
+<div class="plink edu-plink"><a href="https://sofheyman.org/news/public-humanities-fellow-leads-neurodiversity-projects-at-columbia-and-beyond" rel="noopener" target="_blank">Read the Society of Fellows story</a></div>
+</div>
+<div class="edu"><b>Flutie Fellow</b><span>Doug Flutie Jr. Foundation for Autism</span>
+<div class="plink edu-plink"><a href="https://www.facebook.com/photo/?fbid=861048032725243&amp;set=a.366241395539245" rel="noopener" target="_blank">See the Flutie Foundation announcement</a></div>
+</div>
+<div class="edu"><b>Disability Research Champion Award</b><span>Columbia University · 2023</span></div>
+<div class="edu"><b>Stern &amp; Scheib Scholarship</b><span>Columbia University · 2024</span></div>
+<div class="edu"><b>Julie Louise Franck Scholarship</b><span>Columbia University · 2024</span></div>
+<div class="edu"><b>P. Criscuoli Endowed Tuition Scholarship</b><span>Columbia University · 2021–2023</span></div>
+</div><div class="press">
+<p class="press-label">In the press</p>
+<ul class="press-list">
+<li><a href="https://us2.campaign-archive.com/?u=66c306eebb323868c3ce353c1&amp;id=41ab56ee5d" rel="noopener" target="_blank">The Hechinger Report</a> · neurodivergent students in higher education · 2024</li>
+<li><a href="https://cardusf.wordpress.com/2024/04/03/self-advocate-sound-off-2/" rel="noopener" target="_blank">Self Advocate Sound Off</a> · USF Center for Autism and Related Disabilities · 2024</li>
+<li><a href="https://www.ospreyobserver.com/2023/08/local-organization-strives-to-empower-and-support-neurodivergent-individuals-in-the-community/" rel="noopener" target="_blank">Osprey Observer</a> · empowering neurodivergent individuals · 2023</li>
+</ul>
+</div>
+        </div>
+      </article>
+      <article id="stop-campus">
+        <header class="station-sign">
+          <h2><span class="roundel line-k" aria-hidden="true">PK</span><span>Campus talks</span></h2>
+<pre class="record"><b>campus</b> = Station(
+    <i>line</i>=<q>Pink</q>,
+    <i>years</i>=<q>2023–26</q>,
+)</pre>
+        </header>
+        <div class="station-body">
+          <p class="announce">End of the Pink Line. These are my talks on campus and in the community.</p>
+<div class="shots shots-one photo-in"><button aria-label="View photo: Presenting on autism and neurodiversity." class="shot photo photo-link" type="button"><svg aria-hidden="true" class="photo-ico" focusable="false" viewbox="0 0 24 24"><use href="#d-camera"></use></svg><img alt="Juliette Gudknecht presenting at a podium." height="720" src="assets/images/juliette-gudknecht-presenting-at-a-podium.jpg" width="720"/><span class="shot-cap">Presenting on autism and neurodiversity.</span></button></div><div class="talks">
+<div class="talk talk-static">
+<img alt="Juliette Gudknecht presenting in front of her title slide at the University of Oxford" height="660" loading="lazy" src="assets/images/juliette-gudknecht-presenting-in-front-of-her-ti.jpg" style="object-position: top;" width="880"/>
+<span class="talk-title">Invited talk at the University of Oxford</span>
+<span class="talk-desc">A talk on participatory autism research, using stigma and anti-ableist language as a case study (2024).</span>
+<span class="a11y-cap">Image: Juliette Gudknecht presenting at the University of Oxford.</span>
+</div>
+<div class="talk talk-video" data-yt="aCb8njOc7mM">
+<button aria-label="Play video: Introduction to Neurodiversity" class="vplay" type="button"><img alt="Juliette Gudknecht presenting at the 2024 Neurodiversity Awareness Day at Columbia University" loading="lazy" src="assets/images/juliette-gudknecht-presenting-at-the-2024-neurod.jpg"/><svg aria-hidden="true" class="playmark" focusable="false" viewbox="0 0 48 48"><path d="M24 4.6 C13.5 4.8 4.9 13.4 5.1 24.2 C5.3 34.8 13.9 43.3 24.3 43.1 C34.8 42.9 43.3 34.3 43.1 23.8 C42.9 13.2 34.4 4.4 24 4.6 Z" fill="rgba(24, 20, 24, 0.55)" stroke="#fff" stroke-width="2.2"></path><path d="M19.6 15.8 L33.4 24 L19.6 32.2 Z" fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-width="1.5"></path></svg></button>
+<span class="talk-title">Introduction to Neurodiversity</span>
+<span class="talk-desc">The annual Neurodiversity Awareness Day at Columbia University (2024).</span>
+<span class="a11y-cap">Image: Juliette Gudknecht presenting at the 2024 Neurodiversity Awareness Day at Columbia University.</span>
+</div>
+<div class="talk talk-video" data-yt="snlFFSGIrGI">
+<button aria-label="Play video: Autistic Pride Day 2024" class="vplay" type="button"><img alt="Juliette Gudknecht speaking at Autistic Pride Day 2024 in Brooklyn, New York" height="496" loading="lazy" src="assets/images/juliette-gudknecht-speaking-at-autistic-pride-da.jpg" width="880"/><svg aria-hidden="true" class="playmark" focusable="false" viewbox="0 0 48 48"><path d="M24 4.6 C13.5 4.8 4.9 13.4 5.1 24.2 C5.3 34.8 13.9 43.3 24.3 43.1 C34.8 42.9 43.3 34.3 43.1 23.8 C42.9 13.2 34.4 4.4 24 4.6 Z" fill="rgba(24, 20, 24, 0.55)" stroke="#fff" stroke-width="2.2"></path><path d="M19.6 15.8 L33.4 24 L19.6 32.2 Z" fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-width="1.5"></path></svg></button>
+<span class="talk-title">Autistic Pride Day 2024</span>
+<span class="talk-desc">A talk at the Autistic Pride Day celebration in Brooklyn, New York (2024).</span>
+<span class="a11y-cap">Image: Juliette Gudknecht speaking at Autistic Pride Day 2024 in Brooklyn, New York.</span>
+</div>
+<div class="talk talk-video" data-yt="eTpnZxUKjWw">
+<button aria-label="Play video: Neurodiversity Awareness Day opening" class="vplay" type="button"><img alt="Juliette Gudknecht co-hosting the 2023 Neurodiversity Awareness Day at Columbia University" loading="lazy" src="assets/images/juliette-gudknecht-co-hosting-the-2023-neurodive.jpg"/><svg aria-hidden="true" class="playmark" focusable="false" viewbox="0 0 48 48"><path d="M24 4.6 C13.5 4.8 4.9 13.4 5.1 24.2 C5.3 34.8 13.9 43.3 24.3 43.1 C34.8 42.9 43.3 34.3 43.1 23.8 C42.9 13.2 34.4 4.4 24 4.6 Z" fill="rgba(24, 20, 24, 0.55)" stroke="#fff" stroke-width="2.2"></path><path d="M19.6 15.8 L33.4 24 L19.6 32.2 Z" fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-width="1.5"></path></svg></button>
+<span class="talk-title">Neurodiversity Awareness Day opening</span>
+<span class="talk-desc">Co-hosted the 2023 event at Columbia University with Ara Bakhteyar.</span>
+<span class="a11y-cap">Image: Juliette Gudknecht co-hosting the 2023 Neurodiversity Awareness Day at Columbia University.</span>
+</div>
+<div class="talk-note-card"><b>More campus talks</b>The keynote at the City University of New York’s 2026 Neurodiversity Conference, on how universities can help neurodivergent students feel they belong, and Bloomsburg University’s 2024 Career Pathways Panel.</div>
+</div><p class="invite"><a href="mailto:juliettegudknecht14@gmail.com?subject=Speaking%20invitation">Email me</a> about a keynote, panel, or workshop.</p>
+        </div>
+      </article>
+    </div>
+    <dialog class="station" id="stationDialog" aria-label="Station">
+      <div class="station-stage" tabindex="-1"></div>
+      <div class="station-nav">
+        <button type="button" class="dlg-prev">Previous stop</button>
+        <button type="button" class="dlg-next">Next stop</button>
+        <button type="button" class="dlg-close">Close doors</button>
+      </div>
+      <div class="doors" aria-hidden="true"><i></i><i></i></div>
+    </dialog>
   </section>
 
   <section id="about" class="research reveal">
     <div class="wrap sec-grid">
       <h2 class="sec-label">About<svg class="doodle rail-spot rs-about c-berry" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-heart"></use></svg></h2>
       <div class="sec-body">
-      <p>I love space, which explains the planets on this page. As a physics and data science student, I used observations from NASA’s Kepler telescope to study patterns in how stars brighten and dim. A few years later, I built a dashboard for NASA’s <em>Curious Universe</em> podcast and was named in the episode credits.</p>
+      <p>I love space, which explains the rocket parked beside this train. As a physics and data science student, I used observations from NASA’s Kepler telescope to study patterns in how stars brighten and dim. A few years later, I built a dashboard for NASA’s <em>Curious Universe</em> podcast and was named in the episode credits.</p>
       <p class="complex-text">While earning my master’s in applied statistics at Columbia, I studied autism and special education. I have published research on both topics and written two children’s books, <em>Together We Roar</em> and <em>Juliette’s Sensory City</em>. I also founded the Autism and Neurodivergency Advocacy Association, which organized Neurodiversity Awareness Day with Columbia for more than 300 attendees.</p>
       <p class="complex-text">As an intern at the U.S. Department of Education, I studied how autistic eighth graders spent their reading time outside of school. I later returned full time to the Office of Special Education Programs, where I was responsible for national data on more than 8 million children and students with disabilities.</p>
-      <p class="complex-text">At the <a href="#speaking">OSEP Leadership Conference</a>, I shared a detail about my own education. I turned in my homework, kept my head down and ate lunch alone in the library. On paper, I looked fine. I was 19 when I learned I was autistic.</p>
+      <p class="complex-text">At the <a href="#stop-keynote">OSEP Leadership Conference</a>, I shared a detail about my own education. I turned in my homework, kept my head down and ate lunch alone in the library. On paper, I looked fine. I was 19 when I learned I was autistic.</p>
       <p class="complex-text">That experience is why I pay close attention to what a number shows and what it leaves out. Today, at the U.S. Department of Housing and Urban Development (HUD), I write Python code to help calculate housing and community development grants. When a community’s estimate changes, I trace it to the source: whether the population changed, the boundaries changed, or the two years cover the same places.</p>
       <p class="plain-text">I studied statistics at Columbia and wrote about autism and education. I also wrote two children’s books and started a nonprofit for neurodivergent people. We held a Neurodiversity Awareness Day with Columbia. More than 300 people came.</p>
       <p class="plain-text">As an intern at the U.S. Department of Education, I studied the reading habits of autistic eighth graders. I later worked there full time with data about more than 8 million children and students with disabilities.</p>
-      <p class="plain-text">In my <a href="#speaking">OSEP talk</a>, I told the audience about my school days. I turned in my homework. I ate lunch alone in the library. It was hard to tell how much I was struggling. I found out I was autistic at 19.</p>
+      <p class="plain-text">In my <a href="#stop-keynote">OSEP talk</a>, I told the audience about my school days. I turned in my homework. I ate lunch alone in the library. It was hard to tell how much I was struggling. I found out I was autistic at 19.</p>
       <p class="plain-text">That experience taught me to ask what the numbers leave out. Now I write code to help my team at HUD figure out how much grant money each community may get. If a town’s population goes up, I ask why. Did more people move there? Or did the town’s borders change?</p>
       <p>That’s what <em>Data that counts everyone</em> means to me. <span class="views-note">(Views are my own.)</span></p>
       <div class="keynote-quote">
@@ -741,747 +1503,6 @@
         <a href="https://www.youtube.com/watch?v=OBq8oy7y6fg&amp;t=232s">Watch my 2025 OSEP keynote</a>
       </div>
       <div class="shots shots-one photo-in"><button class="shot photo photo-link" type="button" aria-label="View photo: At the U.S. Department of Education."><svg class="photo-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-camera"></use></svg><img src="assets/images/juliette-gudknecht-at-the-u-s-department-of-educ.jpg" alt="Juliette Gudknecht at the U.S. Department of Education seal." width="720" height="720"><span class="shot-cap">At the U.S. Department of Education.</span></button></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="work" class="reveal">
-    <div class="wrap sec-grid">
-      <h2 class="sec-label">Experience<svg class="rail-spot rs-journey" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M10.6 16.4 C8.6 12.6 9 7.2 12.2 3.6 C15.4 7.3 15.6 12.7 13.5 16.4 Z" fill="none" stroke="#3f7ab0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path>
-        <circle cx="12.1" cy="8.6" r="1.6" fill="none" stroke="#3f7ab0" stroke-width="1.6"></circle>
-        <path d="M10.5 15.9 C9 16.3 8.1 17.5 7.9 19 C9.3 18.7 10.4 18.2 11.2 17.4 M13.6 15.9 C15.1 16.3 16 17.5 16.2 19 C14.8 18.7 13.7 18.2 12.9 17.4" fill="none" stroke="#3f7ab0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
-        <path class="rk-exhaust" d="M12.1 17.6 L12 22.4" fill="none" stroke="#a7a49b" stroke-width="1.9" stroke-linecap="round"></path>
-      </svg></h2>
-      <div class="sec-body">
-
-      <div class="tenure"><div><b>About 7 years</b> of experience</div><span class="role-counts">8 internships · 2 full-time federal roles<small>2 research roles · 2 leadership roles</small></span></div>
-      <nav class="career-flight" aria-label="Career timeline by start year">
-<svg aria-hidden="true"><path stroke="#59769e" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 6" fill="none"/><circle r="4" fill="#a64c32" class="traveler"><animateMotion dur="4s" begin="indefinite" fill="freeze"/></circle></svg>
-<button type="button" data-stop="9" aria-controls="tld-9"><small>2019–20</small>NASA Kepler</button>
-<button type="button" data-stop="10" aria-controls="tld-10"><small>2020–21</small>U.S. Embassy, Singapore</button>
-<button type="button" data-stop="12" aria-controls="tld-12"><small>2020–21</small>Leda Health</button>
-<button type="button" data-stop="11" aria-controls="tld-11"><small>2020–24</small>Authentic Social</button>
-<button type="button" data-stop="8" aria-controls="tld-8"><small>2021</small>Geisinger</button>
-<button type="button" data-stop="7" aria-controls="tld-7"><small>2021–22</small>ODNI</button>
-<button type="button" data-stop="4" aria-controls="tld-4"><small>2021–24</small>Columbia research</button>
-<button type="button" data-stop="1" aria-controls="tld-1"><small>2021–now</small>Autism advocacy</button>
-<button type="button" data-stop="6" aria-controls="tld-6"><small>2022</small>NASA Goddard</button>
-<button type="button" data-stop="3" aria-controls="tld-3"><small>2022–24</small>Education · IES</button>
-<button type="button" data-stop="5" aria-controls="tld-5"><small>2023–24</small>State Dept.</button>
-<button type="button" data-stop="2" aria-controls="tld-2"><small>2023–25</small>UNESCO</button>
-<button type="button" data-stop="0" aria-controls="tld-0"><small>2025–26</small>Education - OSEP</button>
-<button type="button" data-stop="13" aria-controls="tld-13"><small>2026–now</small>HUD - CPD</button>
-</nav>
-<script>
-(() => {
-  const map = document.querySelector('.career-flight');
-  function drawRoute() {
-    let d = '', last;
-    for (const button of map.querySelectorAll('button')) {
-      const x = button.offsetLeft + button.offsetWidth/2;
-      const y = button.offsetTop + parseFloat(getComputedStyle(button,'::before').top);
-      if (!last || last.row !== button.offsetTop) d += ' M'+x+' '+y;
-      else d += ' Q'+((last.x+x)/2)+' '+(last.y+ (last.y>y?14:-14))+' '+x+' '+y;
-      last = {x,y,row:button.offsetTop};
-    }
-    map.querySelector('path').setAttribute('d',d);
-    map.querySelector('animateMotion').setAttribute('path',d);
-  }
-  drawRoute();
-  new ResizeObserver(drawRoute).observe(map);
-  map.addEventListener('click', e => {
-    const stop = e.target.closest('button');
-    if (stop) requestAnimationFrame(() => document.getElementById(stop.getAttribute('aria-controls')).scrollIntoView({block:'start'}));
-  });
-})();
-</script>
-      <div class="timeline">
-        <div class="tl-filters" role="group" aria-label="Filter roles by area">
-          <button type="button" class="tl-filter is-active" data-cat="all" aria-pressed="true">All</button>
-          <button type="button" class="tl-filter" data-cat="federal" aria-pressed="false">Federal</button>
-          <button type="button" class="tl-filter" data-cat="research" aria-pressed="false">Research</button>
-          <button type="button" class="tl-filter" data-cat="space" aria-pressed="false">Space</button>
-          <button type="button" class="tl-filter" data-cat="advocacy" aria-pressed="false">Advocacy</button>
-        </div>
-        <div class="tl-scroller">
-          <div class="tl-track" role="tablist" aria-label="Career timeline, most recent first">
-          <button class="tl-node" data-cat="federal" role="tab" id="tln-13" aria-controls="tld-13" aria-selected="true">
-            <span class="tl-year">2026&ndash;now</span>
-            <span class="tl-mark"><svg class="doodle role-doodle c-blue" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-star2"></use></svg></span>
-            <span class="tl-role">Data Scientist</span>
-            <span class="tl-org">HUD - CPD</span>
-          </button>
-          <button class="tl-node" data-cat="federal" role="tab" id="tln-0" aria-controls="tld-0" aria-selected="false" tabindex="-1">
-            <span class="tl-year">2025&ndash;26</span>
-            <span class="tl-mark"><svg class="doodle role-doodle c-berry" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-star2"></use></svg></span>
-            <span class="tl-role">Data Analyst</span>
-            <span class="tl-org">Education - OSEP</span>
-          </button>
-          <button class="tl-node" data-cat="advocacy" role="tab" id="tln-1" aria-controls="tld-1" aria-selected="false" tabindex="-1">
-            <span class="tl-year">2021&ndash;now</span>
-            <span class="tl-mark"><svg class="doodle role-doodle c-violet" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-star2"></use></svg></span>
-            <span class="tl-role">Founder &amp; CEO</span>
-            <span class="tl-org">Autism &amp; Neurodivergency Advocacy</span>
-          </button>
-          <button class="tl-node" data-cat="advocacy" role="tab" id="tln-2" aria-controls="tld-2" aria-selected="false" tabindex="-1">
-            <span class="tl-year">2023&ndash;25</span>
-            <span class="tl-mark"><svg class="doodle role-doodle c-blue" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-star2"></use></svg></span>
-            <span class="tl-role">Inclusive Ed Co-Chair</span>
-            <span class="tl-org">UNESCO SDG4</span>
-          </button>
-          <button class="tl-node" data-cat="federal" role="tab" id="tln-3" aria-controls="tld-3" aria-selected="false" tabindex="-1">
-            <span class="tl-year">2022&ndash;24</span>
-            <span class="tl-mark"><svg class="doodle role-doodle c-blue" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-star2"></use></svg></span>
-            <span class="tl-role">Intern</span>
-            <span class="tl-org">IES &middot; U.S. Dept. of Education</span>
-          </button>
-          <button class="tl-node" data-cat="research" role="tab" id="tln-4" aria-controls="tld-4" aria-selected="false" tabindex="-1">
-            <span class="tl-year">2021&ndash;24</span>
-            <span class="tl-mark"><svg class="doodle role-doodle c-violet" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-star2"></use></svg></span>
-            <span class="tl-role">Graduate Research Fellow</span>
-            <span class="tl-org">Teachers College</span>
-          </button>
-          <button class="tl-node" data-cat="federal" role="tab" id="tln-5" aria-controls="tld-5" aria-selected="false" tabindex="-1">
-            <span class="tl-year">2023&ndash;24</span>
-            <span class="tl-mark"><svg class="doodle role-doodle c-amber" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-star2"></use></svg></span>
-            <span class="tl-role">Disability Rights Intern</span>
-            <span class="tl-org">Dept. of State</span>
-          </button>
-          <button class="tl-node" data-cat="space federal" role="tab" id="tln-6" aria-controls="tld-6" aria-selected="false" tabindex="-1">
-            <span class="tl-year">2022</span>
-            <span class="tl-mark"><svg class="doodle role-doodle c-blue" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-star2"></use></svg></span>
-            <span class="tl-role">Data Science Intern</span>
-            <span class="tl-org">NASA Goddard</span>
-          </button>
-          <button class="tl-node" data-cat="federal" role="tab" id="tln-7" aria-controls="tld-7" aria-selected="false" tabindex="-1">
-            <span class="tl-year">2021&ndash;22</span>
-            <span class="tl-mark"><svg class="doodle role-doodle c-violet" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-star2"></use></svg></span>
-            <span class="tl-role">Intern</span>
-            <span class="tl-org">ODNI</span>
-          </button>
-          <button class="tl-node" data-cat="research" role="tab" id="tln-8" aria-controls="tld-8" aria-selected="false" tabindex="-1">
-            <span class="tl-year">2021</span>
-            <span class="tl-mark"><svg class="doodle role-doodle c-berry" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-star2"></use></svg></span>
-            <span class="tl-role">Data Science Intern</span>
-            <span class="tl-org">Geisinger</span>
-          </button>
-          <button class="tl-node" data-cat="federal" role="tab" id="tln-10" aria-controls="tld-10" aria-selected="false" tabindex="-1">
-            <span class="tl-year">2020&ndash;21</span>
-            <span class="tl-mark"><svg class="doodle role-doodle c-blue" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-star2"></use></svg></span>
-            <span class="tl-role">Data Science Intern</span>
-            <span class="tl-org">U.S. Dept. of State</span>
-          </button>
-          <button class="tl-node" data-cat="industry" role="tab" id="tln-11" aria-controls="tld-11" aria-selected="false" tabindex="-1">
-            <span class="tl-year">2020&ndash;24</span>
-            <span class="tl-mark"><svg class="doodle role-doodle c-violet" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-star2"></use></svg></span>
-            <span class="tl-role">Data Science Intern</span>
-            <span class="tl-org">Authentic Social</span>
-          </button>
-          <button class="tl-node" data-cat="industry" role="tab" id="tln-12" aria-controls="tld-12" aria-selected="false" tabindex="-1">
-            <span class="tl-year">2020&ndash;21</span>
-            <span class="tl-mark"><svg class="doodle role-doodle c-berry" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-star2"></use></svg></span>
-            <span class="tl-role">Data Science Intern</span>
-            <span class="tl-org">Leda Health</span>
-          </button>
-          <button class="tl-node" data-cat="space" role="tab" id="tln-9" aria-controls="tld-9" aria-selected="false" tabindex="-1">
-            <span class="tl-year">2019&ndash;20</span>
-            <span class="tl-mark"><svg class="doodle role-doodle c-amber" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-star2"></use></svg></span>
-            <span class="tl-role">Astrophysics Researcher</span>
-            <span class="tl-org">NASA Kepler</span>
-          </button>
-          </div>
-        </div>
-        <div class="tl-nav">
-          <button type="button" class="tl-arrow" data-dir="-1" aria-label="Scroll to more recent roles">&#8249;</button>
-          <button type="button" class="tl-arrow" data-dir="1" aria-label="Scroll to earlier roles">&#8250;</button>
-        </div>
-        <div class="tl-detail">
-        <div class="tl-pane" role="tabpanel" id="tld-13" aria-labelledby="tln-13">
-          <div class="years">November 2026 to present</div>
-          <h3><svg class="doodle role-doodle c-blue" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-planet"></use></svg>Data Scientist</h3>
-          <div class="org">U.S. Department of Housing and Urban Development</div>
-          <p class="desc">At HUD’s Office of Community Planning and Development (CPD), our team applies the funding formulas Congress sets to calculate about $5 billion in annual grant allocations across six programs (CDBG, HOME, ESG, HOPWA, HTF, and RHP). I work in the Evaluation and Analytics Division of CPD’s Office of Technology, Innovation, and Evaluation. The role combines analysis, advising CPD leadership and program offices, and leading data projects.</p>
-          <ul>
-            <li>Developed and implemented Python code to generate preliminary funding estimates for all six CPD formula programs. I substantially expanded the existing code while my teammates ran parallel calculations and performed quality checks. Months before allocation deadlines, our preliminary results showed program offices and HUD leaders which grantees might enter or leave the programs and where funding could rise or fall. The estimates were subject to change pending congressional appropriations.</li>
-            <li>Develop a Python model that estimates annual allocations in minutes for grantees across all 50 states, D.C., and U.S. territories.</li>
-            <li>Update statistical methods and check source data and calculations for inconsistencies. Identify ways to simplify the team’s review process.</li>
-            <li>Design accessible Power BI dashboards and build apps in Power Apps so regional and field office staff can explore their own data and track program performance independently.</li>
-            <li>Automated monthly email reports for field office leaders using Power Automate. The workflow combines about 200 data points from 10 sources, replacing manual compilation.</li>
-            <li>Developing, with HUD senior leaders, a machine learning model that flags grant spending delays a quarter in advance. Early warnings could help communities use their funds before grants expire.</li>
-          </ul>
-        </div>
-        <div class="tl-pane" role="tabpanel" id="tld-0" aria-labelledby="tln-0" hidden>
-          <div class="years">January 2025 to October 2026</div>
-          <h3><svg class="doodle role-doodle c-berry" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-apple"></use></svg>Data Analyst (Education Program Specialist)</h3>
-          <div class="org">U.S. Department of Education, Office of Special Education Programs</div>
-          <p class="desc">As the IDEA Section 618 data steward, I co-managed 12 national data collections covering more than 8 million children and students with disabilities. Those data helped inform roughly $15 billion a year in IDEA formula funding. I was rated Exceptional Results Achieved, the highest of four levels, in both of my annual reviews.</p>
-          <ul>
-            <li>Led national Discipline reporting for 2023–24 and 2024–25 and Personnel reporting for 2024–25. Set reporting requirements, validated state submissions, reviewed which values to suppress, and documented the tables. Published the 2023–24 Discipline data on ED’s Open Data Platform.</li>
-            <li>Automated the Excel output and data checks for about 400 tabs across 77 national data products using Python. Built Section 508 reporting templates that colleagues across OSEP adopted.</li>
-            <li>Integrated more than 700 source files into one IDEA dashboard covering 16,742 districts. Presented the prototype to the Acting Assistant Secretary for Special Education and Rehabilitative Services.</li>
-            <li>Managed a national grant competition that awarded $20 million for a special education fiscal data center, and proposed statistical checks to make reviewers’ scores easier to defend. Led the review panel for a second competition.</li>
-            <li>Oversaw 15 grants totaling more than $20 million a year: 13 personnel development grants and two national data centers. Served as co-project officer for the Center for IDEA Fiscal Reporting and lead project officer for the Weiss Center, where I reviewed the center’s accessibility work.</li>
-            <li>Built OSEP’s first national dataset of monitoring findings by extracting 327 findings from 79 reports across 28 states and reporting entities.</li>
-          </ul>
-          <div class="plink">National data centers I worked with: <a href="https://cifr.wested.org/partners/" target="_blank" rel="noopener">CIFR</a> and the <a href="https://www.weissta.org" target="_blank" rel="noopener">Weiss Center</a></div>
-          <details>
-            <summary>More highlights</summary>
-            <ul>
-              <li>Co-authored four OSEP Fast Facts releases, including the IDEA 50th anniversary edition. Supplied Section 618 data for the IDEA Annual Report to Congress.</li>
-              <li>Supported the Assessment and MOE/CEIS collections and contributed to Exiting, Child Count, and Educational Environments.</li>
-              <li>Represented OSEP on the EDFacts Data Governance Board and the Office of Planning, Evaluation and Policy Development’s Data Literacy Workgroup.</li>
-              <li>Helped states prepare their submissions by holding office hours with the IDC and DaSy technical assistance centers and making 15 follow-up calls with states before the collections closed.</li>
-              <li>Calculated IDEA GPRA performance measures in Python for ED’s Congressional Justification.</li>
-              <li>Delivered the OSEP Leadership Conference keynote to 1,200 people alongside the Assistant Secretary at her invitation. Also spoke at DaSy and the Center for IDEA Fiscal Reporting.</li>
-              <li>Served on the Federal Interagency Working Group on Autism. Started an autism workgroup with a colleague at the National Center for Special Education Research.</li>
-              <li>Wrote a review template and an AI-assisted review prompt that project officers used for annual grant performance reports.</li>
-            </ul>
-          </details>
-        </div>
-        <div class="tl-pane" role="tabpanel" id="tld-1" aria-labelledby="tln-1" hidden>
-          <div class="years">2021 to present</div>
-          <h3><svg class="role-inf" viewBox="0 0 100 52" aria-hidden="true" focusable="false"><path d="M50 26.5 C49.5 7 21 5.5 20.3 25.6 C19.6 45.5 49.5 46.5 50 26.5 C50.5 6.5 79.8 6 80 25.9 C80.2 46.5 50.5 46 50 26.5 Z" fill="none" stroke="url(#ndg)" stroke-width="10" stroke-linecap="round"></path></svg>Founder &amp; CEO</h3>
-          <div class="org">Autism &amp; Neurodivergency Advocacy Association</div>
-          <ul><li>Founded and lead a 501(c)(3) that advocates for neurodivergent people.</li><li>Co-organized Neurodiversity Awareness Day with Columbia University, which drew more than 300 attendees.</li></ul>
-        </div>
-        <div class="tl-pane" role="tabpanel" id="tld-2" aria-labelledby="tln-2" hidden>
-          <div class="years">2023 to 2025</div>
-          <h3><svg class="doodle role-doodle c-blue" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-globe"></use></svg>Inclusive Education Co-Chair</h3>
-          <div class="org">UNESCO · Sustainable Development Goal 4 Youth &amp; Student Network</div>
-          <ul><li>Earned a co-chair role from a pool of more than 1,500 applicants. Wrote policy briefs and led training sessions on disability inclusion.</li><li>Co-moderated the network’s higher education panel for the International Day of Persons with Disabilities in 2024.</li></ul>
-          <div class="plink plink-multi"><a href="https://www.unesco.org/sdg4education2030/en/sdg4-youth-network/member-list-2024-2025" target="_blank" rel="noopener">See the UNESCO member roster</a> &middot; <a href="https://docs.google.com/document/d/e/2PACX-1vQu2qu_MzJG_-6jYbJB6cKIr4PQ7PNgaAa_bVV96UINyCp4IKlrCo4N5G6NTa7QVA/pub" target="_blank" rel="noopener">Read the 2024 panel concept note</a> &middot; <a href="https://www.facebook.com/apt.org.af/photos/on-the-occasion-of-the-international-day-of-persons-with-disabilities-the-sdg4-y/987001296788163/" target="_blank" rel="noopener">See the panel recap</a> &middot; <a href="https://x.com/UoP_CIDD/status/1867307519267184660" target="_blank" rel="noopener">Watch the That&rsquo;s TV clip</a></div>
-        </div>
-        <div class="tl-pane" role="tabpanel" id="tld-3" aria-labelledby="tln-3" hidden>
-          <div class="years">2022 to 2024</div>
-          <h3><svg class="doodle role-doodle c-blue" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-glass"></use></svg>Intern</h3>
-          <div class="org">U.S. Department of Education, Institute of Education Sciences</div>
-          <ul><li>Analyzed restricted-use NAEP data at IES to study students’ reading habits.</li><li>Completed the final six months of my two-year ED internship at OSEP, where I later returned full time.</li></ul>
-          <div class="plink"><a href="https://ies.ed.gov/learn/blog/grateful-our-interns-2022-23-data-science-interns-ncer-and-ncser" target="_blank" rel="noopener">Read the IES intern spotlight</a></div>
-        </div>
-        <div class="tl-pane" role="tabpanel" id="tld-4" aria-labelledby="tln-4" hidden>
-          <div class="years">2021 to 2024</div>
-          <h3><svg class="doodle role-doodle c-violet" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-cap"></use></svg>Graduate Research Fellow</h3>
-          <div class="org">Teachers College, Columbia University</div>
-          <ul><li>Applied quantitative and qualitative methods to study autism and special education at Teachers College.</li><li>Co-authored a study in <em>Autism</em> comparing person-first and identity-first language in abstracts from 11 autism journals.</li><li>Co-authored a study in <em>Exceptional Children</em> that used latent class analysis to identify patterns in autistic students’ special education goals and examine how they varied with demographic and developmental factors.</li></ul>
-        </div>
-        <div class="tl-pane" role="tabpanel" id="tld-5" aria-labelledby="tln-5" hidden>
-          <div class="years">2023 to 2024</div>
-          <h3><svg class="doodle role-doodle c-amber" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-flag"></use></svg>International Disability Rights Intern</h3>
-          <div class="org">U.S. Department of State</div>
-          <ul><li>Partnered with diplomats and public affairs staff to explain the work of the Office of International Disability Rights to the public.</li></ul>
-        </div>
-        <div class="tl-pane" role="tabpanel" id="tld-6" aria-labelledby="tln-6" hidden>
-          <div class="years">2022</div>
-          <h3><svg class="doodle role-doodle c-blue" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-rocket"></use></svg>Data Science / Analytics Intern</h3>
-          <div class="org">NASA · Goddard Space Flight Center</div>
-          <ul><li>Built dashboards for the Hubble team, including a social media dashboard in R and Google Data Studio. Used ARIMA models to forecast social media trends.</li><li>Developed a dashboard so NASA’s <em>Curious Universe</em> team could compare episode performance and track audience growth. My name appears in the episode credits.</li></ul>
-        </div>
-        <div class="tl-pane" role="tabpanel" id="tld-7" aria-labelledby="tln-7" hidden>
-          <div class="years">2021 to 2022</div>
-          <h3><svg class="role-inf" viewBox="0 0 100 52" aria-hidden="true" focusable="false"><path d="M50 26.5 C49.5 7 21 5.5 20.3 25.6 C19.6 45.5 49.5 46.5 50 26.5 C50.5 6.5 79.8 6 80 25.9 C80.2 46.5 50.5 46 50 26.5 Z" fill="none" stroke="url(#ndg)" stroke-width="10" stroke-linecap="round"></path></svg>Intern</h3>
-          <div class="org">Office of the Director of National Intelligence</div>
-          <ul><li>Co-designed Autism at Work to help the intelligence community recruit autistic professionals and support them as they started their new roles.</li></ul>
-        </div>
-        <div class="tl-pane" role="tabpanel" id="tld-8" aria-labelledby="tln-8" hidden>
-          <div class="years">2021</div>
-          <h3><svg class="doodle role-doodle c-berry" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-pulse"></use></svg>Data Science Intern</h3>
-          <div class="org">Geisinger</div>
-          <ul><li>Analyzed 90,000 patient records to investigate which genetic disorders co-occur with autism.</li><li>Forecast COVID-19 trends and projected supply needs.</li></ul>
-        </div>
-        <div class="tl-pane" role="tabpanel" id="tld-10" aria-labelledby="tln-10" hidden>
-          <div class="years">2020 to 2021</div>
-          <h3><svg class="doodle role-doodle c-blue" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-snake"></use></svg>Data Science Intern</h3>
-          <div class="org">U.S. Department of State &middot; Singapore Embassy</div>
-          <ul><li>Automated data collection with a web scraper and coded a neural network to predict visa application outcomes.</li></ul>
-        </div>
-        <div class="tl-pane" role="tabpanel" id="tld-11" aria-labelledby="tln-11" hidden>
-          <div class="years">2020 to 2024</div>
-          <h3><svg class="doodle role-doodle c-violet" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-chart"></use></svg>Data Science Intern &amp; Neurodiversity Advisor</h3>
-          <div class="org">Authentic Social (startup)</div>
-          <ul><li>Forecast sales growth for the startup. Later advised the team on workplace inclusion for neurodivergent employees.</li></ul>
-        </div>
-        <div class="tl-pane" role="tabpanel" id="tld-12" aria-labelledby="tln-12" hidden>
-          <div class="years">2020 to 2021</div>
-          <h3><svg class="doodle role-doodle c-berry" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-pulse"></use></svg>Data Science Intern</h3>
-          <div class="org">Leda Health (startup)</div>
-          <ul><li>Analyzed survey responses about sexual assault and presented findings to company leaders.</li><li>Helped build the company’s analytics system.</li></ul>
-        </div>
-        <div class="tl-pane" role="tabpanel" id="tld-9" aria-labelledby="tln-9" hidden>
-          <div class="years">2019 to 2020</div>
-          <h3><svg class="doodle role-doodle c-amber" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-star"></use></svg>Computational Astrophysics Researcher</h3>
-          <div class="org">NASA Kepler · Bloomsburg University</div>
-          <ul><li>Filled gaps in NASA’s Kepler light curves and applied Fourier transforms to search for repeating changes in stellar brightness.</li><li>Presented the findings at four conferences.</li></ul>
-        </div>
-        </div>
-      </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="education" class="reveal" data-nav="work">
-    <div class="wrap sec-grid">
-      <h2 class="sec-label">Education<svg class="doodle rail-spot rs-education c-berry" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-books"></use></svg></h2>
-      <div class="sec-body">
-        <div class="folder folder-edu">
-          <div class="folder-body">
-            <div class="diplomas">
-              <div class="dip">
-                <span class="pv pv-violet dip-v" aria-hidden="true"><svg class="doodle" viewBox="0 0 24 24" focusable="false"><use href="#d-diploma"></use></svg></span>
-                <div class="dip-body">
-                  <b>MS, Applied Statistics</b>
-                  <span>Columbia University &middot; 2021&ndash;2023</span>
-                  <div class="plink edu-plink"><a href="https://www.tc.columbia.edu/human-development/news/stories/hud-student-spotlight-juliette-gudknecht-/" target="_blank" rel="noopener">Read the Teachers College student spotlight</a></div>
-                </div>
-              </div>
-              <div class="dip">
-                <span class="pv pv-blue dip-v" aria-hidden="true"><svg class="doodle" viewBox="0 0 24 24" focusable="false"><use href="#d-diploma"></use></svg></span>
-                <div class="dip-body">
-                  <b>BA, Physics &amp; Data Science</b>
-                  <span>Bloomsburg University &middot; 2018&ndash;2021</span>
-                  <div class="plink edu-plink"><a href="https://www.commonwealthu.edu/news/data-science-opening-doors-real-world-impact" target="_blank" rel="noopener">Read the Commonwealth University news feature</a></div>
-                </div>
-              </div>
-              <div class="dip">
-                <span class="pv pv-amber dip-v" aria-hidden="true"><svg class="doodle" viewBox="0 0 24 24" focusable="false"><use href="#d-cap"></use></svg></span>
-                <div class="dip-body">
-                  <b>Summer Program, Physics</b>
-                  <span>Princeton University</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills" class="skills reveal" data-nav="work">
-    <div class="wrap sec-grid">
-      <h2 class="sec-label">Skills<svg class="doodle rail-spot rs-skills c-blue" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-bulb"></use></svg></h2>
-      <div class="sec-body">
-        <div class="skill-path">
-          <svg class="skill-route" viewBox="0 0 120 760" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <path d="M60 8 C 25 92, 93 150, 60 226 C 27 302, 92 375, 59 452 C 29 525, 90 620, 60 750" pathLength="1"></path>
-            <g class="skill-rocket-traveler">
-              <circle class="skill-rocket-glow" cx="0" cy="0" r="17"></circle>
-              <g transform="translate(-12 -12)"><use href="#d-rocket"></use></g>
-            </g>
-          </svg>
-          <article class="skill-stop stop-meaning">
-            <span class="skill-dot" aria-hidden="true"></span>
-            <svg class="doodle skill-mark c-berry" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-glass"></use></svg>
-            <h3>Keep the meaning intact.</h3>
-            <p>I write data dictionaries, validate submissions, and document suppression decisions.</p>
-          </article>
-          <article class="skill-stop stop-repeat">
-            <span class="skill-dot" aria-hidden="true"></span>
-            <svg class="doodle skill-mark c-violet" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-snake"></use></svg>
-            <h3>Automate what repeats.</h3>
-            <p>I use Python, R, SQL, SAS, and SPSS for statistical modeling, time series forecasting, machine learning, and automated data checks, and Power Automate for scheduled reporting.</p>
-            <div class="skill-toolmarks" aria-hidden="true">
-              <img class="skill-toolmark logo-python" src="assets/images/python-logo.svg" alt="" width="110" height="33">
-              <img class="skill-toolmark logo-r" src="assets/images/r-logo.svg" alt="" width="43" height="33">
-            </div>
-          </article>
-          <article class="skill-stop stop-clear">
-            <span class="skill-dot" aria-hidden="true"></span>
-            <svg class="doodle skill-mark c-blue" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-chart"></use></svg>
-            <h3>Show the data clearly.</h3>
-            <p>I build dashboards in Power BI, Looker, and Excel and apps in Power Apps, and I present the findings to the people who rely on them.</p>
-            <div class="skill-toolmarks" aria-hidden="true">
-              <img class="skill-toolmark logo-powerbi" src="assets/images/powerbi-logo.svg" alt="" width="26" height="35">
-              <img class="skill-toolmark logo-excel" src="assets/images/excel-logo.svg" alt="" width="35" height="31">
-              <img class="skill-toolmark logo-looker" src="assets/images/looker-logo.svg" alt="" width="32" height="32">
-            </div>
-          </article>
-          <article class="skill-stop stop-access">
-            <span class="skill-dot" aria-hidden="true"></span>
-            <svg class="doodle skill-mark c-amber" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-person"></use></svg>
-            <h3>Build access in.</h3>
-            <p>I use HTML, CSS, and JavaScript to build accessible public reports and apply Section 508 requirements.</p>
-            <div class="skill-toolmarks" aria-hidden="true">
-              <img class="skill-toolmark logo-html" src="assets/images/html5-logo.svg" alt="" width="33" height="33">
-              <img class="skill-toolmark logo-css" src="assets/images/css-logo.svg" alt="" width="33" height="33">
-              <img class="skill-toolmark logo-javascript" src="assets/images/javascript-logo.svg" alt="" width="33" height="33">
-            </div>
-          </article>
-          <article class="skill-stop stop-lead">
-            <span class="skill-dot" aria-hidden="true"></span>
-            <svg class="doodle skill-mark c-berry" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-flag"></use></svg>
-            <h3>Lead the work.</h3>
-            <p>I have led two national data collections, managed a national grant competition, and founded a nonprofit. I set requirements, coordinate across offices, and keep work on schedule.</p>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects" class="reveal" data-nav="work">
-    <div class="wrap sec-grid">
-      <h2 class="sec-label">Projects<svg class="doodle rail-spot rs-projects c-violet" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-planet"></use></svg></h2>
-      <div class="sec-body">
-        <div class="folder">
-          <div class="folder-tabs" role="tablist" aria-label="Project folders">
-            <button type="button" class="ftab ft-berry" role="tab" id="tab-fed" aria-selected="true" aria-controls="panel-fed">Federal</button>
-            <button type="button" class="ftab ft-violet" role="tab" id="tab-res" aria-selected="false" aria-controls="panel-res" tabindex="-1">Research</button>
-            <button type="button" class="ftab ft-blue" role="tab" id="tab-space" aria-selected="false" aria-controls="panel-space" tabindex="-1">Space</button>
-          </div>
-          <div class="folder-body">
-            <svg class="paperclip" viewBox="0 0 24 34" aria-hidden="true" focusable="false"><path d="M8 24.5 L8.2 9.5 C8.2 6.2 10 4.2 12.4 4.2 C14.8 4.2 16.4 6.1 16.4 9.3 L16.2 25.5 C16.2 27.6 15 29.3 12.9 29.3 C10.8 29.3 9.9 27.7 9.9 25.6 L10.1 11.2 C10.1 10 10.8 8.9 12.1 8.9 C13.4 8.9 14 9.9 14 11.1 L13.8 24.4" fill="none" stroke="#a7a49b" stroke-width="2" stroke-linecap="round"></path></svg>
-        <div class="fpanel" role="tabpanel" id="panel-fed" aria-labelledby="tab-fed">
-        <div class="shots shots-one photo-in"><button class="shot photo photo-link" type="button" aria-label="View photo: Outside the U.S. Department of Education."><svg class="photo-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-camera"></use></svg><img src="assets/images/juliette-gudknecht-outside-the-u-s-department-of.jpg" alt="Juliette Gudknecht outside the U.S. Department of Education." width="720" height="720"><span class="shot-cap">Outside the U.S. Department of Education.</span></button></div>
-        <div class="project">
-        <span class="pv pv-berry" aria-hidden="true"><svg class="doodle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-folder"></use></svg></span>
-        <div class="pbody">
-          <h3>IDEA Section 618 Data Collections</h3>
-          <div class="org">U.S. Department of Education, Office of Special Education Programs</div>
-          <p>I validated state-submitted data and published tables on school discipline and special education staffing. I also reviewed MOE/CEIS, Assessment, and Part C Child Count data for accuracy and accessibility.</p>
-          <div class="plink"><a href="https://data.ed.gov/dataset/idea-section-618-data-products-state-level-data-files" target="_blank" rel="noopener">See the collections on ED’s Open Data Platform</a></div>
-        </div>
-      </div>
-
-        <div class="project">
-        <span class="pv pv-violet" aria-hidden="true"><svg class="doodle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-papers"></use></svg></span>
-        <div class="pbody">
-          <h3>OSEP Fast Facts</h3>
-          <div class="org">U.S. Department of Education, Office of Special Education Programs</div>
-          <p>I co-authored four releases. Topics included disability categories, IDEA’s 50th anniversary, and the Annual Report to Congress.</p>
-          <div class="plink"><a href="https://sites.ed.gov/idea/osep-fast-facts/" target="_blank" rel="noopener">Read the OSEP Fast Facts</a></div>
-        </div>
-      </div>
-
-        <div class="project">
-        <span class="pv pv-blue" aria-hidden="true"><svg class="doodle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-capitol"></use></svg></span>
-        <div class="pbody">
-          <h3>IDEA Annual Report to Congress</h3>
-          <div class="org">U.S. Department of Education, Office of Special Education Programs</div>
-          <p>As part of the team that prepared the report, I supplied the Section 618 data Congress uses to track special education nationwide.</p>
-          <div class="plink"><a href="https://sites.ed.gov/idea/files/47th-ARC-for-IDEA.pdf" target="_blank" rel="noopener">Read the 47th Annual Report to Congress (PDF)</a></div>
-        </div>
-      </div>
-
-        <div class="project">
-        <span class="pv pv-berry" aria-hidden="true"><svg class="doodle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-chart"></use></svg></span>
-        <div class="pbody">
-          <h3>IDEA 618 Dashboard</h3>
-          <div class="org">U.S. Department of Education, Office of Special Education Programs</div>
-          <p>I built this dashboard so users can compare years, look up a district’s NCES locale, and trace each figure to its source. It covers all 12 collections and 16,742 districts.</p>
-        </div>
-      </div>
-
-        <div class="project">
-        <span class="pv pv-violet" aria-hidden="true"><svg class="doodle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-dots"></use></svg></span>
-        <div class="pbody">
-          <h3>Disability Dots</h3>
-          <div class="org">Personal project &middot; public IDEA Section 618 data</div>
-          <p>I used animated dots to show how many students with disabilities the national IDEA figures represent.</p>
-          <div class="plink"><button type="button" class="pw-open" id="ddOpen">View the live project</button></div>
-        </div>
-      </div>
-
-        <div class="project">
-        <span class="pv pv-amber" aria-hidden="true"><svg class="doodle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-snake"></use></svg></span>
-        <div class="pbody">
-          <h3>Python QC &amp; Automation Toolkit</h3>
-          <div class="org">U.S. Department of Education, Office of Special Education Programs</div>
-          <p>I wrote Python scripts that read scoring reports and flagged errors for review. The division also adopted the Section 508 reporting templates I developed.</p>
-        </div>
-      </div>
-
-        <div class="project">
-        <span class="pv pv-blue" aria-hidden="true"><svg class="doodle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-person"></use></svg></span>
-        <div class="pbody">
-          <h3>Accessibility at a National Conference</h3>
-          <div class="org">U.S. Department of Education, Office of Special Education Programs</div>
-          <p>I helped design the autism-friendly accessibility guide, the sensory guide, and the on-site sensory room. I also reviewed about 45 session proposals for accessibility.</p>
-        </div>
-      </div>
-
-        <div class="project">
-        <span class="pv pv-blue" aria-hidden="true"><svg class="doodle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-globe"></use></svg></span>
-        <div class="pbody">
-          <h3>Visa Outcome Prediction Engine</h3>
-          <div class="org">U.S. Department of State (intern)</div>
-          <p>After building the data scraper and the model that predicted visa application outcomes, I led the intern team that validated the model.</p>
-        </div>
-      </div>
-        </div>
-        <div class="fpanel" role="tabpanel" id="panel-res" aria-labelledby="tab-res">
-        <div class="project">
-        <span class="pv pv-blue" aria-hidden="true"><svg class="doodle" viewBox="0 0 24 24" focusable="false"><use href="#d-books"></use></svg></span>
-        <div class="pbody">
-          <h3>Out-of-School Reading Habits of Autistic Students</h3>
-          <div class="org">Poster at the Institute of Education Sciences (IES) · with Matthew Zajic</div>
-          <p>I used latent profile analysis to identify patterns in how autistic eighth graders spent their reading time outside school, drawing on restricted-use NAEP data from 810 students.</p>
-          <div class="shots shots-one">
-            <button class="shot" type="button" aria-label="View larger: the IES poster"><img src="assets/images/poster-examining-out-of-school-reading-habits-am.jpg" alt="Poster: Examining Out-of-School Reading Habits Among Autistic 8th-Grade Students, a latent profile analysis of NAEP data" width="960" height="720" loading="lazy"><span class="shot-cap">The poster</span></button>
-          </div>
-        </div>
-      </div>
-
-      <div class="project">
-        <span class="pv pv-violet" aria-hidden="true"><svg class="doodle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-pulse"></use></svg></span>
-        <div class="pbody">
-          <h3>Population Health Regressions</h3>
-          <div class="org">Geisinger</div>
-          <p>I ran regressions on 90,000 patient records to examine which genetic disorders co-occur with autism. I also forecast COVID-19 trends and supply needs.</p>
-        </div>
-      </div>
-        </div>
-        <div class="fpanel" role="tabpanel" id="panel-space" aria-labelledby="tab-space">
-        <div class="shots shots-one photo-in"><button class="shot photo photo-link" type="button" aria-label="View photo: At NASA's Goddard Space Flight Center."><svg class="photo-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-camera"></use></svg><img src="assets/images/juliette-gudknecht-at-the-nasa-goddard-space-fli.jpg" alt="Juliette Gudknecht at the NASA Goddard Space Flight Center." width="720" height="720"><span class="shot-cap">At NASA's Goddard Space Flight Center.</span></button></div>
-        <svg class="space-dust" viewBox="0 0 96 70" aria-hidden="true" focusable="false">
-          <path class="twinkle" d="M22 8 L24.5 15 L31.5 17.5 L24.5 20 L22 27 L19.5 20 L12.5 17.5 L19.5 15 Z" fill="none" stroke="#4a76a8" stroke-width="1.7" stroke-linejoin="round"></path>
-          <path class="twinkle t2" d="M78 44 L79.8 48.6 L84.4 50.4 L79.8 52.2 L78 56.8 L76.2 52.2 L71.6 50.4 L76.2 48.6 Z" fill="none" stroke="#3f7ab0" stroke-width="1.5" stroke-linejoin="round"></path>
-          <g transform="translate(44 24) scale(1.45)" style="color:#8fb0d3"><use href="#d-planet"></use></g>
-        </svg>
-        <div class="project">
-        <span class="pv pv-violet" aria-hidden="true"><svg class="doodle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-mic"></use></svg></span>
-        <div class="pbody">
-          <h3>Curious Universe Podcast Analytics</h3>
-          <div class="org">NASA · Goddard</div>
-          <p>I built a dashboard for NASA’s <em>Curious Universe</em> podcast so the team could see how each episode performed and track audience growth. I am named in the episode credits.</p>
-          <div class="plink plink-multi"><span class="plink-label">Episodes that credit me:</span> <a href="https://www.nasa.gov/podcasts/curious-universe/the-search-for-life-are-we-alone/" target="_blank" rel="noopener">The Search for Life: Are We Alone?</a> · <a href="https://www.nasa.gov/podcasts/curious-universe/mysteries-of-the-moon/" target="_blank" rel="noopener">Mysteries of the Moon</a> · <a href="https://www.nasa.gov/podcasts/curious-universe/how-to-grow-plants-in-space/" target="_blank" rel="noopener">How to Grow Plants in Space</a> · <a href="https://www.nasa.gov/podcasts/curious-universe/up-and-away-with-sounding-rockets/" target="_blank" rel="noopener">Up &amp; Away with Sounding Rockets</a></div>
-        </div>
-      </div>
-
-        <div class="project">
-        <span class="pv pv-berry" aria-hidden="true"><svg class="doodle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-scope"></use></svg></span>
-        <div class="pbody">
-          <h3>Hubble Social Analytics</h3>
-          <div class="org">NASA</div>
-          <p>I built the Hubble team’s social media dashboard in R and Google Data Studio. I used ARIMA models to forecast trends.</p>
-        </div>
-      </div>
-
-        <div class="project">
-        <span class="pv pv-amber" aria-hidden="true"><svg class="doodle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-star"></use></svg></span>
-        <div class="pbody">
-          <h3>Kepler Light-Curve Analysis</h3>
-          <div class="org">NASA · Kepler</div>
-          <p>I filled gaps in Kepler’s stellar observations and applied Fourier transforms to detect repeating signals.</p>
-        </div>
-      </div>
-        </div>
-        </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="publications" class="reveal">
-    <div class="wrap sec-grid">
-      <div class="library-label"><h2 class="sec-label">Research library<svg class="doodle rail-spot rs-pubs c-violet" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-bubble"></use></svg></h2>
-      <svg class="scope" viewBox="0 0 160 114" aria-hidden="true" fill="none" stroke="#314d72" stroke-width="2.4" stroke-linejoin="round">
- <g transform="translate(122 26) rotate(-24)"><circle r="17" fill="#f5b497"/><ellipse rx="32" ry="6"/></g>
- <path d="M49 62L25 109M49 62l24 47M49 62v44" stroke-linecap="round"/>
- <g transform="translate(47 54) rotate(-24)"><path d="M-38-6h22V6h-22z" fill="#edb95b"/><rect x="-21" y="-11" width="52" height="22" rx="4" fill="#c5d5e6"/><path d="M26-14h9v28h-9z" fill="#83abdb"/></g>
- <circle cx="49" cy="62" r="5" fill="#fff6d7"/><path stroke="none" fill="#d69b3e" d="M31 7l3 10 10 3-10 3-3 10-3-10-10-3 10-3zM111 68l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
-</svg></div><div class="sec-body">
-              <div class="folder-pubs library">
-        <div class="library-tools" hidden>
-          <label>Search the library<input type="search" placeholder="Title, author, journal or year" id="query"></label>
-          <label>Topic<select id="topic"><option value="">All topics</option><option>Education</option><option>Genetics</option><option>Language</option><option>Mental health</option><option>Neurodiversity</option></select></label>
-          <label>Type<select id="kind"><option value="">All types</option><option>Journal articles</option><option>Books &amp; chapters</option><option>Public writing</option><option>Conference talks &amp; posters</option></select></label>
-          <span role="status" id="matches"></span><button type="button" id="clearSearch">Clear filters</button>
-        </div>
-        <article class="pub" id="cite-mental-health" data-topic="Mental health" data-kind="Journal articles">
-          <a class="pub-title" href="https://doi.org/10.1089/aut.2023.0167" target="_blank" rel="noopener">Meta-synthesis of autistic adults&rsquo; first-person perspectives about mental health-related services</a>
-                <span class="authors">Andoni, Eisenhower, Gudknecht &amp; Levitt &middot; <em>Autism in Adulthood</em> &middot; 2026</span>
-          <div class="links"><a href="#cite-mental-health">Citation link</a> <button hidden type="button">Copy citation</button></div>
-        </article>
-        <article class="pub" id="cite-special-education" data-topic="Education" data-kind="Journal articles">
-          <a class="pub-title" href="https://doi.org/10.1177/00144029251331861" target="_blank" rel="noopener">Characterizing the special education goals of autistic students: Latent class analysis with demographic and developmental covariates</a>
-                <span class="authors">Zajic, Gudknecht &amp; McIntyre &middot; <em>Exceptional Children</em> &middot; 2025</span>
-          <div class="links"><a href="#cite-special-education">Citation link</a> <button hidden type="button">Copy citation</button></div>
-        </article>
-        <article class="pub" id="cite-speech-divergence" data-topic="Language" data-kind="Journal articles">
-          <a class="pub-title" href="https://doi.org/10.1002/icd.70017" target="_blank" rel="noopener">The strengths of speech divergence in autistic people: Implications for assessment and support</a>
-                <span class="authors">Kapp &amp; Gudknecht &middot; <em>Infant and Child Development</em> &middot; 2025</span>
-          <div class="links"><a href="#cite-speech-divergence">Citation link</a> <button hidden type="button">Copy citation</button></div>
-        </article>
-        <article class="pub" id="cite-identity-language" data-topic="Language" data-kind="Journal articles">
-          <a class="pub-title" href="https://doi.org/10.1177/13623613241241202" target="_blank" rel="noopener">Person- and identity-first language in autism research: A systematic analysis of abstracts from 11 autism journals</a>
-                <span class="authors">Zajic &amp; Gudknecht &middot; <em>Autism</em> &middot; 2024</span>
-          <div class="links"><a href="#cite-identity-language">Citation link</a> <button hidden type="button">Copy citation</button></div>
-        </article>
-        <article class="pub" id="cite-equitable-education" data-topic="Education" data-kind="Books &amp; chapters">
-          <a class="pub-title" href="https://doi.org/10.4337/9781035315673.00062" target="_blank" rel="noopener">Neurodiversity movement, autistic people, and equitable education for all</a>
-                <span class="authors">Kapp &amp; Gudknecht &middot; <em>Elgar Encyclopedia of the Sociology of Education</em> &middot; 2025</span>
-          <div class="links"><a href="#cite-equitable-education">Citation link</a> <button hidden type="button">Copy citation</button></div>
-        </article>
-        <article class="pub" id="cite-together-we-roar" data-topic="Neurodiversity" data-kind="Books &amp; chapters">
-          <a class="pub-title" href="https://www.amazon.com/Together-We-Roar-Short-Autism/dp/B0CX34Y9WK" target="_blank" rel="noopener">Together We Roar: A Short Story About Autism</a>
-                <span class="authors">Children&rsquo;s picture book &middot; 2024</span>
-          <div class="links"><a href="#cite-together-we-roar">Citation link</a> <button hidden type="button">Copy citation</button></div>
-        </article>
-        <article class="pub" id="cite-sensory-city" data-topic="Neurodiversity" data-kind="Books &amp; chapters">
-          <a class="pub-title" href="https://www.amazon.com/Juliettes-Sensory-City-Processing-Differences/dp/B0D5CKL2Q4" target="_blank" rel="noopener">Juliette&rsquo;s Sensory City: A Short Story About Sensory Processing Differences</a>
-                <span class="authors">Children&rsquo;s picture book &middot; 2024</span>
-          <div class="links"><a href="#cite-sensory-city">Citation link</a> <button hidden type="button">Copy citation</button></div>
-        </article>
-        <article class="pub" id="cite-hari-srinivasan" data-topic="Neurodiversity" data-kind="Public writing">
-          <a class="pub-title" href="https://www.unesco.org/sdg4education2030/en/articles/meet-hari-autistic-minimally-speaking-multilingual-phd-student-changing-landscape-disability" target="_blank" rel="noopener">Meet Hari: an autistic, minimally-speaking multilingual PhD student changing the landscape of disability research and advocacy</a>
-                <span class="authors">UNESCO Education 2030 &middot; 2024 &middot; an interview with Hari Srinivasan</span>
-          <div class="links"><a href="#cite-hari-srinivasan">Citation link</a> <button hidden type="button">Copy citation</button></div>
-        </article>
-        <article class="pub" id="cite-pact-for-the-future" data-topic="Education" data-kind="Public writing">
-          <a class="pub-title" href="https://gcedclearinghouse.org/en/node/147978" target="_blank" rel="noopener">Including Education in the Pact for the Future: An SDG 4 Youth &amp; Student Network Contribution</a>
-                <span class="authors">Siddiqui, Gudknecht, Moreno Farf&aacute;n &amp; Mikdhar &middot; UNESCO &middot; 2024</span>
-          <div class="links"><a href="#cite-pact-for-the-future">Citation link</a> <button hidden type="button">Copy citation</button></div>
-        </article>
-        <article class="pub" id="cite-smooth-sailing" data-topic="Education" data-kind="Public writing">
-          <a class="pub-title" href="https://ies.ed.gov/learn/blog/smooth-sailing-using-neurodiversity-paradigm-developing-positive-classrooms-experiences-autistic" target="_blank" rel="noopener">Smooth sailing using the neurodiversity paradigm: Developing positive classroom experiences for autistic students</a>
-                <span class="authors">With Emily Weaver &middot; Institute of Education Sciences blog, from my ED internship &middot; 2023</span>
-          <div class="links"><a href="#cite-smooth-sailing">Citation link</a> <button hidden type="button">Copy citation</button></div>
-        </article>
-        <article class="pub" id="cite-engagement" data-topic="Neurodiversity" data-kind="Conference talks &amp; posters">
-          <span class="pub-title">Unpacking engagement in the neurodiversity movement: A latent class analysis of involvement, strengths-based perceptions, and self-advocacy</span>
-                <span class="authors">Gudknecht, Mair, Gillespie-Lynch, Gurba, Rivera, Kapp &amp; Dwyer &middot; INSAR, Seattle &middot; 2025 &middot; oral panel</span>
-          <div class="links"><a href="#cite-engagement">Citation link</a> <button hidden type="button">Copy citation</button></div>
-        </article>
-        <article class="pub" id="cite-columbia-advocacy" data-topic="Neurodiversity" data-kind="Conference talks &amp; posters">
-          <span class="pub-title">Neurodivergent at Columbia: Lessons learned from a student self-advocacy club</span>
-                <span class="authors">Gudknecht, Bakhteyar &amp; Zajic &middot; CUNY Neurodiversity Conference &middot; 2024 &middot; oral presentation</span>
-          <div class="links"><a href="#cite-columbia-advocacy">Citation link</a> <button hidden type="button">Copy citation</button></div>
-        </article>
-        <article class="pub" id="cite-educational-goals" data-topic="Education" data-kind="Conference talks &amp; posters">
-          <span class="pub-title">Characterizing the educational goals of autistic students: Latent class analysis with demographic and developmental covariates</span>
-                <span class="authors">Zajic, Gudknecht &amp; McIntyre &middot; AERA, Philadelphia &middot; 2024 &middot; symposium</span>
-          <div class="links"><a href="#cite-educational-goals">Citation link</a> <button hidden type="button">Copy citation</button></div>
-        </article>
-        <article class="pub" id="cite-actuallyautistic" data-topic="Neurodiversity" data-kind="Conference talks &amp; posters">
-          <span class="pub-title">#ActuallyAutistic: Examining autistic representation on TikTok</span>
-                <span class="authors">Gudknecht, Pattammaddy &amp; Zajic &middot; INSAR, Melbourne &middot; 2024 &middot; poster</span>
-          <div class="links"><a href="#cite-actuallyautistic">Citation link</a> <button hidden type="button">Copy citation</button></div>
-        </article>
-        <article class="pub" id="cite-abstracts" data-topic="Language" data-kind="Conference talks &amp; posters">
-          <span class="pub-title">Identity-first versus person-first language: An examination of abstracts from 11 autism research journals</span>
-                <span class="authors">Gudknecht &amp; Zajic &middot; INSAR, Stockholm &middot; 2023 &middot; poster</span>
-          <div class="links"><a href="#cite-abstracts">Citation link</a> <button hidden type="button">Copy citation</button></div>
-        </article>
-        <article class="pub" id="cite-genetics" data-topic="Genetics" data-kind="Conference talks &amp; posters">
-          <span class="pub-title">Large-scale cross-disorder study on penetrance and comorbidity of neuropsychiatric copy-number variants</span>
-                <span class="authors">Linner, Oetjens, Gudknecht et al. &middot; Behavior Genetics &middot; 2021 &middot; poster</span>
-          <div class="links"><a href="#cite-genetics">Citation link</a> <button hidden type="button">Copy citation</button></div>
-        </article><div class="plink panel-note"><a href="https://scholar.google.com/citations?user=ddCdV7wAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar &middot; 79 citations &middot; h-index 4</a></div>
-<div class="plink panel-note">Both books are listed on the <a href="https://autismbooksbyautisticauthors.com/picture-books/" target="_blank" rel="noopener">Autism Books by Autistic Authors Project</a>.</div></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="honors" class="reveal" data-nav="publications">
-    <div class="wrap sec-grid">
-      <h2 class="sec-label">Awards &amp; press<svg class="doodle rail-spot rs-honors c-amber" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-flag"></use></svg></h2>
-      <div class="sec-body">
-        <div class="edu-row">
-          <div class="edu"><b>Public Humanities Graduate Fellowship</b><span>Society of Fellows &amp; Heyman Center, Columbia University &middot; 2023&ndash;24</span>
-            <div class="plink edu-plink"><a href="https://sofheyman.org/news/public-humanities-fellow-leads-neurodiversity-projects-at-columbia-and-beyond" target="_blank" rel="noopener">Read the Society of Fellows story</a></div>
-          </div>
-          <div class="edu"><b>Flutie Fellow</b><span>Doug Flutie Jr. Foundation for Autism</span>
-            <div class="plink edu-plink"><a href="https://www.facebook.com/photo/?fbid=861048032725243&amp;set=a.366241395539245" target="_blank" rel="noopener">See the Flutie Foundation announcement</a></div>
-          </div>
-          <div class="edu"><b>Disability Research Champion Award</b><span>Columbia University &middot; 2023</span></div>
-          <div class="edu"><b>Stern &amp; Scheib Scholarship</b><span>Columbia University &middot; 2024</span></div>
-          <div class="edu"><b>Julie Louise Franck Scholarship</b><span>Columbia University &middot; 2024</span></div>
-          <div class="edu"><b>P. Criscuoli Endowed Tuition Scholarship</b><span>Columbia University &middot; 2021&ndash;2023</span></div>
-        </div>
-        <div class="press">
-          <p class="press-label">In the press</p>
-          <ul class="press-list">
-            <li><a href="https://us2.campaign-archive.com/?u=66c306eebb323868c3ce353c1&amp;id=41ab56ee5d" target="_blank" rel="noopener">The Hechinger Report</a> &middot; neurodivergent students in higher education &middot; 2024</li>
-            <li><a href="https://cardusf.wordpress.com/2024/04/03/self-advocate-sound-off-2/" target="_blank" rel="noopener">Self Advocate Sound Off</a> &middot; USF Center for Autism and Related Disabilities &middot; 2024</li>
-            <li><a href="https://www.ospreyobserver.com/2023/08/local-organization-strives-to-empower-and-support-neurodivergent-individuals-in-the-community/" target="_blank" rel="noopener">Osprey Observer</a> &middot; empowering neurodivergent individuals &middot; 2023</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="speaking" class="reveal">
-    <div class="wrap sec-grid">
-      <h2 class="sec-label">Public speaking<svg class="doodle rail-spot rs-speaking c-violet" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-mic"></use></svg></h2>
-      <div class="sec-body">
-<p class="section-note">I speak on public data, accessibility, and neurodiversity.</p>
-      <div class="folder folder-speaking">
-        <div class="folder-tabs" role="tablist" aria-label="Talk topics">
-          <button type="button" class="ftab ft-blue" role="tab" id="tab-spk-fed" aria-selected="true" aria-controls="panel-spk-fed">Federal &amp; OSEP</button>
-          <button type="button" class="ftab ft-berry" role="tab" id="tab-spk-un" aria-selected="false" aria-controls="panel-spk-un" tabindex="-1">United Nations &amp; global</button>
-          <button type="button" class="ftab ft-violet" role="tab" id="tab-spk-cam" aria-selected="false" aria-controls="panel-spk-cam" tabindex="-1">Campus &amp; community</button>
-        </div>
-        <div class="folder-body">
-          <div class="fpanel" role="tabpanel" id="panel-spk-fed" aria-labelledby="tab-spk-fed">
-            <div class="talks">
-              <div class="talk talk-video" data-yt="OBq8oy7y6fg" data-start="232">
-                        <button type="button" class="vplay" aria-label="Play video: OSEP Leadership Conference keynote"><img src="assets/images/juliette-gudknecht-co-delivering-the-osep-leader.jpg" alt="Juliette Gudknecht co-delivering the OSEP Leadership Conference keynote" loading="lazy"><svg class="playmark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 4.6 C13.5 4.8 4.9 13.4 5.1 24.2 C5.3 34.8 13.9 43.3 24.3 43.1 C34.8 42.9 43.3 34.3 43.1 23.8 C42.9 13.2 34.4 4.4 24 4.6 Z" fill="rgba(24, 20, 24, 0.55)" stroke="#fff" stroke-width="2.2"></path><path d="M19.6 15.8 L33.4 24 L19.6 32.2 Z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"></path></svg></button>
-                        <span class="talk-title">OSEP Leadership Conference keynote</span>
-                        <span class="talk-desc">The Assistant Secretary invited me to give the keynote alongside her.</span>
-                        <span class="a11y-cap">Image: Juliette Gudknecht co-delivering the OSEP Leadership Conference keynote.</span>
-                      </div>
-              <div class="talk-note-card"><b>More recent federal talks</b>An autism awareness presentation to the full Office of Special Education Programs, a fiscal-data event with 11 states for the Center for IDEA Fiscal Reporting, the DaSy Institute, and an AI session for my division.</div>
-            </div>
-          </div>
-          <div class="fpanel" role="tabpanel" id="panel-spk-un" aria-labelledby="tab-spk-un" hidden>
-            <div class="shots shots-one photo-in"><button class="shot photo photo-link" type="button" aria-label="View photo: At the International Day of Education, United Nations Headquarters."><svg class="photo-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-camera"></use></svg><img src="assets/images/juliette-gudknecht-at-the-international-day-of-e.jpg" alt="Juliette Gudknecht at the International Day of Education, United Nations Headquarters." width="720" height="720"><span class="shot-cap">At the International Day of Education, United Nations Headquarters.</span></button></div>
-            <div class="talks">
-              <div class="talk featured talk-video" data-yt="bdNBnRp6l0M">
-                        <button type="button" class="vplay" aria-label="Play video: The Right to Higher Education"><img src="assets/images/juliette-gudknecht-on-a-united-nations-panel-abo.jpg" alt="Juliette Gudknecht on a United Nations panel about the right to higher education for students with disabilities" loading="lazy"><svg class="playmark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 4.6 C13.5 4.8 4.9 13.4 5.1 24.2 C5.3 34.8 13.9 43.3 24.3 43.1 C34.8 42.9 43.3 34.3 43.1 23.8 C42.9 13.2 34.4 4.4 24 4.6 Z" fill="rgba(24, 20, 24, 0.55)" stroke="#fff" stroke-width="2.2"></path><path d="M19.6 15.8 L33.4 24 L19.6 32.2 Z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"></path></svg></button>
-                        <span class="talk-copy">
-                        <span class="talk-title">The Right to Higher Education</span>
-                        <span class="talk-desc">A panel on higher education for students with disabilities at United Nations Headquarters.</span>
-                        <span class="talk-desc">UNESCO covered the panel in its <a href="https://www.unesco.org/en/articles/breaking-barriers-higher-education-and-students-disabilities" target="_blank" rel="noopener">event recap</a> and its <a href="https://www.unesco.org/sdg4education2030/en/articles/meaningful-youth-engagement-2024-ecosoc-youth-forum-path-towards-summit-future" target="_blank" rel="noopener">ECOSOC Youth Forum report</a>.</span>
-                        <span class="a11y-cap">Image: Juliette Gudknecht on a United Nations panel about the right to higher education for students with disabilities.</span>
-                        </span>
-                      </div>
-              <div class="talk talk-video" data-yt="Pl1tAu6ME3o">
-                        <button type="button" class="vplay" aria-label="Play video: International Day of Education"><img src="assets/images/juliette-gudknecht-at-the-international-day-of-e-9.jpg" alt="Juliette Gudknecht at the International Day of Education at United Nations Headquarters" loading="lazy"><svg class="playmark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 4.6 C13.5 4.8 4.9 13.4 5.1 24.2 C5.3 34.8 13.9 43.3 24.3 43.1 C34.8 42.9 43.3 34.3 43.1 23.8 C42.9 13.2 34.4 4.4 24 4.6 Z" fill="rgba(24, 20, 24, 0.55)" stroke="#fff" stroke-width="2.2"></path><path d="M19.6 15.8 L33.4 24 L19.6 32.2 Z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"></path></svg></button>
-                        <span class="talk-title">International Day of Education</span>
-                        <span class="talk-desc">Posed autism-advocacy questions to international leaders at United Nations Headquarters.</span>
-                        <span class="a11y-cap">Image: Juliette Gudknecht at the International Day of Education at United Nations Headquarters.</span>
-                      </div>
-              <div class="talk talk-video" data-yt="pIr_NRm82Z8">
-                        <button type="button" class="vplay" aria-label="Play video: Safe spaces for autistic students"><img src="assets/images/juliette-gudknecht-speaking-at-the-global-campai.jpg" alt="Juliette Gudknecht speaking at the Global Campaign for Education" loading="lazy"><svg class="playmark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 4.6 C13.5 4.8 4.9 13.4 5.1 24.2 C5.3 34.8 13.9 43.3 24.3 43.1 C34.8 42.9 43.3 34.3 43.1 23.8 C42.9 13.2 34.4 4.4 24 4.6 Z" fill="rgba(24, 20, 24, 0.55)" stroke="#fff" stroke-width="2.2"></path><path d="M19.6 15.8 L33.4 24 L19.6 32.2 Z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"></path></svg></button>
-                        <span class="talk-title">Safe spaces for autistic students</span>
-                        <span class="talk-desc">A talk for the Global Campaign for Education, a worldwide coalition of education-advocacy groups.</span>
-                        <span class="a11y-cap">Image: Juliette Gudknecht speaking at the Global Campaign for Education.</span>
-                      </div>
-            </div>
-          </div>
-          <div class="fpanel" role="tabpanel" id="panel-spk-cam" aria-labelledby="tab-spk-cam" hidden>
-            <div class="shots shots-one photo-in"><button class="shot photo photo-link" type="button" aria-label="View photo: Presenting on autism and neurodiversity."><svg class="photo-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-camera"></use></svg><img src="assets/images/juliette-gudknecht-presenting-at-a-podium.jpg" alt="Juliette Gudknecht presenting at a podium." width="720" height="720"><span class="shot-cap">Presenting on autism and neurodiversity.</span></button></div>
-            <div class="talks">
-              <div class="talk talk-static">
-                        <img src="assets/images/juliette-gudknecht-presenting-in-front-of-her-ti.jpg" alt="Juliette Gudknecht presenting in front of her title slide at the University of Oxford" width="880" height="660" loading="lazy" style="object-position: top;">
-                        <span class="talk-title">Invited talk at the University of Oxford</span>
-                        <span class="talk-desc">A talk on participatory autism research, using stigma and anti-ableist language as a case study (2024).</span>
-                        <span class="a11y-cap">Image: Juliette Gudknecht presenting at the University of Oxford.</span>
-                      </div>
-              <div class="talk talk-video" data-yt="aCb8njOc7mM">
-                        <button type="button" class="vplay" aria-label="Play video: Introduction to Neurodiversity"><img src="assets/images/juliette-gudknecht-presenting-at-the-2024-neurod.jpg" alt="Juliette Gudknecht presenting at the 2024 Neurodiversity Awareness Day at Columbia University" loading="lazy"><svg class="playmark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 4.6 C13.5 4.8 4.9 13.4 5.1 24.2 C5.3 34.8 13.9 43.3 24.3 43.1 C34.8 42.9 43.3 34.3 43.1 23.8 C42.9 13.2 34.4 4.4 24 4.6 Z" fill="rgba(24, 20, 24, 0.55)" stroke="#fff" stroke-width="2.2"></path><path d="M19.6 15.8 L33.4 24 L19.6 32.2 Z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"></path></svg></button>
-                        <span class="talk-title">Introduction to Neurodiversity</span>
-                        <span class="talk-desc">The annual Neurodiversity Awareness Day at Columbia University (2024).</span>
-                        <span class="a11y-cap">Image: Juliette Gudknecht presenting at the 2024 Neurodiversity Awareness Day at Columbia University.</span>
-                      </div>
-              <div class="talk talk-video" data-yt="snlFFSGIrGI">
-                        <button type="button" class="vplay" aria-label="Play video: Autistic Pride Day 2024"><img src="assets/images/juliette-gudknecht-speaking-at-autistic-pride-da.jpg" alt="Juliette Gudknecht speaking at Autistic Pride Day 2024 in Brooklyn, New York" width="880" height="496" loading="lazy"><svg class="playmark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 4.6 C13.5 4.8 4.9 13.4 5.1 24.2 C5.3 34.8 13.9 43.3 24.3 43.1 C34.8 42.9 43.3 34.3 43.1 23.8 C42.9 13.2 34.4 4.4 24 4.6 Z" fill="rgba(24, 20, 24, 0.55)" stroke="#fff" stroke-width="2.2"></path><path d="M19.6 15.8 L33.4 24 L19.6 32.2 Z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"></path></svg></button>
-                        <span class="talk-title">Autistic Pride Day 2024</span>
-                        <span class="talk-desc">A talk at the Autistic Pride Day celebration in Brooklyn, New York (2024).</span>
-                        <span class="a11y-cap">Image: Juliette Gudknecht speaking at Autistic Pride Day 2024 in Brooklyn, New York.</span>
-                      </div>
-              <div class="talk talk-video" data-yt="eTpnZxUKjWw">
-                        <button type="button" class="vplay" aria-label="Play video: Neurodiversity Awareness Day opening"><img src="assets/images/juliette-gudknecht-co-hosting-the-2023-neurodive.jpg" alt="Juliette Gudknecht co-hosting the 2023 Neurodiversity Awareness Day at Columbia University" loading="lazy"><svg class="playmark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 4.6 C13.5 4.8 4.9 13.4 5.1 24.2 C5.3 34.8 13.9 43.3 24.3 43.1 C34.8 42.9 43.3 34.3 43.1 23.8 C42.9 13.2 34.4 4.4 24 4.6 Z" fill="rgba(24, 20, 24, 0.55)" stroke="#fff" stroke-width="2.2"></path><path d="M19.6 15.8 L33.4 24 L19.6 32.2 Z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"></path></svg></button>
-                        <span class="talk-title">Neurodiversity Awareness Day opening</span>
-                        <span class="talk-desc">Co-hosted the 2023 event at Columbia University with Ara Bakhteyar.</span>
-                        <span class="a11y-cap">Image: Juliette Gudknecht co-hosting the 2023 Neurodiversity Awareness Day at Columbia University.</span>
-                      </div>
-              <div class="talk-note-card"><b>More campus talks</b>The keynote at the City University of New York’s 2026 Neurodiversity Conference, on how universities can help neurodivergent students feel they belong, and Bloomsburg University’s 2024 Career Pathways Panel.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <p class="invite"><a href="mailto:juliettegudknecht14@gmail.com?subject=Speaking%20invitation">Email me</a> about a keynote, panel, or workshop.</p>
       </div>
     </div>
   </section>
@@ -1498,7 +1519,7 @@
           <path d="M110 25 L144 8 L127 34 L121 24 Z M144 8 L121 24" fill="none" stroke="#3f7ab0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"></path>
         </svg>
         <svg class="contact-planet" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-planet"></use></svg>
-        <p>Email me about federal data, research, or speaking. I occasionally take on outside projects when federal ethics rules permit.</p>
+        <p>This is the last stop, and I would be glad to hear from you. Email me about federal data, research, or speaking. I occasionally take on outside projects when federal ethics rules permit.</p>
         <div class="actions">
           <a class="btn primary" href="mailto:juliettegudknecht14@gmail.com">Email me</a>
           <a class="btn" href="https://www.linkedin.com/in/juliettegudknecht/" target="_blank" rel="noopener">LinkedIn</a>
@@ -1513,7 +1534,7 @@
 </main>
 
 <footer>
-  <div class="wrap foot-thanks">Thanks for scrolling all the way down. <svg class="foot-smile" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-smile"></use></svg></div>
+  <div class="wrap foot-thanks">Thank you for riding. <svg class="foot-smile" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#d-smile"></use></svg></div>
   <div class="wrap footer-inner">
     <div>&copy; 2026 Juliette Gudknecht · views my own</div>
     <div class="footer-links">

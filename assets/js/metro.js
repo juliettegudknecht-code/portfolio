@@ -1,0 +1,456 @@
+/* Metro map: moves the train, runs the camera, and opens station pop-ups.
+   Without JavaScript the section is a plain list of every stop. */
+(() => {
+  const root = document.getElementById('metro');
+  if (!root) return;
+  const $ = s => root.querySelector(s);
+  const all = s => [...root.querySelectorAll(s)];
+
+  const NAMES = {p:'Plum Line', l:'Lilac Line', k:'Pink Line'};
+  const CODE = {p:'PL', l:'LC', k:'PK'};
+  const ORDER = ['p','l','k'];
+  const DWELL = 4200;
+  const CAR = 52, CAR_SCALE = 1.22;
+
+  const scroller = $('.metro-scroll'), map = $('.metro-map'), svg = map.querySelector('svg');
+  const train = $('.metro-train'), cars = all('.car'), streak = $('.metro-streak');
+  const prev = $('.metro-prev'), next = $('.metro-next'), ride = $('.metro-ride');
+  const buttons = all('button.metro-station');
+  const viewWidth = svg.viewBox.baseVal.width;
+
+  $('.metro-ui').hidden = false;
+  $('.metro-lines').hidden = false;
+  const dialog = document.getElementById('stationDialog'), stage = $('.station-stage'), stops = $('.metro-stops');
+  const articles = [...stops.children];
+  stage.append(...articles);
+  // Print shows every station as a plain list.
+  addEventListener('beforeprint', () => stops.append(...articles));
+  addEventListener('afterprint', () => stage.append(...articles));
+
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    (document.documentElement.getAttribute('data-a11y') || '').includes('motion');
+
+  // Each line knows its track and how far along it every station sits.
+  const lines = {};
+  for (const id of ORDER) {
+    const track = document.getElementById('track-' + id);
+    const length = track.getTotalLength();
+    const stops = buttons.filter(b => b.dataset.lines.includes(id)).map(button => {
+      const x = parseFloat(button.style.getPropertyValue('--x')) / 100 * viewWidth;
+      let lo = 0, hi = length;               // tracks only ever run left to right
+      for (let i = 0; i < 24; i++) {
+        const mid = (lo + hi) / 2;
+        if (track.getPointAtLength(mid).x < x) lo = mid; else hi = mid;
+      }
+      return {button, at:lo};
+    }).sort((a, b) => a.at - b.at);
+    lines[id] = {track, length, stops};
+  }
+
+  let line = 'p', index = lines.p.stops.length - 1, at = lines.p.stops[index].at;
+  let frame = 0, timer = 0, riding = false, visible = false;
+
+  // Past either end of the track the train continues in a straight line.
+  function place(car, s) {
+    const {track, length} = lines[line];
+    const on = Math.max(0, Math.min(length, s));
+    const p = track.getPointAtLength(on);
+    const a = track.getPointAtLength(Math.max(0, on - 1)), b = track.getPointAtLength(Math.min(length, on + 1));
+    const angle = Math.atan2(b.y - a.y, b.x - a.x), extra = s - on;
+    car.setAttribute('transform', `translate(${p.x + Math.cos(angle) * extra} ${p.y + Math.sin(angle) * extra}) rotate(${angle * 180 / Math.PI}) scale(${CAR_SCALE})`);
+    return p;
+  }
+  function draw(speed = 0) {
+    const {length, stops} = lines[line];
+    cars.forEach((car, i) => { if (i !== 1) place(car, at + (i - 1) * CAR); });
+    const point = place(cars[1], at);
+    const tail = Math.min(190, Math.abs(speed) * 140);
+    if (tail < 4) streak.style.visibility = 'hidden';
+    else {
+      const start = Math.max(0, speed > 0 ? at - tail : at), end = Math.min(length, speed > 0 ? at : at + tail);
+      streak.style.visibility = 'visible';
+      streak.setAttribute('stroke-dasharray', `0 ${start} ${Math.max(0, end - start)} ${length}`);
+    }
+    for (const stop of stops) stop.button.classList.toggle('is-passing', speed !== 0 && Math.abs(stop.at - at) < 48);
+    root.classList.toggle('is-arriving', speed !== 0);
+    return point;
+  }
+
+  /* Camera: scale the map inside its fixed frame and scroll to keep a point centred. */
+  let zoom = 1;
+  const FIT = 1, NEAR = 2.3, MAX = 3.2;
+  function fitFrame() {
+    scroller.style.setProperty('--map-h', map.offsetHeight + 26 + 'px');
+  }
+  function view() {                          // the svg point now at the centre
+    const unit = map.offsetWidth / viewWidth * zoom;
+    return {x:(scroller.scrollLeft + scroller.clientWidth / 2) / unit, y:(scroller.scrollTop + scroller.clientHeight / 2) / unit, z:zoom};
+  }
+  function look(x, y, z) {
+    zoom = z;
+    map.style.transform = z === 1 ? '' : `scale(${z})`;
+    const unit = map.offsetWidth / viewWidth * z;
+    scroller.scrollLeft = x * unit - scroller.clientWidth / 2;
+    scroller.scrollTop = z === 1 ? 0 : y * unit - scroller.clientHeight / 2;
+  }
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  let camFrame = 0;
+  function zoomTo(x, y, z, time = 500, done) {
+    cancelAnimationFrame(camFrame);
+    if (still()) { look(x, y, z); if (done) done(); return; }
+    const from = view();
+    let begun = 0;
+    const step = now => {
+      begun = begun || now;
+      const t = Math.min(1, (now - begun) / time), k = ease(t);
+      look(from.x + (x - from.x) * k, from.y + (y - from.y) * k, from.z * Math.pow(z / from.z, k));
+      if (t < 1) camFrame = requestAnimationFrame(step); else if (done) done();
+    };
+    camFrame = requestAnimationFrame(step);
+  }
+  const middle = () => svg.viewBox.baseVal.height / 2;
+
+  // Run the train to a point on its line. close: camera height while travelling.
+  function travel(target, {express = false, close = zoom, then} = {}) {
+    cancelAnimationFrame(frame);
+    cancelAnimationFrame(camFrame);
+    const from = at, distance = target - from, start = view();
+    const finish = () => { if (then) then(); };
+    if (still()) { at = target; const p = draw(); look(p.x, p.y, close); return finish(); }
+    const time = express ? 3400 : Math.abs(distance) < 1 ? 420 : Math.max(700, Math.min(1500, 480 + Math.abs(distance) * 1.6));
+    let begun = 0, last = 0;
+    const step = now => {
+      if (!begun) begun = last = now;
+      const t = Math.min(1, (now - begun) / time), was = at;
+      at = from + distance * ease(t);
+      const p = draw(t < 1 ? (at - was) / Math.max(1, now - last) || (Math.sign(distance) || 1) * .001 : 0);
+      const k = Math.min(1, t * 2.2), hold = ease(k);
+      look(start.x + (p.x - start.x) * hold, start.y + (p.y - start.y) * hold, start.z * Math.pow(close / start.z, ease(t)));
+      last = now;
+      if (t < 1) frame = requestAnimationFrame(step); else finish();
+    };
+    frame = requestAnimationFrame(step);
+  }
+
+  // Console: the same moves as the buttons, typed.
+  const log = $('.console-log'), prompt = $('.console input');
+  let logged = null;
+  function print(text, kind = '') {
+    const row = document.createElement('div');
+    row.className = kind;
+    row.textContent = text;
+    log.append(row);
+    while (log.children.length > 60) log.firstChild.remove();
+    log.scrollTop = log.scrollHeight;
+  }
+  const LINE_WORDS = {plum:'p', pl:'p', lilac:'l', lc:'l', pink:'k', pk:'k'};
+  function find(word) {
+    const w = word.toLowerCase();
+    return buttons.find(b => b.dataset.station === w) ||
+      (w.length > 1 && buttons.find(b => b.textContent.toLowerCase().includes(w)));
+  }
+  function run(source) {
+    print('>>> ' + source, 'cmd');
+    const [, name, raw = ''] = source.trim().match(/^([a-z_]+)\s*(?:\(\s*(.*?)\s*\)|\s+(.*))?$/i) || [];
+    const arg = (raw || (source.trim().match(/^[a-z_]+\s+(.*)$/i) || [])[1] || '').replace(/^["']|["']$/g, '');
+    const to = (word, options) => {
+      const button = word && find(word);
+      if (!button) return print(`StationNotFound: "${word}". Try stations()`);
+      const l = button.dataset.lines.includes(line) ? line : button.dataset.lines[0];
+      go(l, lines[l].stops.findIndex(s => s.button === button), options);
+    };
+    stopRide();
+    switch ((name || '').toLowerCase()) {
+      case 'help': return print('open("hud")   ride to a station and open the doors\ngo("unesco")  ride there, doors closed\nride("pink")  ride a whole line: plum, lilac or pink\nnext()  prev()  zoom(2)  map()  stations()');
+      case 'stations': return print(ORDER.map(l => CODE[l] + '  ' + lines[l].stops.map(s => s.button.dataset.station).join(', ')).join('\n'));
+      case 'open': return to(arg, {close:NEAR, then:openDoors});
+      case 'go': return to(arg);
+      case 'next': return step(1);
+      case 'prev': return step(-1);
+      case 'surprise': {
+        const others = buttons.filter(b => b !== lines[line].stops[index].button);
+        return to(others[Math.floor(Math.random() * others.length)].dataset.station, {close:NEAR, then:openDoors});
+      }
+      case 'map': { const p = draw(); return zoomTo(p.x, middle(), FIT); }
+      case 'zoom': { const p = draw(), z = parseFloat(arg); return z ? zoomTo(p.x, p.y, Math.max(FIT, Math.min(MAX, z)), 600) : print('zoom(1) to zoom(3.2)'); }
+      case 'ride': {
+        const l = arg ? LINE_WORDS[arg.toLowerCase()] : line;
+        if (!l) return print(`LineNotFound: "${arg}". Try plum, lilac or pink`);
+        if (still()) return print('Reduced motion is on, so rides are off. Try next()');
+        go(l, 0, {close:NEAR});
+        return startRide();
+      }
+      default: return print(`NameError: "${source.trim()}" is not a command. Try help()`);
+    }
+  }
+  // A pick types its own code, one character at a time; the visitor presses Enter.
+  const enter = $('.console-enter');
+  let typing = 0;
+  function ready(on) { enter.disabled = !on; enter.classList.toggle('is-ready', on); }
+  function type(code, focus) {
+    clearTimeout(typing);
+    ready(false);
+    prompt.value = '';
+    const done = () => { ready(true); if (focus) enter.focus({preventScroll:true}); };
+    if (still()) { prompt.value = code; return done(); }
+    const key = () => {
+      prompt.value = code.slice(0, prompt.value.length + 1);
+      if (prompt.value.length < code.length) typing = setTimeout(key, 55 + Math.random() * 60); else done();
+    };
+    typing = setTimeout(key, 120);
+  }
+  all('.console-picks button').forEach(b => b.addEventListener('click', () => type(b.dataset.code, true)));
+  prompt.addEventListener('input', () => { clearTimeout(typing); ready(prompt.value.trim() !== ''); });
+  $('.console').addEventListener('submit', e => {
+    e.preventDefault();
+    const source = prompt.value;
+    if (!source.trim()) return;
+    prompt.value = '';
+    ready(false);
+    // Bring the map into view so the train is seen leaving.
+    const frameTop = $('.metro-frame').getBoundingClientRect().top;
+    if (frameTop < 70) $('.metro-frame').scrollIntoView({block:'start', behavior:still() ? 'instant' : 'smooth'});
+    run(source);
+  });
+
+  function show() {
+    const {stops} = lines[line], current = stops[index].button;
+    for (const b of buttons) {
+      b.tabIndex = b === current ? 0 : -1;
+      if (b === current) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    }
+    for (const article of articles) article.hidden = article.id !== 'stop-' + current.dataset.station;
+    dialog.setAttribute('aria-label', current.querySelector('b').textContent + ' station');
+    const rows = stops.slice(index, index + 3).map((s, i) => {
+      const row = document.createElement('tr');
+      for (const text of [CODE[line], s.button.querySelector('b').textContent, s.button.dataset.year, i ? String(i) : 'BRD']) {
+        const cell = document.createElement('td');
+        cell.textContent = text;
+        row.append(cell);
+      }
+      return row;
+    });
+    $('.board tbody').replaceChildren(...rows);
+    for (const b of all('.metro-lines button')) b.setAttribute('aria-pressed', String(b.dataset.line === line));
+    train.setAttribute('class', 'metro-train line-' + line);
+    streak.setAttribute('class', 'metro-streak line-' + line);
+    streak.setAttribute('d', lines[line].track.getAttribute('d'));
+    if (current !== logged) { print(`train.arrive("${current.dataset.station}")  # ${NAMES[line]}`); logged = current; }
+    const onward = index < stops.length - 1 ? 'Next stop' : 'Change to ' + NAMES[following()];
+    for (const b of [prev, $('.dlg-prev')]) b.disabled = index === 0;
+    for (const b of [next, $('.dlg-next')]) b.textContent = onward;
+  }
+  const following = () => ORDER[(ORDER.indexOf(line) + 1) % ORDER.length];
+
+  function go(toLine, toIndex, options) {
+    if (toLine !== line) {
+      // Change trains here if this station serves the new line; otherwise the
+      // new train pulls in from the nearer end of its line.
+      const here = lines[line].stops[index].button;
+      const {stops, length} = lines[toLine];
+      for (const b of buttons) b.classList.remove('is-passing');
+      const shared = stops.find(s => s.button === here);
+      const target = stops[toIndex].at;
+      line = toLine;
+      at = shared ? shared.at : target < length / 2 ? -160 : length + 160;
+    }
+    index = toIndex;
+    show();
+    travel(lines[line].stops[index].at, options);
+  }
+
+  function openDoors() {
+    if (dialog.open) return;
+    dialog.classList.remove('is-opening');
+    stage.scrollTop = 0;
+    dialog.showModal();
+    stage.focus({preventScroll:true});
+    if (still()) return;
+    dialog.classList.add('is-opening');
+    setTimeout(() => dialog.classList.remove('is-opening'), 1100);
+  }
+  // Ride in, zoom to the platform, open the doors.
+  const visit = (toLine, toIndex) => go(toLine, toIndex, {close:NEAR, then:openDoors});
+  function step(by) {
+    stopRide();
+    const inside = dialog.open, options = {close:inside ? NEAR : zoom};
+    if (by < 0) { if (index > 0) go(line, index - 1, options); }
+    else if (index < lines[line].stops.length - 1) go(line, index + 1, options);
+    else go(following(), 0, options);
+    if (inside) { stage.scrollTop = 0; stage.focus({preventScroll:true}); }
+  }
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => {
+    lines[line].stops[index].button.focus({preventScroll:true});
+    const p = draw();
+    zoomTo(p.x, middle(), FIT, 700);
+  });
+  $('.dlg-close').addEventListener('click', () => dialog.close());
+  $('.dlg-prev').addEventListener('click', () => step(-1));
+  $('.dlg-next').addEventListener('click', () => step(1));
+
+  function stopRide(settle) {
+    if (riding && settle) { const p = draw(); zoomTo(p.x, middle(), FIT, 700); }
+    riding = false;
+    clearTimeout(timer);
+    ride.textContent = 'Ride this line';
+  }
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (still()) return stopRide(true);
+      if (visible && !document.hidden) go(line, index + 1, {close:NEAR});
+      if (index >= lines[line].stops.length - 1) timer = setTimeout(() => stopRide(true), DWELL); else schedule();
+    }, DWELL);
+  }
+
+  buttons.forEach(button => button.addEventListener('click', () => {
+    stopRide();
+    const to = button.dataset.lines.includes(line) ? line : button.dataset.lines[0];
+    if (dragged) return;
+    visit(to, lines[to].stops.findIndex(s => s.button === button));
+  }));
+  map.addEventListener('keydown', e => {
+    const last = lines[line].stops.length - 1;
+    const to = {ArrowRight:Math.min(last, index + 1), ArrowLeft:Math.max(0, index - 1), Home:0, End:last}[e.key];
+    let toLine = line, toIndex = to;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      const rows = ['l','p','k'];            // top to bottom on the map
+      toLine = rows[rows.indexOf(line) + (e.key === 'ArrowDown' ? 1 : -1)];
+      if (!toLine) return e.preventDefault();
+      const x = b => parseFloat(b.style.getPropertyValue('--x'));
+      const here = x(lines[line].stops[index].button);
+      const gaps = lines[toLine].stops.map(s => Math.abs(x(s.button) - here));
+      toIndex = gaps.indexOf(Math.min(...gaps));
+    }
+    if (toIndex === undefined) return;
+    e.preventDefault();
+    stopRide();
+    go(toLine, toIndex);
+    lines[line].stops[index].button.focus({preventScroll:true});
+  });
+  all('.metro-lines button').forEach(b => b.addEventListener('click', () => { stopRide(); go(b.dataset.line, 0); }));
+  prev.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  $('.metro-open').addEventListener('click', () => { stopRide(); visit(line, index); });
+  ride.addEventListener('click', () => {
+    if (riding) return stopRide(true);
+    if (index === lines[line].stops.length - 1) go(line, 0, {close:NEAR}); else go(line, index + 1, {close:NEAR});
+    startRide();
+  });
+  function startRide() {
+    riding = true;
+    ride.textContent = 'Stop the train';
+    schedule();
+  }
+
+  // Zoom: buttons, ctrl or pinch on a trackpad, two fingers, and drag to pan.
+  const clamp = z => Math.max(FIT, Math.min(MAX, z));
+  all('[data-zoom]').forEach(b => b.addEventListener('click', () => {
+    stopRide();
+    const v = view(), z = {in:clamp(zoom * 1.5), out:clamp(zoom / 1.5), all:FIT}[b.dataset.zoom];
+    const p = b.dataset.zoom === 'in' && zoom === 1 ? draw() : v;
+    zoomTo(p.x, p.y, z, 350);
+  }));
+  function zoomAt(clientX, clientY, z) {
+    cancelAnimationFrame(camFrame); cancelAnimationFrame(frame); at = lines[line].stops[index].at; draw();
+    const box = scroller.getBoundingClientRect(), px = clientX - box.left, py = clientY - box.top;
+    const mx = (scroller.scrollLeft + px) / zoom, my = (scroller.scrollTop + py) / zoom;
+    zoom = clamp(z);
+    map.style.transform = zoom === 1 ? '' : `scale(${zoom})`;
+    scroller.scrollLeft = mx * zoom - px;
+    scroller.scrollTop = my * zoom - py;
+  }
+  scroller.addEventListener('wheel', e => {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    zoomAt(e.clientX, e.clientY, zoom * Math.exp(-e.deltaY * .01));
+  }, {passive:false});
+  let pinch = null;
+  const spread = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  scroller.addEventListener('touchstart', e => { if (e.touches.length === 2) { stopRide(); pinch = {d:spread(e.touches), z:zoom}; } }, {passive:true});
+  scroller.addEventListener('touchmove', e => {
+    if (!pinch || e.touches.length !== 2) return;
+    e.preventDefault();
+    const [a, b] = e.touches;
+    zoomAt((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2, pinch.z * spread(e.touches) / pinch.d);
+  }, {passive:false});
+  scroller.addEventListener('touchend', () => { pinch = null; });
+  let drag = null, dragged = false;
+  scroller.addEventListener('pointerdown', e => {
+    dragged = false;
+    if (e.pointerType === 'mouse' && e.button === 0) drag = {x:e.clientX, y:e.clientY, l:scroller.scrollLeft, t:scroller.scrollTop};
+  });
+  addEventListener('pointermove', e => {
+    if (!drag) return;
+    if (!dragged && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+    dragged = true;
+    cancelAnimationFrame(camFrame);
+    scroller.classList.add('is-dragging');
+    scroller.scrollLeft = drag.l - e.clientX + drag.x;
+    scroller.scrollTop = drag.t - e.clientY + drag.y;
+  });
+  addEventListener('pointerup', () => { drag = null; scroller.classList.remove('is-dragging'); });
+
+  // Links straight to a station, including addresses from the earlier layout.
+  const MOVED = {work:'hud', 'featured-work':'hud', projects:'osep', education:'education', skills:'skills', publications:'library', honors:'awards', speaking:'keynote'};
+  function route() {
+    const hash = location.hash.slice(1);
+    const id = hash.startsWith('stop-') ? hash.slice(5) : hash.startsWith('cite-') ? 'library' : MOVED[hash];
+    const button = buttons.find(b => b.dataset.station === id);
+    if (!button) return;
+    document.documentElement.classList.remove('show-intro');
+    stopRide();
+    const to = button.dataset.lines[0], i = lines[to].stops.findIndex(s => s.button === button);
+    if (dialog.open || hash.startsWith('cite-')) {
+      line = to; index = i; at = lines[to].stops[i].at; show(); draw(); openDoors();
+      return;
+    }
+    root.querySelector('.metro-frame').scrollIntoView({block:'center', behavior:'instant'});
+    visit(to, i);
+  }
+  addEventListener('hashchange', route);
+  // Choosing the same link twice still opens the station.
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    if (dialog.open && !/^#(stop|cite)-/.test(a.hash)) dialog.close();
+    if (a.hash === location.hash) setTimeout(route);
+  });
+
+  fitFrame();
+  new ResizeObserver(() => { fitFrame(); if (zoom === 1 && !frame) look(draw().x, 0, 1); }).observe(scroller);
+  show();
+  look(draw().x, 0, 1);
+  route();
+
+  // The first command types itself when the console comes into view.
+  if ('IntersectionObserver' in window) {
+    const hello = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      hello.disconnect();
+      if (!prompt.value && document.activeElement !== prompt) type('ride("pink")', false);
+    }, {threshold:.6});
+    hello.observe($('.console'));
+    // Enter works from anywhere while a typed command is waiting on screen.
+    addEventListener('keydown', e => {
+      const box = $('.console').getBoundingClientRect();
+      if (e.key === 'Enter' && document.activeElement === document.body && !enter.disabled && !dialog.open && box.top < innerHeight && box.bottom > 0) enter.click();
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    let arrived = false;
+    // The opening express run: end to end on the Plum Line, once.
+    new IntersectionObserver(entries => {
+      visible = entries[entries.length - 1].isIntersecting;
+      if (!visible || arrived || document.documentElement.classList.contains('show-intro')) return;
+      arrived = true;
+      if (still() || dialog.open || location.hash.startsWith('#stop-') || line !== 'p' || index !== lines.p.stops.length - 1) return;
+      const target = lines.p.stops[index].at;
+      at = -160;
+      scroller.scrollLeft = 0;
+      travel(target, {express:true});
+    }, {threshold:[0, .5, .75]}).observe(map);
+  } else visible = true;
+})();
