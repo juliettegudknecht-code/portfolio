@@ -531,3 +531,14 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 @media screen { html[data-a11y] body .station-body .paint :is(.paint-label,.paint-note) { color:#fff !important; } html[data-a11y~="contrast"] body .paint-row button:not([aria-pressed=true]), html[data-a11y~="contrast"] body .paint-go button:not(.paint-ride) { border-color:#fff; color:#fff; } }
 @media screen { html[data-a11y~="contrast"] body #stop-design#stop-design .paint :is(.paint-label,.paint-note) { color:#fff !important; } }
 @media screen { html[data-a11y~="contrast"] body #stop-design#stop-design .specimens .sp-dot { color:#fff !important; } }
+@media screen {
+  /* Initials on the ticket, and the way to the simple page */
+  .ticket-name { display:flex; align-items:center; justify-content:center; gap:.9rem; margin-bottom:.4rem; } .ticket-name label { color:#fff; font:400 1.25rem/1.2 var(--wide); }
+  .ticket-name input { box-sizing:border-box; width:6.2rem; height:56px; padding:0 .3rem; border:3px solid #f06fae; border-radius:0; background:#fff6e6; color:#2b1529; font:900 1.9rem/1 "Londrina Solid",Impact,sans-serif; letter-spacing:.08em; text-align:center; text-transform:uppercase; } .ticket-name input:focus { outline:3px solid #fff; outline-offset:3px; }
+  .ticket-more { display:flex; flex-wrap:wrap; justify-content:center; gap:.7rem; }
+  .ticket-simple { display:inline-flex; align-items:center; min-height:44px; padding:0 1.2rem; border:1px solid #cbb8cc; color:#fff; font:400 .95rem var(--mono); text-decoration:none; } .ticket-simple:hover { text-decoration:underline; text-underline-offset:4px; } .ticket-simple:focus-visible { outline:3px solid #fff; outline-offset:4px; }
+  html body .hero .actions .btn-simple { background:#fff; color:#1c0d1b; box-shadow:inset 0 0 0 2px #1c0d1b; }
+}
+@media screen and (max-width:900px) and (pointer:coarse) { .reel-board.is-naming { align-content:start; padding-top:78px; } }
+@media screen { .reel-wait .reel-sign, .reel-punch .reel-sign { transition:opacity .4s; } .reel-wait .reel-sign { opacity:0; } }
+@media screen and (max-height:480px) { .reel-board, .reel-board.is-naming { gap:.45rem; padding-block:10px; } .ticket { width:min(400px,96vw,74vh); } .ticket-name input { height:46px; } }

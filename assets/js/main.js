@@ -338,10 +338,13 @@ var ddDialog = document.getElementById('ddDialog');
     btn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
   }
 
-  // The card stays invisible unless the browser refuses to start the song.
-  // Then the visitor can press play in the YouTube player itself.
+  // The card stays invisible unless a computer's browser refuses to start the song.
+  // Then the visitor can press play in the YouTube player itself. Phones never show
+  // it: the music button just turns off, and another tap tries again.
+  var handheld = matchMedia('(pointer: coarse), (max-width: 900px)');
   function ask(open) {
     if (!card) return;
+    if (handheld.matches) open = false;
     card.classList.toggle('is-open', open);
     card.inert = !open;
   }
