@@ -402,7 +402,34 @@ var ddDialog = document.getElementById('ddDialog');
     document.head.appendChild(script);
   }
 
+  // After the ticket is punched the song waits for the chime. It starts silently within the tap, which is what
+  // phones require, and is turned up from the beginning once the chime has rung.
+  var hold = 0, turnUp = 0;
+  function playing() { try { return /^[13]$/.test(player.getPlayerState()); } catch (e) { return false; } }
+  function release() {
+    if (!want) return;
+    hold = 0;
+    try { player.seekTo(0, true); } catch (e) {}
+    play();
+    turnUp = setTimeout(function () {
+      if (!want || playing()) return;
+      play();
+      // If the phone still refuses, the next tap starts it.
+      var until = Date.now() + 20000;
+      addEventListener('touchend', function tap() {
+        removeEventListener('touchend', tap, true);
+        if (want && !playing() && Date.now() < until) play();
+      }, true);
+    }, 900);
+  }
   function play() {
+    var wait = hold - Date.now();
+    if (wait > 0) {
+      clearTimeout(turnUp);
+      try { player.mute(); player.playVideo(); } catch (e) {}
+      turnUp = setTimeout(release, wait);
+      return;
+    }
     try {
       if (fade) { clearInterval(fade); fade = null; }
       player.setVolume(60);
@@ -427,7 +454,7 @@ var ddDialog = document.getElementById('ddDialog');
   // Phones only allow sound in the instant of a tap, so have the player ready before the ticket is punched.
   if (document.documentElement.classList.contains('reel-phone')) ensurePlayer();
 
-  addEventListener('jg:music', function () { if (!on) btn.click(); });
+  addEventListener('jg:music', function (e) { if (on) return; hold = Date.now() + (e.detail || 0); btn.click(); });
   addEventListener('jg:quiet', function () { if (on) btn.click(); });
 
   btn.addEventListener('click', function () {
@@ -442,6 +469,7 @@ var ddDialog = document.getElementById('ddDialog');
 
     want = false;
     clearTimeout(check);
+    clearTimeout(turnUp);
     show(false);
     if (!player || !ready) return;
     var volume = 60;

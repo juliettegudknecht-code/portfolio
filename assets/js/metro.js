@@ -31,6 +31,14 @@
   const dialog = document.getElementById('stationDialog'), stage = $('.station-stage'), stops = $('.metro-stops');
   const articles = [...stops.children];
   stage.append(...articles);
+  // Dots between links are only needed where the links share a row.
+  stage.querySelectorAll('.plink').forEach(row => [...row.childNodes].forEach(n => {
+    if (n.nodeType !== 3 || !/^\s*·\s*$/.test(n.data)) return;
+    const dot = document.createElement('span');
+    dot.className = 'plink-dot';
+    dot.textContent = n.data;
+    n.replaceWith(dot);
+  }));
   // Print shows every station as a plain list.
   addEventListener('beforeprint', () => { stops.append(...articles); document.querySelector('.story').open = true; });
   addEventListener('afterprint', () => stage.append(...articles));
@@ -303,6 +311,8 @@
     hug();
     for (const article of articles) article.hidden = article.id !== 'stop-' + current.dataset.station;
     dialog.setAttribute('aria-label', current.querySelector('b').textContent + ' station');
+    dialog.dataset.line = line;
+    root.querySelector('.map-now b').textContent = current.querySelector('b').textContent;
     const rows = stops.slice(index, index + 3).map((s, i) => {
       const row = document.createElement('tr');
       for (const text of [CODE[line], s.button.querySelector('b').textContent, s.button.dataset.year, i ? String(i) : 'BRD']) {

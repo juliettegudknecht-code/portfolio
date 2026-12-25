@@ -21,10 +21,10 @@
 
 
 
-<link rel="stylesheet" href="assets/css/base.css?v=20270116b">
-<link rel="stylesheet" href="assets/css/components.css?v=20270116b">
-<link rel="stylesheet" href="assets/css/responsive.css?v=20270116b">
-<link rel="stylesheet" href="assets/css/fonts.css?v=20270116b">
+<link rel="stylesheet" href="assets/css/base.css?v=20270118a">
+<link rel="stylesheet" href="assets/css/components.css?v=20270118a">
+<link rel="stylesheet" href="assets/css/responsive.css?v=20270118a">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20270118a">
 <style media="screen">
   #hf-atmos { display: none; }
   #stars { opacity: .55; }
@@ -158,9 +158,9 @@
   @media (max-width:720px) {.stop-lead {transform:none}}
 </style>
 <style media="print">.launchpad,.sky-map,.neighborhood,.cassiopeia {display:none}</style>
-<link rel="stylesheet" href="assets/css/sky.css?v=20270116b">
-<script defer src="assets/js/sky.js?v=20270116b"></script>
-<script defer src="assets/js/metro.js?v=20270116b"></script>
+<link rel="stylesheet" href="assets/css/sky.css?v=20270118a">
+<script defer src="assets/js/sky.js?v=20270118a"></script>
+<script defer src="assets/js/metro.js?v=20270118a"></script>
 <style media="screen">
   .hero h1 {font-weight:490;letter-spacing:-.043em;line-height:1.01}
   .hero .lede {font-size:clamp(1.03rem,1.4vw,1.16rem);line-height:1.57;max-width:50ch;text-wrap:pretty}
@@ -285,7 +285,7 @@
     #intro .intro-skip { bottom: 6px; }
   }
 </style>
-<link rel="stylesheet" href="assets/css/metro.css?v=20270116b">
+<link rel="stylesheet" href="assets/css/metro.css?v=20270118a">
 <script>
 /* Opening reel: every load and refresh, but not with reduced motion or a direct link to a stop or citation. CSS ends it; this skips it early. */
 (function (d) {
@@ -315,8 +315,19 @@
   }
   // A soft two-note door chime as the doors open, only after a visitor punches the ticket themselves.
   var sound;
+  // Phones only allow sound from a tap, and mute this kind of chime when set to silent. There it is a short
+  // recording that starts with the tap, and the song follows it.
+  var bell = phone ? new Audio('assets/audio/door-chime.wav') : null;
+  if (bell) bell.preload = 'auto';
+  function ring() {
+    d.classList.add('reel-sound');
+    var going = bell.play();
+    if (going && going.catch) going.catch(function () {});
+    dispatchEvent(new CustomEvent('jg:music', {detail: 1950}));
+  }
   function hush() {
     d.classList.remove('reel-sound');
+    if (bell) bell.pause();
     if (sound) { try { sound.close(); } catch (e) {} sound = null; }
   }
   function chime() {
@@ -363,7 +374,7 @@
     var pick = e.type === 'click' && e.target.closest && e.target.closest('[data-board]');
     if (pick) {
       e.preventDefault(); e.stopPropagation();
-      if (pick.dataset.board === 'ticket') { if (phone) dispatchEvent(new Event('jg:music')); chime(); }
+      if (pick.dataset.board === 'ticket') { if (phone) ring(); else chime(); }
       return board();
     }
     if (e.type === 'keydown' && (e.key === 'Tab' || (/^(Enter| )$/.test(e.key) && e.target.closest && e.target.closest('.reel button')))) return;
@@ -655,6 +666,7 @@
       </div>
       <div class="metro-frame">
         <div class="metro-scroll">
+          <p class="map-now" aria-hidden="true">Current station: <b></b></p>
           <div class="metro-map" role="toolbar" aria-label="Stations. Use the arrow keys to move along a line and Enter to open a station.">
             <svg viewBox="0 0 1500 471" aria-hidden="true" focusable="false">
               <path class="metro-future" d="M1270 230H1370"/>
@@ -1635,9 +1647,9 @@
 
 
 
-<script src="assets/js/main.js?v=20270116b" defer></script>
-<script src="assets/js/accessibility.js?v=20270116b" defer></script>
-<script src="assets/js/animations.js?v=20270116b" defer></script>
+<script src="assets/js/main.js?v=20270118a" defer></script>
+<script src="assets/js/accessibility.js?v=20270118a" defer></script>
+<script src="assets/js/animations.js?v=20270118a" defer></script>
 <dialog id="citationView" aria-labelledby="citeTitle">
   <form method="dialog"><strong>Citation</strong><button autofocus>Close</button></form>
   <h2 id="citeTitle"></h2><p id="citeAuthors"></p>
