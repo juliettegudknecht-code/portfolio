@@ -324,7 +324,7 @@ var ddDialog = document.getElementById('ddDialog');
   }
 })();
 
-/* A Sky Full of Stars. Playback starts only after a visitor clicks. */
+/* Never Say Never. Playback starts only after a visitor clicks. */
 (function () {
   var btn = document.getElementById('musicBtn');
   if (!btn) return;
@@ -341,8 +341,8 @@ var ddDialog = document.getElementById('ddDialog');
     player = new YT.Player('ytm', {
       height: '0',
       width: '0',
-      videoId: 'zp7NtW_hKJI',
-      playerVars: { autoplay: 0, controls: 0, playsinline: 1, rel: 0, loop: 1, playlist: 'zp7NtW_hKJI' },
+      videoId: '_Z5-P9v3F8w',
+      playerVars: { autoplay: 0, controls: 0, playsinline: 1, rel: 0, loop: 1, playlist: '_Z5-P9v3F8w' },
       events: { onReady: function () { ready = true; if (want) play(); } }
     });
   }
@@ -375,7 +375,7 @@ var ddDialog = document.getElementById('ddDialog');
     on = !on;
     btn.classList.toggle('playing', on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.setAttribute('aria-label', on ? 'Pause A Sky Full of Stars' : 'Play A Sky Full of Stars');
+    btn.setAttribute('aria-label', on ? 'Pause Never Say Never' : 'Play Never Say Never');
     if (on) {
       want = true;
       ensurePlayer();
