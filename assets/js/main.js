@@ -417,13 +417,14 @@ var ddDialog = document.getElementById('ddDialog');
   }
 
   // After the ticket is punched the song waits for the chime. It starts silently within the tap, which is what
-  // phones require, and is turned up from the beginning once the chime has rung.
-  var hold = 0, turnUp = 0;
+  // phones require, and is turned up once the chime has rung. It goes back to its beginning a moment earlier, while still silent, so the
+  // jump is never heard.
+  var hold = 0, turnUp = 0, cue = 0, LEAD = 800;
+  function rewind() { try { player.seekTo(0, true); } catch (e) {} }
   function playing() { try { return /^[13]$/.test(player.getPlayerState()); } catch (e) { return false; } }
   function release() {
     if (!want) return;
     hold = 0;
-    try { player.seekTo(0, true); } catch (e) {}
     play();
     turnUp = setTimeout(function () {
       if (!want || playing()) return;
@@ -440,7 +441,9 @@ var ddDialog = document.getElementById('ddDialog');
     var wait = hold - Date.now();
     if (wait > 0) {
       clearTimeout(turnUp);
+      clearTimeout(cue);
       try { player.mute(); player.playVideo(); } catch (e) {}
+      if (wait > LEAD) cue = setTimeout(rewind, wait - LEAD);
       turnUp = setTimeout(release, wait);
       return;
     }
@@ -448,7 +451,7 @@ var ddDialog = document.getElementById('ddDialog');
       if (fade) { clearInterval(fade); fade = null; }
       player.setVolume(60);
       player.unMute();
-      player.playVideo();
+      if (!playing()) player.playVideo();
     } catch (e) {}
   }
 
@@ -469,7 +472,14 @@ var ddDialog = document.getElementById('ddDialog');
   if (document.documentElement.classList.contains('reel-phone')) ensurePlayer();
 
   addEventListener('jg:music', function (e) { if (on) return; hold = Date.now() + (e.detail || 0); btn.click(); });
-  addEventListener('jg:go', function () { if (hold > Date.now()) { clearTimeout(turnUp); hold = 0; if (ready) release(); } });
+  addEventListener('jg:go', function () { if (hold > Date.now()) {
+    clearTimeout(turnUp);
+    clearTimeout(cue);
+    hold = Date.now() + LEAD;
+    if (!ready || !want) return;
+    rewind();
+    turnUp = setTimeout(release, LEAD);
+  } });
   addEventListener('jg:quiet', function () { if (on) btn.click(); });
 
   btn.addEventListener('click', function () {
@@ -485,6 +495,7 @@ var ddDialog = document.getElementById('ddDialog');
     want = false;
     clearTimeout(check);
     clearTimeout(turnUp);
+    clearTimeout(cue);
     show(false);
     if (!player || !ready) return;
     var volume = 60;
