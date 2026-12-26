@@ -767,3 +767,14 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   html body dialog.station .station-nav::before { top:10px; height:5px; } html body dialog.station .station-nav :is(.dlg-prev,.dlg-next)::before { top:4px; width:17px; height:17px; }
   html body dialog.station .station-nav :is(.dlg-prev,.dlg-next) { height:54px; padding:27px 8px 4px; } html body dialog.station .station-nav .dlg-close { height:44px; margin:5px 0; }
 }
+/* Stops on a phone, one step smaller all over so more of each fits. Not when larger or clearer text is chosen. */
+@media screen and (max-width:760px) {
+  html:not([data-a11y~="large"],[data-a11y~="font"]) dialog.station .station-stage > article { zoom:.87; }
+  html:not([data-a11y~="large"],[data-a11y~="font"]) body dialog.station .station-body { line-height:1.5; }
+  /* Buttons stay a comfortable size to tap, and form fields stay at 16px so an iPhone does not zoom in on them. */
+  html:not([data-a11y~="large"],[data-a11y~="font"]) body dialog.station article :is(.plink a,.substops a,.project-links a,.case-link,.works-mail,button,summary,.btn) { min-height:51px; }
+  html:not([data-a11y~="large"],[data-a11y~="font"]) body dialog.station article :is(.case-link,.works-mail) { display:inline-flex; align-items:center; }
+  html:not([data-a11y~="large"],[data-a11y~="font"]) body dialog.station article :is(.pw-open,.case-link,.dip-body span,.edu > span,.press-list li,.press-list a) { font-size:14.6px; }
+  html:not([data-a11y~="large"],[data-a11y~="font"]) body dialog.station article .pub :is(a,button):not(.pub-title) { display:inline-flex; align-items:center; min-height:51px; margin-block:0; padding-block:0; vertical-align:middle; }
+  html:not([data-a11y~="large"],[data-a11y~="font"]) body dialog.station article :is(input,select) { min-height:51px; font-size:18.5px; }
+}
