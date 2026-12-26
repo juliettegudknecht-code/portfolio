@@ -786,3 +786,11 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   html body dialog.station .station-body .case-link { padding:.3rem 0; border:0; background:none; color:#4b1c40; font-weight:700; line-height:1.45; text-decoration:underline; text-decoration-color:var(--at); text-decoration-thickness:3px; text-underline-offset:5px; text-decoration-skip-ink:none; } html:not([data-a11y~="large"],[data-a11y~="font"]) body dialog.station article .station-body a.case-link { font-size:1rem; }
   html body dialog.station .station-body .case-link :is(svg,i,span[aria-hidden]) { display:none; } html body dialog.station .station-body .case-link::after { content:none; }
 }
+/* A stop on an upright phone fills most of the screen, with the map still showing around it */
+@media screen and (max-width:760px) and (orientation:portrait) {
+  html:not([data-a11y~="large"]) dialog.station { width:calc(100vw - 32px); max-height:82vh; max-height:82dvh; margin:auto; border-radius:26px; }
+  html:not([data-a11y~="large"]) dialog.station::backdrop { background:#1c0d1b99; }
+  html:not([data-a11y~="large"]) .station-nav { padding-bottom:0; }
+}
+@media screen { html body dialog.station article .edu span.nb { display:inline; font-size:1em !important; } }
+@media screen and (max-width:760px) and (orientation:portrait) { html:not([data-a11y~="large"]) dialog.station { border:3px solid var(--at); } }
