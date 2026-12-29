@@ -794,3 +794,56 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 }
 @media screen { html body dialog.station article .edu span.nb { display:inline; font-size:1em !important; } }
 @media screen and (max-width:760px) and (orientation:portrait) { html:not([data-a11y~="large"]) dialog.station { border:3px solid var(--at); } }
+/* Fun projects: a train to swipe through, one project per car. The cars wear the paint picked in Personalize your train. */
+@media screen {
+  .fun { --car:clamp(300px,27vw,346px); --edge:max(32px,calc((100vw - 1140px)/2 + 32px)); --coat:#eeebf2; --ink:#1c0d1b; --pink:#f06fae; padding:4rem 0 3.4rem; background:#1c0d1b; color:#f6ecf5; overflow:hidden; scroll-margin-top:56px; }
+  .fun[data-coat=blush] { --coat:#ffc9e1; } .fun[data-coat=lavender] { --coat:#d5c3f5; } .fun[data-coat=night] { --coat:#3b2355; } .fun[data-coat=night] .car-shell { box-shadow:inset 0 0 0 2px #cdb6ee; }
+  .fun-top { display:flex; align-items:end; justify-content:space-between; gap:1rem; }
+  html body main .fun h2 { margin:0; color:#fff; font:400 clamp(1.5rem,2.9vw,2.3rem)/1.12 var(--wide); letter-spacing:-.01em; text-wrap:balance; }
+  .fun-go { display:none; gap:.5rem; } html.js .fun-go { display:flex; }
+  .fun-go button { display:grid; place-items:center; width:52px; height:52px; padding:0; border:2px solid #f6ecf5; border-radius:50%; background:none; color:#fff; cursor:pointer; }
+  .fun-go button:hover:enabled { background:var(--pink); border-color:var(--pink); color:var(--ink); } .fun-go button:disabled { opacity:.35; cursor:default; }
+  .fun-go svg { width:24px; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+  .fun-scroll { margin-top:1.8rem; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scroll-padding-inline:var(--edge); scrollbar-width:none; overscroll-behavior-x:contain; outline-offset:-4px; }
+  .fun-scroll::-webkit-scrollbar { display:none; }
+  .fun-train { display:flex; width:max-content; margin:0; padding:0; list-style:none; }
+  .fun-car { position:relative; flex:none; display:flex; flex-direction:column; box-sizing:content-box; width:var(--car); margin:0; padding:0 9px; scroll-snap-align:start; scroll-margin-inline:-9px; }
+  .fun-car:first-child { padding-left:var(--edge); scroll-margin-left:0; } .fun-car:last-child { padding-right:var(--edge); }
+  .car-shell { position:relative; z-index:1; padding:12px 14px 34px; border-radius:16px; background:var(--coat); overflow:hidden; }
+  .fun-car:first-child .car-shell { border-top-left-radius:40px; border-bottom-left-radius:26px; } .fun-car:last-child .car-shell { border-top-right-radius:40px; border-bottom-right-radius:26px; }
+  .fun-car:not(:last-child)::after { content:''; position:absolute; left:calc(100% - 9px); top:100px; width:18px; height:calc(var(--car)*.62); background:repeating-linear-gradient(90deg,#4a3247 0 3px,#2c1a2a 3px 6px); }
+  html body main .fun-car h3 { width:fit-content; max-width:100%; margin:0 auto 10px; padding:.16rem .7rem .2rem; background:#0d060c; color:#ffb1d6; font:900 min(1.22rem,4.9vw)/1.2 Doto,var(--mono); letter-spacing:0; text-transform:uppercase; white-space:nowrap; }
+  .car-window { display:block; border:5px solid var(--ink); border-radius:14px; overflow:hidden; background:var(--ink); } .car-window img { display:block; width:100%; height:auto; }
+  .car-stripe { position:absolute; left:0; right:0; bottom:9px; height:14px; background:var(--train-paint,#93478a); }
+  .fun:is([data-pattern=hearts],[data-pattern=stars],[data-pattern=dots]) .car-stripe { -webkit-mask:var(--charm) left center/28px 14px repeat-x; mask:var(--charm) left center/28px 14px repeat-x; }
+  .fun[data-pattern=hearts] { --charm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14'%3E%3Cpath d='M14 13C5 7 7 1 11 1c2 0 3 2 3 3 0-1 1-3 3-3 4 0 6 6-3 12z'/%3E%3C/svg%3E"); }
+  .fun[data-pattern=stars] { --charm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14'%3E%3Cpath d='M14 0l2 4.6 5 .5-3.800 3.300 1.100 4.900L14 10.700 9.700 13.300l1.100-4.900L7 5.100l5-.5z'/%3E%3C/svg%3E"); }
+  .fun[data-pattern=dots] { --charm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14'%3E%3Ccircle cx='14' cy='7' r='5.500'/%3E%3C/svg%3E"); }
+  .car-wheels { position:relative; display:flex; justify-content:space-between; height:30px; padding:0 34px; margin-top:-6px; }
+  .car-wheels::before { content:''; position:absolute; left:-9px; right:-9px; bottom:-5px; height:5px; background:#b3a9bd; } .fun-car:first-child .car-wheels::before { left:-100vw; } .fun-car:last-child .car-wheels::before { right:calc(-1*var(--edge)); }
+  .car-wheels i { width:30px; height:30px; border-radius:50%; background:radial-gradient(circle,#f6ecf5 0 3px,transparent 3.5px),conic-gradient(#8d7b8b 0 12%,#594357 0 50%,#8d7b8b 0 62%,#594357 0); border:3px solid #8d7b8b; box-sizing:border-box; transform:rotate(var(--roll,0deg)); }
+  .car-wheels i:nth-child(1) { margin-right:-20px; } .car-wheels i:nth-child(2) { margin-right:auto; } .car-wheels i:nth-child(3) { margin-right:-20px; } .car-wheels i:nth-child(1), .car-wheels i:nth-child(3) { margin-right:8px; }
+  .car-note { display:flex; flex-direction:column; flex:1; align-items:flex-start; padding:1.6rem 14px 0; }
+  html body main .car-note p { margin:0; max-width:none; color:#f6ecf5; font-size:1.06rem; line-height:1.5; text-wrap:pretty; }
+  html body main .car-note .car-hard { margin:.9rem 0 1rem; color:#dccbe0; font-size:.98rem; }
+  .car-hard b { display:block; color:#fff; } .car-hard > span { position:relative; display:flex; justify-content:space-between; width:min(100%,220px); margin:.45rem 0 .6rem; }
+  .car-hard > span::before { content:''; position:absolute; left:4px; right:4px; top:50%; height:3px; margin-top:-1.500px; background:#75566f; }
+  .car-hard i { position:relative; width:13px; height:13px; box-sizing:border-box; border:3px solid #a58aa1; border-radius:50%; background:#1c0d1b; } .car-hard i.on { border-color:var(--pink); background:var(--pink); }
+  html body main .fun .car-link { display:inline-flex; align-items:center; min-height:46px; margin-top:auto; color:#fff; font-weight:700; text-decoration:underline; text-decoration-color:var(--pink); text-decoration-thickness:3px; text-underline-offset:.3em; }
+  html body main .fun .car-link:hover { color:#ffb1d6; }
+  /* The strip map over the doors: cars in view are lit. */
+  .fun-strip { display:none; position:relative; width:min(420px,calc(100% - 32px)); margin:1.8rem auto 0; justify-content:space-between; } html.js .fun-strip { display:flex; }
+  .fun-strip::before { content:''; position:absolute; left:22px; right:22px; top:50%; height:5px; margin-top:-2.500px; background:var(--pink); }
+  .fun-strip button { position:relative; flex:0 1 44px; height:44px; padding:0; border:0; background:none; cursor:pointer; } .fun-strip button::before { content:''; position:absolute; left:calc(50% - 9px); top:13px; width:18px; height:18px; box-sizing:border-box; border:4px solid var(--pink); border-radius:50%; background:#1c0d1b; transition:background .25s; } .fun-strip button.is-here::before { background:#fff; }
+  .fun :is(button,a):focus-visible { outline:3px solid #fff; outline-offset:3px; }
+  html.js .fun.is-coming .fun-train { transform:translateX(70vw); } .fun-train { transition:transform 1.900s cubic-bezier(.12,.7,.2,1); }
+}
+@media screen and (max-width:760px) {
+  .fun { --car:min(80vw,400px); --edge:calc((100vw - var(--car))/2); padding:2.800rem 0 2.200rem; } .fun-top { padding-inline:20px; }
+  .fun-car { scroll-snap-align:center; scroll-margin:0; } .fun-scroll { margin-top:1.300rem; scroll-padding:0; } .fun-strip { margin-top:1.100rem; }
+  .fun-go button { width:48px; height:48px; } .fun-prev { display:none !important; }
+  .car-note { padding-inline:4px; }
+}
+html[data-a11y~="motion"] .fun .fun-train { transform:none !important; transition:none; } html[data-a11y~="contrast"] .fun { background:#000; }
+@media (prefers-reduced-motion:reduce) { html.js .fun.is-coming .fun-train { transform:none; } }
+@media print { .fun .car-window, .fun-go, .fun-strip { display:none; } }

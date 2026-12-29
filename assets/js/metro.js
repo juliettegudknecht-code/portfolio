@@ -820,6 +820,13 @@
       const shape = SHAPES[mine.pattern];
       t.querySelectorAll('.charm').forEach(c => c.setAttribute('d', shape ? [-12, 0, 12].map(shape).join('') : ''));
     }
+    // The fun projects train further down the page wears the same paint.
+    const fun = document.getElementById('fun');
+    if (fun) {
+      fun.dataset.coat = mine.coat;
+      fun.dataset.pattern = mine.pattern;
+      if (mine.color) fun.style.setProperty('--train-paint', mine.color); else fun.style.removeProperty('--train-paint');
+    }
     options.forEach(b => b.setAttribute('aria-pressed', String(mine[b.dataset.set] === b.dataset.to)));
     try { localStorage.setItem(KEEP, JSON.stringify(mine)); } catch (e) { /* storage is off */ }
   }

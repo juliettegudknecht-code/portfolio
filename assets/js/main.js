@@ -512,3 +512,47 @@ var ddDialog = document.getElementById('ddDialog');
     }, 80);
   });
 })();
+
+// Fun projects: a train to swipe, with arrows and a strip map.
+(() => {
+  const fun = document.getElementById('fun');
+  if (!fun) return;
+  const track = fun.querySelector('.fun-scroll'), train = fun.querySelector('.fun-train');
+  const cars = [...fun.querySelectorAll('.fun-car')], stops = [...fun.querySelectorAll('.fun-strip button')];
+  const prev = fun.querySelector('.fun-prev'), next = fun.querySelector('.fun-next');
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || (document.documentElement.dataset.a11y || '').split(' ').includes('motion');
+  const shells = cars.map(c => c.firstElementChild);
+  let first = 0, queued = false;
+  function look() {
+    queued = false;
+    const view = track.getBoundingClientRect(), slide = train.getBoundingClientRect().left + track.scrollLeft - view.left;
+    const inView = shells.map(s => { const r = s.getBoundingClientRect(); return r.left - slide >= view.left - 8 && r.right - slide <= view.right + 8; });
+    const at = shells.map(c => Math.abs(c.getBoundingClientRect().left - shells[0].getBoundingClientRect().left - track.scrollLeft));
+    first = at.indexOf(Math.min(...at));
+    stops.forEach((s, i) => s.classList.toggle('is-here', inView[i]));
+    prev.disabled = track.scrollLeft < 8;
+    next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 8;
+    // Wheels turn as far as the train has moved.
+    if (!still()) train.style.setProperty('--roll', -track.scrollLeft / 15 + 'rad');
+  }
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(look); } };
+  function pull(i) {
+    const s = shells[Math.max(0, Math.min(cars.length - 1, i))];
+    const x = s.getBoundingClientRect().left - shells[0].getBoundingClientRect().left;
+    track.scrollTo({left:x, behavior:still() ? 'instant' : 'smooth'});
+  }
+  prev.addEventListener('click', () => pull(first - 1));
+  next.addEventListener('click', () => pull(first + 1));
+  stops.forEach((s, i) => s.addEventListener('click', () => pull(i)));
+  track.addEventListener('scroll', queue, {passive:true});
+  addEventListener('resize', queue);
+  look();
+  // The train pulls in the first time it comes into view.
+  if ('IntersectionObserver' in window && !still()) {
+    fun.classList.add('is-coming');
+    new IntersectionObserver((seen, watch) => {
+      if (!seen.some(e => e.isIntersecting)) return;
+      watch.disconnect(); fun.classList.remove('is-coming');
+    }, {rootMargin:'0px 0px -12% 0px'}).observe(track);
+  }
+})();
