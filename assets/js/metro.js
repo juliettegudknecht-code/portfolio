@@ -96,6 +96,7 @@
     car.setAttribute('transform', `translate(${p.x + Math.cos(angle) * extra} ${p.y + Math.sin(angle) * extra}) rotate(${angle * 180 / Math.PI}) scale(${CAR_SCALE})`);
     return p;
   }
+  let lights = 0;
   function draw(speed = 0) {
     const {length, stops} = lines[line];
     cars.forEach((car, i) => { if (i !== 1) place(car, at + (i - 1) * CAR); });
@@ -108,7 +109,9 @@
       streak.setAttribute('stroke-dasharray', `0 ${start} ${Math.max(0, end - start)} ${length}`);
     }
     for (const stop of stops) stop.button.classList.toggle('is-passing', speed !== 0 && Math.abs(stop.at - at) < 48);
-    root.classList.toggle('is-arriving', speed !== 0);
+    // The platform lights flash while a train is coming in, and for a moment after it stops.
+    if (speed) { clearTimeout(lights); lights = 0; root.classList.add('is-arriving'); }
+    else if (!lights && root.classList.contains('is-arriving')) lights = setTimeout(() => { lights = 0; root.classList.remove('is-arriving'); }, 2800);
     return point;
   }
 
