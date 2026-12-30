@@ -847,3 +847,13 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 html[data-a11y~="motion"] .fun .fun-train { transform:none !important; transition:none; } html[data-a11y~="contrast"] .fun { background:#000; }
 @media (prefers-reduced-motion:reduce) { html.js .fun.is-coming .fun-train { transform:none; } }
 @media print { .fun .car-window, .fun-go, .fun-strip { display:none; } }
+/* On a phone a stop keeps its size while the address bar slides in and out, and swipes around it leave the page behind alone. */
+@media screen {
+  dialog.station, .station-nav, .station-nav button { touch-action:pinch-zoom; } .station-stage { touch-action:auto; } .station-stage.is-short { touch-action:pan-x pinch-zoom; }
+}
+@media screen and (max-width:760px) {
+  @supports (height:1svh) {
+    dialog.station { max-height:calc(100svh - 12px); }
+    @media (orientation:portrait) { html:not([data-a11y~="large"]) dialog.station { max-height:82svh; } }
+  }
+}
