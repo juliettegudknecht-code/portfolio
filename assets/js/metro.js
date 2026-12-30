@@ -450,15 +450,20 @@
   });
 
   // Every stop starts at its sign. Turning scrolling off for a moment stops a flick that is still gliding on a phone.
+  let startAt = 0;                                     // or at the part a link names
   function toTop() {
+    startAt = 0;
     stage.style.overflow = 'hidden';
     stage.scrollTop = 0;
     void stage.offsetHeight;
-    stage.style.overflow = '';
+    // Two frames, so the glide has really ended before the stop can scroll again.
+    requestAnimationFrame(() => requestAnimationFrame(() => { stage.scrollTop = startAt; stage.style.overflow = ''; }));
   }
 
+  let opening = 0;
   function openDoors() {
     if (dialog.open) return;
+    clearTimeout(opening);
     if (!shop) punch();
     holdBack();
     dialog.classList.remove('is-opening');
@@ -467,7 +472,7 @@
     stage.focus({preventScroll:true});
     if (still()) return;
     dialog.classList.add('is-opening');
-    setTimeout(() => dialog.classList.remove('is-opening'), 1100);
+    opening = setTimeout(() => dialog.classList.remove('is-opening'), 1100);
   }
   // The paint shop opens in the same window as a stop, but it is not a stop on any line.
   let shop = false;
@@ -492,8 +497,40 @@
     else go(following(), 0, options);
     if (inside) { punch(); toTop(); stage.focus({preventScroll:true}); }
   }
-  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  // A tap on the map around the stop closes it. The stop's own border does not count.
+  const outside = (x, y) => { const r = dialog.getBoundingClientRect(); return x < r.left || x > r.right || y < r.top || y > r.bottom; };
+  let pressed = false;
+  dialog.addEventListener('pointerdown', e => { pressed = e.target === dialog && outside(e.clientX, e.clientY); });
+  dialog.addEventListener('click', e => { if (pressed && e.target === dialog && outside(e.clientX, e.clientY)) dialog.close(); });
+  // While a stop is still gliding from a flick, a phone uses the next tap only to stop it, so the buttons
+  // answer to the finger itself. The click that may follow is dropped, or it would land on the map behind.
+  let finger = null, answered = null;
+  dialog.addEventListener('touchstart', e => {
+    const t = e.touches[0], button = e.target.closest('.station-nav button:not(:disabled)');
+    finger = e.touches.length === 1 && (button || (e.target === dialog && outside(t.clientX, t.clientY))) ? {button, x:t.clientX, y:t.clientY, time:e.timeStamp} : null;
+  }, {passive:true});
+  dialog.addEventListener('touchcancel', () => { finger = null; });
+  dialog.addEventListener('touchend', e => {
+    const t = e.changedTouches[0], f = finger;
+    finger = null;
+    if (!f || Math.hypot(t.clientX - f.x, t.clientY - f.y) > 12 || e.timeStamp - f.time > 700) return;
+    if (e.cancelable) e.preventDefault();
+    if (f.button) f.button.click(); else dialog.close();
+    answered = {x:t.clientX, y:t.clientY, time:e.timeStamp};
+  });
+  addEventListener('click', e => {
+    if (!e.isTrusted || !answered || e.timeStamp - answered.time > 500 || Math.hypot(e.clientX - answered.x, e.clientY - answered.y) > 24) return;
+    answered = null;
+    e.preventDefault(); e.stopPropagation();
+  }, true);
+  // A stop short enough to fit has nothing to scroll, so a swipe on it must not move the page behind.
+  if ('ResizeObserver' in window) {
+    const fit = new ResizeObserver(() => { if (dialog.open) stage.classList.toggle('is-short', stage.scrollHeight <= stage.clientHeight + 1); });
+    [stage, ...articles].forEach(part => fit.observe(part));
+  }
   dialog.addEventListener('close', () => {
+    clearTimeout(opening);
+    dialog.classList.remove('is-opening');
     if (history.state && history.state.doors) history.replaceState({used:1}, '');
     // A closed stop leaves the address too, so the next one can use the Back button.
     else if (/^#stop-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
@@ -763,7 +800,7 @@
     line = button.dataset.lines[0]; index = lines[line].stops.findIndex(s => s.button === button); at = lines[line].stops[index].at;
     show(); draw(); openDoors();
     const part = a.dataset.part && [...stage.querySelectorAll('.stop-group')].find(g => g.querySelector('h3').textContent === a.dataset.part && g.getClientRects().length);
-    if (part) { part.open = true; stage.scrollTop += part.getBoundingClientRect().top - stage.getBoundingClientRect().top - 12; }
+    if (part) { part.open = true; stage.scrollTop += part.getBoundingClientRect().top - stage.getBoundingClientRect().top - 12; startAt = stage.scrollTop; }
   }));
   // Choosing the same link twice still opens the station.
   document.addEventListener('click', e => {

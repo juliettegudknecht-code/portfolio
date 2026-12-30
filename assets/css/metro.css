@@ -794,3 +794,13 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 }
 @media screen { html body dialog.station article .edu span.nb { display:inline; font-size:1em !important; } }
 @media screen and (max-width:760px) and (orientation:portrait) { html:not([data-a11y~="large"]) dialog.station { border:3px solid var(--at); } }
+/* On a phone a stop keeps its size while the address bar slides in and out, and swipes around it leave the page behind alone. */
+@media screen {
+  dialog.station, .station-nav, .station-nav button { touch-action:pinch-zoom; } .station-stage { touch-action:auto; } .station-stage.is-short { touch-action:pan-x pinch-zoom; }
+}
+@media screen and (max-width:760px) {
+  @supports (height:1svh) {
+    dialog.station { max-height:calc(100svh - 12px); }
+    @media (orientation:portrait) { html:not([data-a11y~="large"]) dialog.station { max-height:82svh; } }
+  }
+}
